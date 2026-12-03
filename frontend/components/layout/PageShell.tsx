@@ -1,0 +1,46 @@
+import type { ReactNode } from "react";
+import JsonLd from "@/components/common/JsonLd";
+import Footer from "@/components/layout/Footer";
+import Header, { type NavPage } from "@/components/layout/Header";
+import PageEffects from "@/components/layout/PageEffects";
+import ScrollProgress from "@/components/layout/ScrollProgress";
+import type { Locale, StyleScope } from "@/lib/i18n";
+import { PAGE_JSON_LD } from "@/lib/jsonld";
+
+/**
+ * Wraps every page like the original <body>: progress bar, nav, content, footer.
+ * The `pg-<page>` wrapper (display: contents, so it adds no box) is what the
+ * page's scoped stylesheet keys on: styles/pages/<page>.css only applies while
+ * this page is mounted (see scripts/scope-css.mjs).
+ */
+export default function PageShell({
+  page,
+  locale,
+  footer,
+  active,
+  jsonLd,
+  effects = {},
+  children,
+}: {
+  /** Selects the scoped stylesheet; for the five original pages also the nav item + JSON-LD */
+  page: StyleScope;
+  locale: Locale;
+  footer: "full" | "compact";
+  /** Highlighted menu item (defaults to `page`) */
+  active?: NavPage;
+  /** Structured data (defaults to the original page's JSON-LD) */
+  jsonLd?: object[];
+  effects?: { countUp?: boolean; magnetic?: boolean; pillarNav?: boolean };
+  children: ReactNode;
+}) {
+  return (
+    <div className={`pg-${page}`} style={{ display: "contents" }}>
+      <JsonLd data={jsonLd ?? (page === "technology" ? [] : PAGE_JSON_LD[page])} />
+      <ScrollProgress />
+      <Header locale={locale} active={active ?? (page === "technology" ? "partners" : page)} />
+      {children}
+      <Footer locale={locale} variant={footer} />
+      <PageEffects {...effects} />
+    </div>
+  );
+}

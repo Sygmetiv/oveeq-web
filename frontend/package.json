@@ -1,0 +1,28 @@
+{
+  "name": "oveeq-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "scope-css": "node scripts/scope-css.mjs",
+    "css:technology": "node scripts/scope-css.mjs \"$ORIG/partners.html\" partners --scope technology && node scripts/scope-css.mjs \"$ORIG/services.html\" services --scope technology --keyframe-prefix technology-svc --append --only-classes pillar,pillar-cta,pillar-cta-arrow,pillar-desc,pillar-inner,pillar-left,pillar-left-content,pillar-left-img,pillar-left-overlay,pillar-nav,pillar-nav-wrap,pillar-navy,pillar-title,pnav-item,pnav-label,pnav-num,process,process-steps,process-top,service-item,service-list,si-desc,si-icon,si-name,step,step-bar,step-blob,step-desc,step-iconwrap,step-name,step-num"
+  },
+  "dependencies": {
+    "next": "^16.0.10",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16.0.10",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,8 @@
+/*
+ * Hand-written additions for the technology pages (not generated).
+ * technology.css = partners page CSS + the Services pillar/process blocks.
+ * Two white-text tints differ between those pages; inside the borrowed
+ * process section, keep the Services values so it looks exactly as on /services.
+ */
+:root:has(.pg-technology) .process .ey-lbl-w{color:rgba(213,230,255,0.55)}
+:root:has(.pg-technology) .process .s-body-w{color:rgba(213,230,255,0.55)}
