@@ -32,6 +32,77 @@ export type Category = {
   seo: { title: string; description: string };
 };
 
+/**
+ * Per-vendor colour tokens. Blended with the OVEEQ gradient by CSS variables
+ * (see styles/pages/technology-infrastructure.css and VendorThemeProvider).
+ * All values are checked for WCAG AA (4.5:1) on their intended background.
+ */
+export type VendorTheme = {
+  /** Brand colour read from the logo as displayed (borders, glows, numbers on dark) */
+  accent: string;
+  /** Lighter tint of the same hue (OKLCH), for gradient ends and hover */
+  accentLight: string;
+  /** Deep saturated shade of the hue for hero/section backgrounds */
+  accentDeep: string;
+  /** Accent for low-opacity glows on dark sections */
+  glow: string;
+  /** Very light wash of the hue for light sections */
+  tint: string;
+  /** Accent darkened until it reads at 4.5:1 on tint/white (text on light sections) */
+  ink: string;
+  /** Accent lightened until it reads at 4.5:1 on the dark hero (text on dark sections) */
+  inkOnDark: string;
+  /** Primary button gradient start / end (same hue), both >= 4.5:1 against onAccent */
+  btnFrom: string;
+  btnTo: string;
+  /** Button label colour chosen by contrast */
+  onAccent: string;
+  /** Hero glow opacity in % (default 20). Lower for red/orange brands so the page never reads as an alert screen */
+  glowStrength?: number;
+};
+
+/** Image with explicit size (next/image needs it to avoid layout shift) */
+export type VendorImage = { src: string; alt: string; width: number; height: number };
+
+/**
+ * Rich content for a vendor page below the hero (Dell is the pilot). A vendor without `detail`
+ * keeps the standard sections. Written so each further vendor only needs data, not code.
+ * Quote links are built from `topic` (see quoteHref) so they stay locale-aware.
+ */
+export type VendorDetail = {
+  /** Intro under the hero: headline (title + highlighted accent), paragraph, compact pills and two value points */
+  positioning: {
+    eyebrow: string;
+    title: string;
+    accent: string;
+    body: string;
+    pills: { icon: IconKey; label: string }[];
+    points: { icon: IconKey; title: string; desc: string }[];
+  };
+  /**
+   * Partner badge placeholder. EDIT HERE once the client confirms their partner level:
+   * set `src` (and `label`) and the badge appears in the intro. Nothing is shown while `src` is empty.
+   */
+  partnerBadge?: { label: string; src?: string; alt?: string; width?: number; height?: number };
+  /** Product categories, shown as large alternating blocks; the overview pills link to them */
+  categories: { slug: string; title: string; icon: IconKey; image: VendorImage; summary: string; bullets: string[] }[];
+  /** "Why work with us in <country>" */
+  benefits: { eyebrow: string; title: string; accent: string; lead: string; items: { icon: IconKey; title: string; text: string; featured?: boolean }[] };
+  /** "How we work with <vendor>": stepper on a dark band plus a closing note */
+  process?: { eyebrow: string; title: string; accent: string; lead: string; steps: { icon: IconKey; title: string; text: string }[]; note: string };
+  /** Featured products. `verified` stays false until name and specs are checked against the official product page. */
+  featuredProducts: { eyebrow: string; title: string; accent: string; lead: string; items: { kind: string; name: string; image: VendorImage; specs: string[]; verified: boolean; topic: string }[] };
+  /** Category shortcut tiles */
+  shortcutTiles: { eyebrow: string; title: string; accent: string; items: { icon: IconKey; image?: VendorImage; title: string; desc: string; topic: string }[] };
+  /** Closing call to action */
+  cta: { tag: string; title: string };
+};
+
+/** Contact link for a quote or expert request; the topic pre-fills the enquiry form. EDIT HERE if the client has an online shop. */
+export function quoteHref(locale: string, topic: string): string {
+  return `/${locale}/contact?topic=${encodeURIComponent(topic)}`;
+}
+
 export type Vendor = {
   slug: string;
   category: CategorySlug;
@@ -47,6 +118,31 @@ export type Vendor = {
   /** Pillar card text + service list */
   overview: string;
   items: Item[];
+  /** Short line under the name in the vendor hero (Infrastructure vendors) */
+  tagline?: string;
+  /** Pill labels in the capability strip (Infrastructure vendors) */
+  capabilities?: string[];
+  /** Colour tokens (Infrastructure vendors) */
+  theme?: VendorTheme;
+  /**
+   * How the logo is shown on the dark vendor hero (Infrastructure vendors):
+   * "original" = the file's own colours (contrast >= 3:1 against the hero),
+   * "white" = a monochrome white version (CSS filter), for dark or low-contrast logos.
+   * TODO(assets): an official light-on-dark logo file would be better than the filter for any vendor set to "white".
+   */
+  logoTreatment?: "original" | "white";
+  /**
+   * Optional light-on-dark logo file used on the vendor hero instead of `logo`.
+   * Used when a monochrome filter would lose the brand colours (HPE / Aruba keeps its orange).
+   * aruba-on-dark-hd.png is the supplied high-resolution HPE / Aruba logo with the black parts recoloured white (Aruba orange untouched).
+   */
+  logoDark?: string;
+  /** "Why we recommend it" points (Infrastructure vendors) */
+  why?: { title: string; desc: string }[];
+  /** One vendor-specific line for the "How we work with <vendor>" section (Infrastructure vendors) */
+  approach?: string;
+  /** Rich below-the-hero content (Dell pilot) */
+  detail?: VendorDetail;
 };
 
 const CATEGORY_LIST: Category[] = [
@@ -1288,7 +1384,364 @@ export const CATEGORY_SLUGS: CategorySlug[] = ["infrastructure", "cybersecurity"
 export const CATEGORIES: Record<CategorySlug, Category> = Object.fromEntries(
   CATEGORY_LIST.map((c) => [c.slug, c]),
 ) as Record<CategorySlug, Category>;
-export const VENDORS = VENDOR_LIST;
+
+/**
+ * Theme, tagline and capability pills for the Infrastructure vendors.
+ *
+ * Colour sources: Dell, Cisco, Schneider Electric, F5, ExaGrid are the fill read from the
+ * logo file in public/assets/logos/partners. Aruba is the orange in its logo, but HPE is
+ * green, so the page uses HPE green. Synology, KEMP, Radware and Panduit logos are black,
+ * grey or navy, so their accent is the brand's public colour (Radware: the amber flecks
+ * in its logo file).
+ * TODO(design): confirm these four accents (and HPE green) with the client.
+ * TODO(content): taglines and capability pills are draft placeholders; edit, or replace
+ * with data from the Strapi API once it exists. No partner or certification claims.
+ */
+const INFRA_EXTRAS: Record<string, Pick<Vendor, "tagline" | "capabilities" | "theme" | "logoTreatment" | "logoDark">> = {
+  dell: {
+    tagline: "Servers, storage and end-user computing",
+    logoTreatment: "white",
+    capabilities: ["PowerEdge servers", "Storage", "Data protection", "Laptops & desktops"],
+    theme: { accent: "#007db8", accentLight: "#4aa2da", accentDeep: "#001f33", glow: "#3ea2df", tint: "#eff8ff", ink: "#0f75ab", inkOnDark: "#2991cd", btnFrom: "#057fba", btnTo: "#3d9ad4", onAccent: "#04060f" },
+  },
+  cisco: {
+    tagline: "Enterprise networking at scale",
+    logoTreatment: "original",
+    capabilities: ["Campus switching", "Data centre networking", "Wireless", "Collaboration"],
+    theme: { accent: "#1ba0d7", accentLight: "#5ec6fa", accentDeep: "#002030", glow: "#24a5dc", tint: "#eef9ff", ink: "#0d77a1", inkOnDark: "#1ba0d7", btnFrom: "#1ba0d7", btnTo: "#4fbcf2", onAccent: "#04060f" },
+  },
+  "hpe-aruba": {
+    tagline: "Secure, intelligent edge networking",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/aruba-on-dark-hd.png",
+    capabilities: ["CX switching", "Wi-Fi access points", "Network access control", "Central management"],
+    theme: { accent: "#fe8300", accentLight: "#ffc096", accentDeep: "#311400", glow: "#fe8300", tint: "#fff5ee", ink: "#ad5700", inkOnDark: "#fe8300", btnFrom: "#fe8300", btnTo: "#feb27f", onAccent: "#04060f" },
+  },
+  synology: {
+    tagline: "Practical storage and backup",
+    logoTreatment: "white",
+    capabilities: ["NAS storage", "Backup", "Surveillance", "Setup & support"],
+    theme: { accent: "#6386c2", accentLight: "#8aabe5", accentDeep: "#0d1c36", glow: "#7599d6", tint: "#f2f7ff", ink: "#4c6ea8", inkOnDark: "#6689c5", btnFrom: "#6386c2", btnTo: "#7fa2dd", onAccent: "#04060f" },
+  },
+  exagrid: {
+    tagline: "Tiered backup storage",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/exagrid-on-dark.png",
+    capabilities: ["Tiered backup storage", "Ransomware recovery", "Scale-out growth", "Backup software integration"],
+    theme: { accent: "#3aaf4a", accentLight: "#6ed477", accentDeep: "#002504", glow: "#3fb34e", tint: "#eefbee", ink: "#058125", inkOnDark: "#3aaf4a", btnFrom: "#3aaf4a", btnTo: "#61cb6b", onAccent: "#04060f" },
+  },
+  kemp: {
+    tagline: "Load balancing made simple",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/kemp-on-dark.png",
+    capabilities: ["Load balancing", "Web application firewall", "Global server load balancing", "Flexible deployment"],
+    theme: { accent: "#5ce500", accentLight: "#8ffe67", accentDeep: "#072400", glow: "#5ce500", tint: "#edfce9", ink: "#317f06", inkOnDark: "#5ce500", btnFrom: "#5ce500", btnTo: "#91ff6a", onAccent: "#04060f" },
+  },
+  radware: {
+    tagline: "Availability and DDoS protection",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/radware-on-dark.png",
+    capabilities: ["Application delivery", "DDoS protection", "Web application security", "Monitoring"],
+    theme: { accent: "#f9af3f", accentLight: "#fed7a5", accentDeep: "#2b1800", glow: "#f9af3f", tint: "#fef5ea", ink: "#966309", inkOnDark: "#f9af3f", btnFrom: "#f9af3f", btnTo: "#ffd59f", onAccent: "#04060f" },
+  },
+  f5: {
+    tagline: "Application delivery and security",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/f5-on-dark.png",
+    capabilities: ["BIG-IP traffic management", "Application security", "NGINX", "Multi-cloud delivery"],
+    theme: { accent: "#e21d38", accentLight: "#fd686a", accentDeep: "#3e0007", glow: "#fe545b", tint: "#fff4f3", ink: "#db0d32", inkOnDark: "#fa3d4b", btnFrom: "#e8263d", btnTo: "#fd5d61", onAccent: "#04060f" },
+  },
+  "schneider-electric": {
+    tagline: "Power and data centre infrastructure",
+    logoTreatment: "original",
+    capabilities: ["UPS systems", "Racks & power distribution", "Monitoring"],
+    theme: { accent: "#3dcd58", accentLight: "#78f387", accentDeep: "#002505", glow: "#3dcd58", tint: "#edfced", ink: "#0a812b", inkOnDark: "#3dcd58", btnFrom: "#3dcd58", btnTo: "#69ea7a", onAccent: "#04060f" },
+  },
+  panduit: {
+    tagline: "Structured cabling and pathways",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/panduit-on-dark.png",
+    capabilities: ["Copper & fibre cabling", "Cabinets & cable management", "Installation & testing"],
+    theme: { accent: "#6386c2", accentLight: "#8aabe5", accentDeep: "#0d1c36", glow: "#7599d6", tint: "#f2f7ff", ink: "#4c6ea8", inkOnDark: "#6689c5", btnFrom: "#6386c2", btnTo: "#7fa2dd", onAccent: "#04060f" },
+  },
+};
+
+/**
+ * Cybersecurity vendor extras, same shape as INFRA_EXTRAS. Theme colours were read from the logo as displayed
+ * (SVG fills / opaque non-grey pixels); Kaspersky is shown as a white mono logo (brand green used for the theme),
+ * GFI Software, LinkShadow and CrowdStrike use recoloured light-on-dark PNGs (TODO: replace with official light files;
+ * the CrowdStrike source PNG is low-resolution and noisy, so the light file is a cleaned redraw of the same shapes).
+ * TODO(content): taglines and capabilities are neutral summaries of the product families above; client to confirm.
+ */
+const CYBER_EXTRAS: Record<string, Pick<Vendor, "tagline" | "capabilities" | "theme" | "logoTreatment" | "logoDark">> = {
+  "palo-alto-networks": {
+    tagline: "Firewalls, SASE and security operations",
+    logoTreatment: "original",
+    capabilities: ["Next-Generation Firewalls", "SASE", "Cloud Security", "Security Operations"],
+    theme: { accent: "#f04e23", accentLight: "#fd9176", accentDeep: "#24100b", glow: "#f55329", tint: "#fff4f1", ink: "#cb390d", inkOnDark: "#f04e23", btnFrom: "#f04e23", btnTo: "#fd8061", onAccent: "#04060f", glowStrength: 11 },
+  },
+  crowdstrike: {
+    tagline: "Endpoint and identity protection",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/crowdstrike-on-dark.png",
+    capabilities: ["Endpoint Detection & Response", "Identity Protection", "Managed Detection", "Rollout & Tuning"],
+    theme: { accent: "#ee1212", accentLight: "#fe7363", accentDeep: "#240f0d", glow: "#fd4639", tint: "#fff4f2", ink: "#dd0309", inkOnDark: "#fd3b30", btnFrom: "#bc0206", btnTo: "#e61f1a", onAccent: "#ffffff", glowStrength: 11 },
+  },
+  fortinet: {
+    tagline: "Network security and secure SD-WAN",
+    logoTreatment: "original",
+    capabilities: ["FortiGate Firewalls", "Secure SD-WAN", "Central Management & Analytics", "Security Fabric"],
+    theme: { accent: "#ee3124", accentLight: "#fc7f6e", accentDeep: "#240f0d", glow: "#fe4434", tint: "#fff4f2", ink: "#da1008", inkOnDark: "#f93e2f", btnFrom: "#bb1009", btnTo: "#e03023", onAccent: "#ffffff", glowStrength: 11 },
+  },
+  sophos: {
+    tagline: "Endpoint, firewall and managed detection",
+    logoTreatment: "original",
+    capabilities: ["Endpoint Protection", "Sophos Firewall", "Managed Detection & Response", "Central Management"],
+    theme: { accent: "#0274ba", accentLight: "#4799dc", accentDeep: "#001c34", glow: "#3c99e1", tint: "#f0f8ff", ink: "#0e73b5", inkOnDark: "#2e8dd4", btnFrom: "#157cc2", btnTo: "#4298dc", onAccent: "#04060f", glowStrength: 18 },
+  },
+  kaspersky: {
+    tagline: "Endpoint security and threat intelligence",
+    logoTreatment: "white",
+    capabilities: ["Endpoint Security", "EDR", "Threat Intelligence", "Central Administration"],
+    theme: { accent: "#006d5c", accentLight: "#42907f", accentDeep: "#00211a", glow: "#4ea491", tint: "#f0f9f6", ink: "#006d5c", inkOnDark: "#409784", btnFrom: "#036858", btnTo: "#2f8271", onAccent: "#ffffff", glowStrength: 18 },
+  },
+  "trend-micro": {
+    tagline: "Endpoint, XDR and email security",
+    logoTreatment: "original",
+    capabilities: ["Endpoint & Server Protection", "XDR", "Email Security", "Cloud Security"],
+    theme: { accent: "#d71921", accentLight: "#fc5950", accentDeep: "#240f0d", glow: "#fb4742", tint: "#fff4f2", ink: "#d71921", inkOnDark: "#f6413d", btnFrom: "#bb0817", btnTo: "#de3331", onAccent: "#ffffff", glowStrength: 11 },
+  },
+  beyondtrust: {
+    tagline: "Privileged access management",
+    logoTreatment: "original",
+    capabilities: ["Password Safe", "Privileged Remote Access", "Endpoint Privilege Management", "Audit & Reporting"],
+    theme: { accent: "#ed5d2e", accentLight: "#fe9879", accentDeep: "#23100a", glow: "#ed5d2e", tint: "#fff4f1", ink: "#c53d04", inkOnDark: "#ed5d2e", btnFrom: "#ed5d2e", btnTo: "#fd8864", onAccent: "#04060f", glowStrength: 11 },
+  },
+  barracuda: {
+    tagline: "Email, firewall and web application security",
+    logoTreatment: "original",
+    capabilities: ["Email Protection", "CloudGen Firewall", "Web Application Firewall", "Backup"],
+    theme: { accent: "#1375ba", accentLight: "#4c9adc", accentDeep: "#001c34", glow: "#4198e0", tint: "#f0f8ff", ink: "#0d72b7", inkOnDark: "#358ed4", btnFrom: "#1f7dc2", btnTo: "#4799dc", onAccent: "#04060f", glowStrength: 18 },
+  },
+  linkshadow: {
+    tagline: "Network detection and behavioural analytics",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/linkshadow-on-dark.png",
+    capabilities: ["Network Detection & Response", "Behavioural Analytics", "Identity Intelligence", "Threat Hunting"],
+    theme: { accent: "#e94c44", accentLight: "#ff887c", accentDeep: "#240f0d", glow: "#f2554c", tint: "#fff4f2", ink: "#ce302d", inkOnDark: "#ed4f47", btnFrom: "#e94c44", btnTo: "#fc786c", onAccent: "#04060f", glowStrength: 11 },
+  },
+  "gfi-software": {
+    tagline: "Network security and email tools",
+    logoTreatment: "original",
+    logoDark: "/assets/logos/partners/gfisoftware-on-dark.png",
+    capabilities: ["KerioControl", "LanGuard", "MailEssentials", "Setup & Support"],
+    theme: { accent: "#288cd4", accentLight: "#5eb2f6", accentDeep: "#001c33", glow: "#3899e2", tint: "#f0f8ff", ink: "#0673b7", inkOnDark: "#2a8ed6", btnFrom: "#288cd4", btnTo: "#50a8ee", onAccent: "#04060f", glowStrength: 18 },
+  },
+};
+
+const IMG_STORAGE: VendorImage = { src: "/vendors/dell/storage-photo.webp", alt: "Rows of server and storage racks lit in blue in a data centre aisle", width: 1200, height: 900 };
+const IMG_ENDUSER: VendorImage = { src: "/vendors/dell/end-user-desk3.webp", alt: "Laptop and two monitors with a keyboard, mouse and headset on a desk", width: 1200, height: 900 };
+const IMG_SERVERS: VendorImage = { src: "/vendors/dell/servers-photo.webp", alt: "Close-up of a rack-mounted Dell server with a hexagon-pattern front bezel", width: 1200, height: 900 };
+const IMG_PROTECTION: VendorImage = { src: "/vendors/dell/data-protection-photo.webp", alt: "Hands typing on a laptop beside a shield and padlock graphic labelled Data Protection", width: 1200, height: 900 };
+const IMG_CONVERGED: VendorImage = { src: "/vendors/dell/converged-photo.webp", alt: "Row of tall server cabinets in a clean, brightly lit data centre", width: 1200, height: 900 };
+const IMG_NETWORKING: VendorImage = { src: "/vendors/dell/networking-photo.webp", alt: "Network of connected padlock icons, mostly blue with a few highlighted in red", width: 1200, height: 900 };
+const IMG_LAPTOP: VendorImage = { src: "/vendors/dell/product-latitude.webp", alt: "Dell Latitude 5520 laptop, front view", width: 1000, height: 1000 };
+const IMG_DESKTOP: VendorImage = { src: "/vendors/dell/product-optiplex.webp", alt: "Dell OptiPlex 7000 tower desktop", width: 1000, height: 1000 };
+const IMG_MONITOR: VendorImage = { src: "/vendors/dell/product-e2220h.webp", alt: "Dell E2220H 21.5-inch monitor", width: 1000, height: 1000 };
+const IMG_TILE_DESKTOPS: VendorImage = { src: "/vendors/dell/tile-desktops.webp", alt: "Dell all-in-one desktop with keyboard and mouse", width: 900, height: 600 };
+const IMG_TILE_MONITORS: VendorImage = { src: "/vendors/dell/tile-monitors.webp", alt: "Dell monitor on a stand", width: 900, height: 600 };
+const IMG_TILE_ACCESSORIES: VendorImage = { src: "/vendors/dell/tile-accessories.webp", alt: "Backpack, headset, keyboard, mouse and docking station", width: 900, height: 600 };
+
+/**
+ * Dell below-the-hero content. All copy is original OVEEQ wording grounded in the facts already on the Dell page.
+ * TODO(client): confirm every line marked below. No partner level is claimed anywhere.
+ * Category images (storage, end-user, servers, data-protection, converged, networking) are the photos supplied by the client, cropped to 4:3.
+ * Product and tile images were supplied by the client (white backgrounds, small originals, so they look soft at large sizes).
+ * TODO(assets): confirm the client holds the rights to all photos and swap in higher-resolution Dell images when available.
+ */
+const DELL_DETAIL: VendorDetail = {
+  positioning: {
+    eyebrow: "Dell in Saudi Arabia",
+    title: "Dell, specified and supported",
+    accent: "in Saudi Arabia.",
+    body: "OVEEQ is based in Riyadh. We specify, deploy and support Dell platforms for Saudi organisations, as part of one vendor-independent design.", // TODO(client): confirm wording about our Dell activity
+    pills: [
+      { icon: "cyber-consulting", label: "Riyadh-based team" },
+      { icon: "it-deployment", label: "Specify, deploy, support" },
+      { icon: "system-integration", label: "Vendor independent" },
+    ],
+    points: [
+      { icon: "data-analytics", title: "Sized to your workloads", desc: "Platforms chosen around what you run today and how you expect to grow, not around a standard bundle." },
+      { icon: "managed-it", title: "One accountable team", desc: "The same Riyadh team designs, deploys and supports the platform, so you have a single point of contact." },
+    ],
+  },
+  // EDIT HERE: partner badge. Leave `src` empty until the client confirms their Dell partner level.
+  partnerBadge: { label: "" },
+  categories: [
+    {
+      slug: "storage",
+      title: "Storage",
+      icon: "data-analytics",
+      image: IMG_STORAGE,
+      summary: "PowerStore and PowerScale storage for block, file and unstructured data, sized to the capacity and performance your applications need.",
+      bullets: ["Block, file and unstructured data", "Sized to capacity and growth", "Migration planning included"], // TODO(client): confirm migration scope
+    },
+    {
+      slug: "laptops-desktops-monitors",
+      title: "Laptops, desktops and monitors",
+      icon: "workstations",
+      image: IMG_ENDUSER,
+      summary: "Business laptops, desktops and monitors, configured and imaged to your standard and deployed to your users.",
+      bullets: ["Configured and imaged to your build", "Deployment to your teams", "Fleet refresh planning"], // TODO(client): confirm imaging and deployment services
+    },
+    {
+      slug: "servers",
+      title: "Servers",
+      icon: "servers-storage",
+      image: IMG_SERVERS,
+      summary: "PowerEdge rack, tower and modular servers for virtualisation, databases and line-of-business applications.",
+      bullets: ["Rack, tower and modular options", "Built for virtualisation and databases", "Specified around your workloads"],
+    },
+    {
+      slug: "data-protection",
+      title: "Data protection",
+      icon: "disaster-recovery",
+      image: IMG_PROTECTION,
+      summary: "Backup and recovery appliances that protect critical data and shorten the time it takes to get back to normal.",
+      bullets: ["Backup and recovery appliances", "Recovery targets agreed up front", "Tested, documented restores"], // TODO(client): confirm which Dell data protection lines we supply
+    },
+    {
+      slug: "converged-hyperconverged",
+      title: "Converged and hyperconverged",
+      icon: "system-integration",
+      image: IMG_CONVERGED,
+      summary: "Compute, storage and networking designed to work together, so capacity can be added in simple steps.", // TODO(client): confirm we supply converged and hyperconverged systems
+      bullets: ["Compute and storage designed together", "Simpler scaling", "Fewer moving parts to manage"],
+    },
+    {
+      slug: "networking-security",
+      title: "Networking and security",
+      icon: "networking",
+      image: IMG_NETWORKING,
+      summary: "Switching and security foundations that sit alongside the compute and storage layers of a Dell environment.", // TODO(client): confirm which Dell networking and security products we supply
+      bullets: ["Data centre and campus switching", "Security built into the design", "Aligned with your wider network"],
+    },
+  ],
+  benefits: {
+    eyebrow: "Why OVEEQ",
+    title: "Why work with us",
+    accent: "in Saudi Arabia.",
+    lead: "Dell technology is only part of the answer. How it is chosen, deployed and supported matters just as much.",
+    items: [
+      { icon: "cyber-consulting", featured: true, title: "Local market knowledge", text: "We work with Saudi organisations every day and design around how they operate." }, // TODO(client): confirm
+      { icon: "it-deployment", title: "End-to-end service", text: "Specification, deployment and ongoing support from one team, so nothing falls between suppliers." },
+      { icon: "managed-it", title: "A Saudi-focused approach", text: "Planning that takes account of Saudi requirements, including NCA obligations where they apply." }, // TODO(client): confirm wording on NCA
+    ],
+  },
+  process: {
+    eyebrow: "How we work",
+    title: "How we work with",
+    accent: "Dell.",
+    lead: "Every infrastructure project follows the same disciplined path, whichever brand fits best.",
+    steps: [
+      { icon: "step-discover", title: "Assess", text: "We review your current environment, workloads, growth plans and constraints before recommending anything." },
+      { icon: "step-design", title: "Specify", text: "We size and specify the right platform, compare options across brands, and document the design." },
+      { icon: "step-deploy", title: "Deploy", text: "Installation, configuration, migration and testing, with minimal disruption and full documentation." },
+      { icon: "step-support", title: "Support", text: "Monitoring, firmware and lifecycle management, and a local team that answers when you call." },
+    ],
+    note: "Whatever is specified, Dell is documented, tested and handed over with the same process we apply to every platform.",
+  },
+  featuredProducts: {
+    eyebrow: "Featured Dell products",
+    title: "Examples of what we",
+    accent: "supply.",
+    lead: "A sample of the devices we specify. Ask us for current models and pricing.",
+    // Names and specifications supplied by the client. TODO(client): check each against Dell's official product page before launch.
+    items: [
+      {
+        kind: "Business laptop",
+        name: "Dell Latitude 5520 Laptop",
+        image: IMG_LAPTOP,
+        specs: ["Intel Core i7-1185G7 vPro processor", "16GB (1x16GB) DDR4 non-ECC RAM", "M.2 1TB PCIe NVMe Class 40 solid state drive"],
+        verified: true,
+        topic: "Dell Latitude 5520 Laptop",
+      },
+      {
+        kind: "Business desktop",
+        name: "Dell OptiPlex 7000 Desktop",
+        image: IMG_DESKTOP,
+        specs: [
+          "12th Generation Intel Core i7-12700 (12 cores, 25MB cache, 20 threads, 2.1GHz to 4.9GHz, 65W)",
+          "8GB (1x8GB) DDR4 non-ECC memory",
+          "3.5 inch 1TB 7200rpm hard disk drive",
+        ],
+        verified: true,
+        topic: "Dell OptiPlex 7000 Desktop",
+      },
+      {
+        kind: "Monitor",
+        name: "Dell E2220H Monitor",
+        image: IMG_MONITOR,
+        specs: ["Screen type: active matrix TFT LCD", "Screen size: 21.5 in", "Brightness: 250 cd/m² (typical)"],
+        verified: true,
+        topic: "Dell E2220H Monitor",
+      },
+    ],
+  },
+  shortcutTiles: {
+    eyebrow: "Browse by category",
+    title: "Looking for something",
+    accent: "specific?",
+    items: [
+      { icon: "workstations", image: IMG_TILE_DESKTOPS, title: "Desktops", desc: "Business desktops for offices and workstations.", topic: "Dell desktops" },
+      { icon: "collaboration", image: IMG_TILE_MONITORS, title: "Monitors", desc: "Displays for desks, meeting rooms and control rooms.", topic: "Dell monitors" },
+      { icon: "communication", image: IMG_TILE_ACCESSORIES, title: "Accessories", desc: "Docks, keyboards, mice and other peripherals.", topic: "Dell accessories" }, // TODO(client): confirm accessories range
+    ],
+  },
+  cta: { tag: "Considering Dell?", title: "Talk to our Dell specialists in Saudi Arabia." },
+};
+
+const DETAIL: Record<string, VendorDetail> = { dell: DELL_DETAIL };
+
+/**
+ * TODO(content): neutral placeholder copy for "Why we recommend it" and "How we work with <vendor>".
+ * It makes no partner status, certification, award or performance claim; replace with
+ * vendor-specific, verified wording (or Strapi data) before launch.
+ */
+function placeholderCopy(name: string): Pick<Vendor, "why" | "approach"> {
+  return {
+    why: [
+      {
+        title: "Compared before recommended",
+        desc: `We look at ${name} next to the alternatives that fit your workload, and tell you plainly where it is, or is not, the right choice.`,
+      },
+      {
+        title: "Sized to your environment",
+        desc: `We specify ${name} around your current estate, growth plans and budget, not around a standard bundle.`,
+      },
+      {
+        title: "One team from design to support",
+        desc: `The same OVEEQ team designs, deploys and supports the ${name} platform, so there is one point of contact.`,
+      },
+    ],
+    approach: `Whatever is specified, ${name} is documented, tested and handed over with the same process we apply to every platform.`,
+  };
+}
+
+const EXTRAS: Partial<Record<CategorySlug, typeof INFRA_EXTRAS>> = { infrastructure: INFRA_EXTRAS, cybersecurity: CYBER_EXTRAS };
+
+export const VENDORS: Vendor[] = VENDOR_LIST.map((v) => {
+  const extra = EXTRAS[v.category]?.[v.slug];
+  const detail = DETAIL[v.slug];
+  return extra ? { ...v, ...extra, ...placeholderCopy(v.name), ...(detail && v.category === "infrastructure" ? { detail } : {}) } : v;
+});
+
+/** A vendor with all the fields the themed vendor templates need */
+export type ThemedVendor = Vendor & Required<Pick<Vendor, "tagline" | "capabilities" | "theme" | "why" | "approach" | "logoTreatment">>;
+
+export function isThemed(v: Vendor): v is ThemedVendor {
+  return Boolean(v.tagline && v.capabilities && v.theme && v.why && v.approach && v.logoTreatment);
+}
 
 export function getCategory(slug: CategorySlug): Category {
   return CATEGORIES[slug];

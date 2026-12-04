@@ -5,9 +5,12 @@ import VendorTemplate from "@/components/technology/infrastructure/VendorTemplat
 import { breadcrumbJsonLd } from "@/components/technology/shared/jsonLd";
 import { locales, type Locale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
-import { categoryPath, getCategory, getVendor, vendorPath, vendorsInCategory } from "@/lib/technology";
+import { categoryPath, getCategory, getVendor, isThemed, vendorPath, vendorsInCategory } from "@/lib/technology";
 import "@/styles/pages/technology.css";
 import "@/styles/pages/technology-overrides.css";
+import "@/styles/pages/technology-shared.css";
+import "@/styles/pages/technology-vendor-detail.css";
+import "@/styles/pages/technology-infrastructure.css";
 
 const category = getCategory("infrastructure");
 type Props = { params: Promise<{ locale: string; vendor: string }> };
@@ -34,12 +37,11 @@ export default async function Page({ params }: Props) {
   const { locale: l, vendor: slug } = await params;
   const locale = l as Locale;
   const vendor = getVendor(category.slug, slug);
-  if (!vendor) notFound();
+  if (!vendor || !isThemed(vendor)) notFound();
   return (
     <PageShell
       page="technology"
       locale={locale}
-      footer="compact"
       jsonLd={breadcrumbJsonLd(locale, [
         { name: category.name, path: categoryPath(category.slug) },
         { name: vendor.name, path: vendorPath(vendor) },

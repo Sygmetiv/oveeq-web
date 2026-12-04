@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PartnersPage({ params }: Props) {
   const locale = (await params).locale as Locale;
   return (
-    <PageShell page="partners" locale={locale} footer="compact">
+    <PageShell page="partners" locale={locale}>
       <PageHeroSection />
       <LandscapeSection locale={locale} />
       <ClosingSection />

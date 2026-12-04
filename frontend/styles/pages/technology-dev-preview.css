@@ -1,0 +1,12 @@
+/* TEMPORARY: only for /dev/vendor-themes. Delete with that page. */
+:root:has(.pg-technology) .txdev{background:#04060f;padding-top:90px}
+:root:has(.pg-technology) .txdev-banner{margin:0 auto 24px;max-width:1400px;padding:14px 24px;border-radius:999px;background:#fff3b0;color:#04060f;font-weight:700;text-align:center;font-size:14px}
+:root:has(.pg-technology) .txdev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1500px;margin:0 auto;padding:0 24px 48px}
+:root:has(.pg-technology) .txdev-cell{border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,0.12)}
+:root:has(.pg-technology) .txdev-cell .tx-hero{min-height:0;padding:36px 32px 32px}
+:root:has(.pg-technology) .txdev-cell .tx-hero-inner{grid-template-columns:minmax(0,1fr);gap:20px}
+:root:has(.pg-technology) .txdev-cell .tx-hero-visual{order:-1;max-width:320px;justify-self:center}
+:root:has(.pg-technology) .txdev-cell .tx-vlogo{height:120px}
+:root:has(.pg-technology) .txdev-cell h1{font-size:30px}
+:root:has(.pg-technology) .txdev-meta{margin:0;padding:10px 20px;background:#0b1224;color:#cfe1ff;font:12px/1.4 ui-monospace,monospace}
+@media(max-width:900px){:root:has(.pg-technology) .txdev-grid{grid-template-columns:minmax(0,1fr)}}

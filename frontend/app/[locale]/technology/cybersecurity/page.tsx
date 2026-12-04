@@ -7,6 +7,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { categoryPath, getCategory } from "@/lib/technology";
 import "@/styles/pages/technology.css";
 import "@/styles/pages/technology-overrides.css";
+import "@/styles/pages/technology-shared.css";
+import "@/styles/pages/technology-cybersecurity.css";
 
 const category = getCategory("cybersecurity");
 type Props = { params: Promise<{ locale: string }> };
@@ -22,7 +24,6 @@ export default async function Page({ params }: Props) {
     <PageShell
       page="technology"
       locale={locale}
-      footer="compact"
       jsonLd={breadcrumbJsonLd(locale, [{ name: category.name, path: categoryPath(category.slug) }])}
     >
       <CategoryTemplate locale={locale} />

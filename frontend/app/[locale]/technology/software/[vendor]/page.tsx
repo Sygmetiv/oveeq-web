@@ -39,7 +39,6 @@ export default async function Page({ params }: Props) {
     <PageShell
       page="technology"
       locale={locale}
-      footer="compact"
       jsonLd={breadcrumbJsonLd(locale, [
         { name: category.name, path: categoryPath(category.slug) },
         { name: vendor.name, path: vendorPath(vendor) },

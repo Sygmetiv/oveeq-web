@@ -1,40 +1,11 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
+import "@/styles/footer.css";
 
-/**
- * The original site has two footers: the full one (home, services) and a compact
- * one (about, partners, contact). Both are kept exactly, including their links.
- */
-export default function Footer({ locale, variant }: { locale: Locale; variant: "full" | "compact" }) {
-  if (variant === "compact") {
-    return (
-      <footer data-nav="dark">
-        <div>
-          <div className="f-logo">
-            <img src="/assets/logos/brandmark-reverse.png" alt="OVEEQ" />
-          </div>
-          <div className="f-tag">Powering Saudi ambition through world-class technology.</div>
-        </div>
-        <ul className="f-links">
-          <li>
-            <Link href={`/${locale}/services`}>Services</Link>
-          </li>
-          <li>
-            <Link href={`/${locale}/about`}>About</Link>
-          </li>
-          <li>
-            <Link href={`/${locale}/partners`}>Technology</Link>
-          </li>
-          <li>
-            <Link href={`/${locale}/contact`}>Contact</Link>
-          </li>
-        </ul>
-        <div className="f-copy">© 2026 OVEEQ Technologies. All rights reserved.</div>
-      </footer>
-    );
-  }
+/** The one site footer, used on every page (styles in styles/footer.css). */
+export default function Footer({ locale }: { locale: Locale }) {
   return (
-    <footer data-nav="dark">
+    <footer className="site-footer" data-nav="dark">
       <div className="footer-orb" />
       <div className="footer-inner">
         <div>

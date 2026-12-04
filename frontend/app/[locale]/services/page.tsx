@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicesPage({ params }: Props) {
   const locale = (await params).locale as Locale;
   return (
-    <PageShell page="services" locale={locale} footer="full" effects={{ pillarNav: true }}>
+    <PageShell page="services" locale={locale} effects={{ pillarNav: true }}>
       <PageHeroSection />
       <PillarNavWrapSection />
       <HardwareSection locale={locale} />

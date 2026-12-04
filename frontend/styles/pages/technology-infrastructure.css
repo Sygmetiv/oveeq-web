@@ -1,0 +1,17 @@
+/*
+ * Infrastructure category only: the data-centre scene. Shared tokens and components are in technology-shared.css.
+ * Selectors are prefixed with :root:has(.pg-technology) by a build step (see technology-shared.css).
+ */
+/* ================= data-centre scene (category hero) ================= */
+:root:has(.pg-technology) .tx-scene{position:relative;width:100%;aspect-ratio:5/4;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 58%,transparent 100%)}
+:root:has(.pg-technology) .tx-scene-photo{opacity:.55}
+:root:has(.pg-technology) .tx-scene-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+:root:has(.pg-technology) .tx-far{filter:blur(1.1px);opacity:.92}
+:root:has(.pg-technology) .tx-led{animation:tx-blink 2.6s ease-in-out infinite}
+:root:has(.pg-technology) .tx-beam{animation:tx-beam 6s ease-in-out infinite}
+@keyframes tx-beam{0%,100%{opacity:.35}50%{opacity:.85}}
+:root:has(.pg-technology) .tx-path{stroke-dasharray:3 14;animation:tx-flow 2.8s linear infinite}
+:root:has(.pg-technology) .tx-path-2{animation-duration:3.6s;animation-direction:reverse;opacity:.7}
+@keyframes tx-flow{to{stroke-dashoffset:-34}}
+:root:has(.pg-technology) .tx-particle{opacity:0;animation:tx-particle 9s ease-in-out infinite}
+@keyframes tx-particle{0%{opacity:0;transform:translateY(0)}25%{opacity:.8}75%{opacity:.5}100%{opacity:0;transform:translateY(-46px)}}

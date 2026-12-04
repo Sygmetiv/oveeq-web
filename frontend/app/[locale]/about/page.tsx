@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function AboutPage({ params }: Props) {
   const locale = (await params).locale as Locale;
   return (
-    <PageShell page="about" locale={locale} footer="compact">
+    <PageShell page="about" locale={locale}>
       <PageHeroSection />
       <StorySection />
       <ValuesSection />

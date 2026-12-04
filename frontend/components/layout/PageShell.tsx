@@ -16,7 +16,6 @@ import { PAGE_JSON_LD } from "@/lib/jsonld";
 export default function PageShell({
   page,
   locale,
-  footer,
   active,
   jsonLd,
   effects = {},
@@ -25,7 +24,6 @@ export default function PageShell({
   /** Selects the scoped stylesheet; for the five original pages also the nav item + JSON-LD */
   page: StyleScope;
   locale: Locale;
-  footer: "full" | "compact";
   /** Highlighted menu item (defaults to `page`) */
   active?: NavPage;
   /** Structured data (defaults to the original page's JSON-LD) */
@@ -39,7 +37,7 @@ export default function PageShell({
       <ScrollProgress />
       <Header locale={locale} active={active ?? (page === "technology" ? "partners" : page)} />
       {children}
-      <Footer locale={locale} variant={footer} />
+      <Footer locale={locale} />
       <PageEffects {...effects} />
     </div>
   );

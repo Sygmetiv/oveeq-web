@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 // Same behaviour as handleSubmit() in the original contact.html: FormSubmit AJAX endpoint,
 // honeypot spam trap, identical payload keys, button states and status messages.
@@ -12,6 +12,14 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   // Like the original, the error message stays visible while a retry is being sent.
   const [hadError, setHadError] = useState(false);
+  const needsRef = useRef<HTMLTextAreaElement>(null);
+
+  // Vendor pages link here with ?topic=<product or category>; pre-fill the message so the enquiry has context.
+  useEffect(() => {
+    const topic = new URLSearchParams(window.location.search).get("topic")?.trim().slice(0, 120);
+    const box = needsRef.current;
+    if (topic && box && !box.value) box.value = `I would like to talk to an expert about: ${topic}.\n\n`;
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -106,6 +114,7 @@ export default function ContactForm() {
         <textarea
           className="form-textarea"
           name="Your_Needs"
+          ref={needsRef}
           placeholder="Describe your current situation, challenges, and what you're hoping to achieve. The more context you share, the more useful our first conversation will be."
           required
         />

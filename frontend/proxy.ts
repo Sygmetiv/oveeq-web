@@ -20,7 +20,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, static assets, metadata files and the old *.html URLs
+  // Skip Next internals, static assets (assets, vendors), metadata files and the old *.html URLs
   // (those get permanent redirects in next.config.ts).
-  matcher: ["/((?!_next|api|assets|favicon.ico|robots.txt|sitemap.xml|.*\\.html$).*)"],
+  matcher: ["/((?!_next|api|assets|vendors|favicon.ico|robots.txt|sitemap.xml|.*\\.html$).*)"],
 };
