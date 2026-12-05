@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import Header, { type NavPage } from "@/components/layout/Header";
 import PageEffects from "@/components/layout/PageEffects";
 import ScrollProgress from "@/components/layout/ScrollProgress";
+import { content } from "@/lib/content";
 import type { Locale, StyleScope } from "@/lib/i18n";
 import { PAGE_JSON_LD } from "@/lib/jsonld";
 
@@ -13,7 +14,7 @@ import { PAGE_JSON_LD } from "@/lib/jsonld";
  * page's scoped stylesheet keys on: styles/pages/<page>.css only applies while
  * this page is mounted (see scripts/scope-css.mjs).
  */
-export default function PageShell({
+export default async function PageShell({
   page,
   locale,
   active,
@@ -31,11 +32,23 @@ export default function PageShell({
   effects?: { countUp?: boolean; magnetic?: boolean; pillarNav?: boolean };
   children: ReactNode;
 }) {
+  const [infrastructure, cybersecurity, software] = await Promise.all(
+    (["infrastructure", "cybersecurity", "software"] as const).map((c) =>
+      content.getVendors(c, locale),
+    ),
+  );
+  const menu = { infrastructure, cybersecurity, software };
   return (
     <div className={`pg-${page}`} style={{ display: "contents" }}>
-      <JsonLd data={jsonLd ?? (page === "technology" ? [] : PAGE_JSON_LD[page])} />
+      <JsonLd
+        data={jsonLd ?? (page === "technology" ? [] : PAGE_JSON_LD[page])}
+      />
       <ScrollProgress />
-      <Header locale={locale} active={active ?? (page === "technology" ? "partners" : page)} />
+      <Header
+        locale={locale}
+        active={active ?? (page === "technology" ? "partners" : page)}
+        menu={menu}
+      />
       {children}
       <Footer locale={locale} />
       <PageEffects {...effects} />

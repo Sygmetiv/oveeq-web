@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 
+/** Vendor links of the Technology mega menu, read from the content provider by PageShell */
+export type NavMenu = Partial<Record<"infrastructure" | "cybersecurity" | "software", { slug: string; name: string }[]>>;
+
 export type NavPage = "home" | "about" | "services" | "partners" | "contact";
 
 /**
@@ -15,7 +18,7 @@ export type NavPage = "home" | "about" | "services" | "partners" | "contact";
  *    closes on link click and when the window grows past 860px
  * The "Technology" mega-dropdown is pure CSS (:hover / :focus-within).
  */
-export default function Header({ locale, active }: { locale: Locale; active: NavPage }) {
+export default function Header({ locale, active, menu }: { locale: Locale; active: NavPage; menu?: NavMenu }) {
   const navRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -94,36 +97,11 @@ export default function Header({ locale, active }: { locale: Locale; active: Nav
                     </Link>
                   </div>
                   <ul className="nav-dd-sublist">
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/dell`}>Dell</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/cisco`}>Cisco</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/hpe-aruba`}>HPE / Aruba</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/synology`}>Synology</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/exagrid`}>ExaGrid</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/kemp`}>KEMP</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/radware`}>Radware</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/f5`}>F5</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/schneider-electric`}>Schneider Electric</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/infrastructure/panduit`}>Panduit</Link>
-                    </li>
+                    {(menu?.infrastructure ?? []).map((v) => (
+                      <li key={v.slug}>
+                        <Link href={`/${locale}/technology/infrastructure/${v.slug}`}>{v.name}</Link>
+                      </li>
+                    ))}
                   </ul>
                 </div>
                 <div className="nav-dd-col">
@@ -142,36 +120,11 @@ export default function Header({ locale, active }: { locale: Locale; active: Nav
                     </Link>
                   </div>
                   <ul className="nav-dd-sublist">
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/palo-alto-networks`}>Palo Alto Networks</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/crowdstrike`}>CrowdStrike</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/fortinet`}>Fortinet</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/sophos`}>Sophos</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/kaspersky`}>Kaspersky</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/trend-micro`}>Trend Micro</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/beyondtrust`}>BeyondTrust</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/barracuda`}>Barracuda</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/linkshadow`}>LinkShadow</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/cybersecurity/gfi-software`}>GFI Software</Link>
-                    </li>
+                    {(menu?.cybersecurity ?? []).map((v) => (
+                      <li key={v.slug}>
+                        <Link href={`/${locale}/technology/cybersecurity/${v.slug}`}>{v.name}</Link>
+                      </li>
+                    ))}
                   </ul>
                 </div>
                 <div className="nav-dd-col">
@@ -190,36 +143,11 @@ export default function Header({ locale, active }: { locale: Locale; active: Nav
                     </Link>
                   </div>
                   <ul className="nav-dd-sublist">
-                    <li>
-                      <Link href={`/${locale}/technology/software/microsoft`}>Microsoft</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/vmware`}>VMware</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/veeam`}>Veeam</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/red-hat`}>Red Hat</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/adobe`}>Adobe</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/acronis`}>Acronis</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/avaya`}>Avaya</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/ribbon`}>Ribbon</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/veritas`}>Veritas</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/technology/software/logitech`}>Logitech</Link>
-                    </li>
+                    {(menu?.software ?? []).map((v) => (
+                      <li key={v.slug}>
+                        <Link href={`/${locale}/technology/software/${v.slug}`}>{v.name}</Link>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>

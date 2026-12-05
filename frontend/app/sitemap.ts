@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { CATEGORY_SLUGS, categoryPath, VENDORS, vendorPath } from "@/lib/technology";
+import { content } from "@/lib/content";
+import { CATEGORY_SLUGS, categoryPath, vendorPath } from "@/lib/technology";
 
 // The original sitemap.xml pages (same priorities), plus the technology category and vendor pages.
 // Only /en is listed: /ar is noindex until it is translated.
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const vendors = await content.getAllVendorParams("en");
   return [
     { url: `${SITE_URL}/en`, changeFrequency: "weekly", priority: 1.0 },
     { url: `${SITE_URL}/en/services`, changeFrequency: "monthly", priority: 0.9 },
@@ -16,6 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...VENDORS.map((v) => ({ url: `${SITE_URL}/en${vendorPath(v)}`, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...vendors.map((v) => ({ url: `${SITE_URL}/en${vendorPath(v)}`, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
 }

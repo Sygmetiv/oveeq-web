@@ -303,3 +303,73 @@
 :root:has(.pg-technology) .tx-strip strong{color:#fff;font-weight:700}
 :root:has(.pg-technology) .tx-strip-icon{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--vendor-ink-dark);box-shadow:0 0 12px var(--vendor-glow)}
 @media(max-width:560px){:root:has(.pg-technology) .tx-strip{padding:14px 20px;border-radius:30px;font-size:13.5px}}
+
+/* ================= shared page hero (PageHero): Infrastructure category + vendor pages ================= */
+:root:has(.pg-technology) .pg-hero{--hero-h:min(100svh,720px);position:relative;overflow:hidden;overflow-x:clip;color:#fff;min-height:var(--hero-h);display:flex;flex-direction:column;padding:112px 0 40px;
+  background:
+    radial-gradient(ellipse 62% 74% at 82% 40%,color-mix(in srgb,var(--vendor-glow) var(--vendor-glow-strength,30%),transparent) 0%,transparent 70%),
+    linear-gradient(135deg,#04060f 0%,#050a22 40%,var(--vendor-deep) 100%)}
+:root:has(.pg-technology) .pg-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--vendor-glow) 18%,transparent) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+:root:has(.pg-technology) .pg-hero-calm .tx-orb{animation:none}
+/* same box as the header (.nav): width, max-width and the 24px inner padding that sits left of the logo */
+:root:has(.pg-technology) .pg-hero-container{position:relative;z-index:2;width:calc(100% - 80px);max-width:1280px;margin:0 auto;padding-inline:24px;display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+:root:has(.pg-technology) .pg-hero-main{flex:1;display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(24px,4vw,56px);align-items:center}
+:root:has(.pg-technology) .pg-hero-copy{min-width:0}
+:root:has(.pg-technology) .pg-hero-title{font-size:clamp(2.5rem,5vw,4.25rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;margin:0 0 22px;text-wrap:balance;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal}
+:root:has(.pg-technology) .pg-hero-sub{font-size:clamp(17px,1.4vw,18px);line-height:1.7;font-weight:300;color:rgba(255,255,255,0.78);max-width:60ch;margin:0 0 28px;text-wrap:pretty}
+:root:has(.pg-technology) .pg-hero-actions{display:flex;flex-wrap:wrap;gap:14px}
+:root:has(.pg-technology) .pg-hero-media{min-width:0;display:flex;justify-content:center}
+:root:has(.pg-technology) .pg-hero-media-box{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;width:min(100%,520px,calc(var(--hero-h) - 290px))}
+:root:has(.pg-technology) .pg-hero-media-box>.tx-vlogo{width:100%;height:100%;max-width:none}
+:root:has(.pg-technology) .pg-hero-media-box>.tx-scene{width:100%;height:auto;max-height:100%}
+:root:has(.pg-technology) .pg-hero-stats{margin-top:24px;max-width:560px;width:100%}
+:root:has(.pg-technology) .pg-hero-stats .tx-stats{margin-top:0;max-width:none}
+@media(max-width:1024px){
+  /* same as the header at this width: 16px outer gap + 16px inner padding */
+  :root:has(.pg-technology) .pg-hero-container{width:calc(100% - 32px);padding-inline:16px}
+}
+@media(max-width:1099px){
+  /* single column: copy, then a compact media box, then the stats. The hero is only as tall as its content. */
+  :root:has(.pg-technology) .pg-hero{min-height:0;padding:100px 0 36px}
+  :root:has(.pg-technology) .pg-hero-main{grid-template-columns:minmax(0,1fr);gap:28px;align-content:start;padding-bottom:0}
+  :root:has(.pg-technology) .pg-hero-media-box{aspect-ratio:auto;width:100%;max-width:480px;height:300px}
+  :root:has(.pg-technology) .pg-hero-media-box>.tx-scene{width:auto;height:100%;max-width:100%;aspect-ratio:5/4}
+  :root:has(.pg-technology) .pg-hero-stats{max-width:none}
+  /* the floating glass cards need the room of the two-column hero: they show from 1100px up */
+  :root:has(.pg-technology) .pg-hero-media-box>.tx-glass{display:none}
+}
+@media(max-width:899px){
+  :root:has(.pg-technology) .pg-hero{padding:96px 0 32px}
+  :root:has(.pg-technology) .pg-hero-main{gap:24px}
+  :root:has(.pg-technology) .pg-hero-title{font-size:clamp(2.25rem,5.4vw,2.75rem)}
+  :root:has(.pg-technology) .pg-hero-media-box{height:260px}
+}
+@media(max-width:560px){
+  :root:has(.pg-technology) .pg-hero{padding:clamp(84px,22vw,96px) 0 28px}
+  :root:has(.pg-technology) .pg-hero-main{gap:18px}
+  :root:has(.pg-technology) .pg-hero-title{font-size:clamp(1.75rem,8vw,2.25rem);line-height:1.08;margin-bottom:14px}
+  /* long highlighted phrases may wrap between words on narrow phones instead of overflowing */
+  :root:has(.pg-technology) .pg-hero-title .tx-highlight{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  :root:has(.pg-technology) .pg-hero-sub{font-size:16px;line-height:1.6;margin-bottom:20px}
+  :root:has(.pg-technology) .pg-hero-actions{gap:10px}
+  :root:has(.pg-technology) .pg-hero-actions .tx-btn{width:100%}
+  :root:has(.pg-technology) .pg-hero-media-box{height:220px}
+  :root:has(.pg-technology) .pg-hero-stats{margin-top:0}
+  /* compact 3-up stats: one row, no wrapping */
+  :root:has(.pg-technology) .pg-hero .tx-stats{flex-wrap:nowrap;row-gap:0;gap:0}
+  :root:has(.pg-technology) .pg-hero .tx-stat{flex:1 1 0;min-width:0;padding:14px 10px 0 0;margin-right:10px}
+  :root:has(.pg-technology) .pg-hero .tx-stat:last-child{margin-right:0;padding-right:0}
+  :root:has(.pg-technology) .pg-hero .tx-stat-num{font-size:22px;margin-bottom:4px}
+  :root:has(.pg-technology) .pg-hero .tx-stat-label{font-size:13px;line-height:1.3;overflow-wrap:anywhere}
+}
+
+/* ================= slim band directly below the hero (PageHero `strip`): in the flow, adds no height to the hero ================= */
+:root:has(.pg-technology) .pg-strip{position:relative;z-index:3;background:#050a22;border-top:1px solid color-mix(in srgb,var(--vendor-glow) 34%,transparent);border-bottom:1px solid rgba(255,255,255,0.06);padding:12px 16px}
+:root:has(.pg-technology) .pg-strip-inner{display:flex;align-items:center;justify-content:center;gap:12px;max-width:1280px;margin:0 auto;min-height:28px;color:rgba(255,255,255,0.82);font-size:14.5px;line-height:1.5;text-align:center;text-wrap:balance}
+:root:has(.pg-technology) .pg-strip-inner strong{color:#fff;font-weight:700}
+@media(max-width:560px){:root:has(.pg-technology) .pg-strip-inner{font-size:14px;align-items:flex-start;text-align:left}:root:has(.pg-technology) .pg-strip .tx-strip-icon{margin-top:6px}}
+
+/* ================= hero text floors (13px minimum for labels and buttons) ================= */
+:root:has(.pg-technology) .pg-hero .tx-eyebrow{font-size:13px}
+:root:has(.pg-technology) .pg-hero .tx-btn{font-size:14px;letter-spacing:0.08em;min-height:48px}
+:root:has(.pg-technology) .pg-hero .tx-stat-label{font-size:13px}

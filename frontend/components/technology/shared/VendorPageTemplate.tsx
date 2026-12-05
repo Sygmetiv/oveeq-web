@@ -1,24 +1,20 @@
-import HeroShell from "./HeroShell";
 import HowWeDeliver from "./HowWeDeliver";
 import { noBreak } from "./nobreak";
+import PageHero from "./PageHero";
 import PillButton from "./PillButton";
 import PillCta from "./PillCta";
-import VendorBenefits from "./VendorBenefits";
-import VendorCategoryBlocks from "./VendorCategoryBlocks";
-import VendorIntro from "./VendorIntro";
 import VendorLogo from "./VendorLogo";
-import VendorProcess from "./VendorProcess";
-import VendorProducts from "./VendorProducts";
-import VendorShortcutTiles from "./VendorShortcutTiles";
 import VendorPager from "./VendorPager";
 import VendorThemeProvider from "./VendorThemeProvider";
+import { format, getDictionary } from "@/lib/content/dictionary";
+import type { VendorSummary } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import { categoryPath, getCategory, isThemed, vendorsInCategory, type CategorySlug, type ThemedVendor } from "@/lib/technology";
 import { VendorFamilies, VendorOverview, VendorWhy } from "./VendorSections";
 
 /**
- * Vendor page shared by the Infrastructure and Cybersecurity templates: one layout, the colours come from vendor.theme.
- * Order: hero → overview → product families → why we recommend → how we work → cta → previous / next.
+ * LEGACY vendor page, used only by Cybersecurity until its vendors move to content/vendors/.
+ * Infrastructure uses VendorPage (typed Vendor from the content provider).
  */
 export default function VendorPageTemplate({
   locale,
@@ -30,21 +26,27 @@ export default function VendorPageTemplate({
   locale: Locale;
   vendor: ThemedVendor;
   categorySlug: CategorySlug;
-  /** Label of the secondary hero button, e.g. "Infrastructure" or "Back to Cybersecurity" */
   backLabel: string;
-  /** Extra class on the theme wrapper for category-specific CSS (e.g. "tx-cy") */
   themeClass?: string;
 }) {
   const category = getCategory(categorySlug);
-  const detail = vendor.detail;
+  const dict = getDictionary(locale);
   const list = vendorsInCategory(category.slug).filter(isThemed);
   const i = list.findIndex((v) => v.slug === vendor.slug);
-  const prev = list[(i - 1 + list.length) % list.length];
-  const next = list[(i + 1) % list.length];
+  const summary = (v: ThemedVendor, order: number): VendorSummary => ({
+    slug: v.slug,
+    category: v.category,
+    order,
+    name: v.name,
+    logo: { src: v.logo, darkSrc: v.logoDark, alt: v.logoAlt, treatment: v.logoTreatment ?? "original" },
+    theme: { accent: v.theme.accent, accentLight: v.theme.accentLight, deep: v.theme.accentDeep, glow: v.theme.glow },
+  });
+  const pi = (i - 1 + list.length) % list.length;
+  const ni = (i + 1) % list.length;
 
   return (
     <VendorThemeProvider theme={vendor.theme} className={themeClass}>
-      <HeroShell
+      <PageHero
         eyebrow={category.name}
         eyebrowTone="vendor"
         highlight={vendor.name}
@@ -53,7 +55,7 @@ export default function VendorPageTemplate({
         actions={
           <>
             <PillButton href={`/${locale}/contact`}>
-              Talk to us about {vendor.name} <span aria-hidden="true">→</span>
+              {format(dict.hero.talkAbout, { vendor: vendor.name })} <span aria-hidden="true">→</span>
             </PillButton>
             <PillButton href={`/${locale}${categoryPath(category.slug)}`} variant="ghost">
               <span aria-hidden="true">←</span> {backLabel}
@@ -65,46 +67,27 @@ export default function VendorPageTemplate({
           { value: String(category.process.steps.length), label: "Delivery steps" },
           { value: "100%", label: "Vendor independent" },
         ]}
-        visual={<VendorLogo logo={vendor.logoDark ?? vendor.logo} alt={`${vendor.logoAlt} logo`} treatment={vendor.logoTreatment} />}
+        media={<VendorLogo logo={vendor.logoDark ?? vendor.logo} alt={`${vendor.logoAlt} logo`} treatment={vendor.logoTreatment} />}
         calm
       />
-      {detail ? (
-        <>
-          <VendorIntro detail={detail} />
-          <VendorCategoryBlocks detail={detail} vendorName={vendor.name} locale={locale} />
-          <VendorBenefits detail={detail} />
-        </>
-      ) : (
-        <>
-          <VendorOverview vendor={vendor} />
-          <VendorFamilies vendor={vendor} />
-          <VendorWhy vendor={vendor} />
-        </>
-      )}
-      {detail?.process ? (
-        <VendorProcess process={detail.process} />
-      ) : (
-        <HowWeDeliver
-          eyebrow="How we work"
-          title="How we work with"
-          accent={vendor.name}
-          lead={category.process.body}
-          steps={category.process.steps}
-          note={vendor.approach}
-        />
-      )}
-      {detail && (
-        <>
-          <VendorProducts detail={detail} locale={locale} />
-          <VendorShortcutTiles detail={detail} locale={locale} />
-        </>
-      )}
+      <VendorOverview name={vendor.name} overview={vendor.overview} capabilities={vendor.capabilities} dict={dict} />
+      <VendorFamilies name={vendor.name} items={vendor.items} dict={dict} />
+      <VendorWhy name={vendor.name} why={vendor.why} dict={dict} />
+      <HowWeDeliver
+        eyebrow={dict.generic.deliver.eyebrow}
+        title={dict.generic.deliver.title}
+        accent={vendor.name}
+        lead={category.process.body}
+        steps={category.process.steps}
+        note={vendor.approach}
+      />
       <PillCta
         href={`/${locale}/contact`}
-        tag={detail?.cta.tag ?? `Considering ${vendor.name}?`}
-        title={detail?.cta.title ?? "Tell us about your environment and we will tell you honestly if it fits."}
+        tag={format(dict.cta.defaultTag, { vendor: vendor.name })}
+        title={dict.cta.defaultTitle}
+        button={dict.cta.button}
       />
-      <VendorPager locale={locale} category={category} prev={prev} next={next} />
+      <VendorPager locale={locale} category={category} prev={summary(list[pi], pi)} next={summary(list[ni], ni)} dict={dict} />
     </VendorThemeProvider>
   );
 }

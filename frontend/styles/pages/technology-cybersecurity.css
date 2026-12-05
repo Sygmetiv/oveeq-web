@@ -32,7 +32,7 @@
 @keyframes cy-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
 /* ================= vendor pages: security brands (many red / orange) stay dark and premium ================= */
-:root:has(.pg-technology) .tx-cy.tx-vendor-themed .tx-hero::before{background-image:radial-gradient(circle,color-mix(in oklch,var(--vendor-glow) 14%,transparent) 1px,transparent 1px)}
+:root:has(.pg-technology) .tx-cy.tx-vendor-themed .pg-hero::before{background-image:radial-gradient(circle,color-mix(in oklch,var(--vendor-glow) 14%,transparent) 1px,transparent 1px)}
 :root:has(.pg-technology) .tx-cy.tx-vendor-themed .tx-cta{background:linear-gradient(115deg,var(--vendor-deep) 0%,color-mix(in oklch,var(--vendor-deep) 78%,var(--vendor-accent)) 100%)}
 
 /* ================= logo cards: equal logo box so every logo sits on the same baseline ================= */
@@ -44,11 +44,9 @@
 :root:has(.pg-technology) .tx-cy .tx-glass-label{line-height:1.35;letter-spacing:0.08em}
 
 /* ================= responsive ================= */
-@media(max-width:1100px){
-  /* single column: the visual first scaled to fit, the glass cards become a neat wrapped row under it */
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-hero-visual{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:460px}
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-shield{flex:0 0 100%;max-width:400px}
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-glass{position:static;animation:none;flex:1 1 168px;max-width:none;inset:auto}
+@media(max-width:1099px){
+  /* the media box is a fixed height here: the shield fits the box, the glass cards stay at its corners */
+  :root:has(.pg-technology) .pg-hero-media-box>.tx-shield{width:auto;height:100%;max-width:100%;aspect-ratio:1/1;margin:0}
 }
 @media(max-width:900px){
   :root:has(.pg-technology) .tx-cy .tx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -60,15 +58,7 @@
 @media(max-width:640px){
   /* lighter effects on mobile */
   :root:has(.pg-technology) .tx-cy .tx-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,20,46,0.7)}
-  :root:has(.pg-technology) .tx-cy .tx-strip{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,12,32,0.92)}
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-g3,:root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-g4{display:block}
   :root:has(.pg-technology) .tx-radar{animation-duration:14s}
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-shield{flex-basis:116%;max-width:none;margin:-4% -8%}
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-glass{padding:10px 12px;border-radius:18px;flex-basis:140px}
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-glass-label{font-size:10.5px}
-}
-@media(max-width:400px){
-  :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-g3,:root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-g4{display:none}
 }
 
 /* ================= reduced motion ================= */

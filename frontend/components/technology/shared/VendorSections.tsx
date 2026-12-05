@@ -1,20 +1,18 @@
+import type { Dictionary } from "@/lib/content/dictionary";
+import { format } from "@/lib/content/dictionary";
+import type { Item } from "@/lib/content/types";
 import { ICONS } from "@/components/technology/shared/icons";
 import SectionHead from "@/components/technology/shared/SectionHead";
-import type { ThemedVendor } from "@/lib/technology";
 
 /** Overview: the vendor's summary and capability pills. */
-export function VendorOverview({ vendor }: { vendor: ThemedVendor }) {
+export function VendorOverview({ name, overview, capabilities, dict }: { name: string; overview: string; capabilities: string[]; dict: Dictionary }) {
+  const t = dict.generic.overview;
   return (
     <section className="tx-section tx-overview" data-nav="light">
       <div className="tx-grid-orb" aria-hidden="true" />
-      <SectionHead
-        eyebrow="Overview"
-        title={`${vendor.name} in`}
-        accent="our practice."
-        lead={vendor.overview}
-      />
-      <ul className="tx-pills reveal d1 hidden" aria-label={`${vendor.name} capabilities`}>
-        {vendor.capabilities.map((c) => (
+      <SectionHead eyebrow={t.eyebrow} title={format(t.title, { vendor: name })} accent={t.accent} lead={overview} />
+      <ul className="tx-pills reveal d1 hidden" aria-label={format(t.aria, { vendor: name })}>
+        {capabilities.map((c) => (
           <li className="tx-pill" key={c}>
             {c}
           </li>
@@ -24,18 +22,13 @@ export function VendorOverview({ vendor }: { vendor: ThemedVendor }) {
   );
 }
 
-/** Product families as pill cards (the vendor's items from the data file). */
-export function VendorFamilies({ vendor }: { vendor: ThemedVendor }) {
+/** Product families as pill cards. */
+export function VendorFamilies({ name, items, dict }: { name: string; items: Item[]; dict: Dictionary }) {
   return (
     <section className="tx-section tx-families" data-nav="light">
-      <SectionHead
-        eyebrow="Product families"
-        title="What we do with"
-        accent={vendor.name}
-        lead="The product families we specify, deploy and support."
-      />
+      <SectionHead eyebrow={dict.families.eyebrow} title={dict.families.title} accent={name} lead={dict.generic.families.lead} />
       <ul className="tx-offer-grid">
-        {vendor.items.map((item, n) => (
+        {items.map((item, n) => (
           <li className={`tx-offer-card reveal d${Math.min(n, 3)} hidden`} key={item.name}>
             <span className="tx-offer-icon">{ICONS[item.icon]}</span>
             <div>
@@ -50,19 +43,14 @@ export function VendorFamilies({ vendor }: { vendor: ThemedVendor }) {
 }
 
 /** "Why we recommend it": three glass cards on the vendor's deep colour. */
-export function VendorWhy({ vendor }: { vendor: ThemedVendor }) {
+export function VendorWhy({ name, why, dict }: { name: string; why: { title: string; desc: string }[]; dict: Dictionary }) {
+  const t = dict.generic.why;
   return (
     <section className="tx-section tx-why" data-nav="dark">
       <div className="tx-orb tx-orb-b" aria-hidden="true" />
-      <SectionHead
-        dark
-        eyebrow="Why we recommend it"
-        title={`Why we recommend`}
-        accent={vendor.name}
-        lead="Honest reasons, and honest limits."
-      />
+      <SectionHead dark eyebrow={t.eyebrow} title={t.title} accent={name} lead={t.lead} />
       <ul className="tx-why-grid">
-        {vendor.why.map((w, n) => (
+        {why.map((w, n) => (
           <li className={`tx-why-card reveal d${n} hidden`} key={w.title}>
             <span className="tx-why-num" aria-hidden="true">
               {String(n + 1).padStart(2, "0")}

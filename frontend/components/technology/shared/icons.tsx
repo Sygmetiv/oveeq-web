@@ -5,6 +5,10 @@ export type IconKey =
   | "cloud-migration"
   | "cloud-services"
   | "collaboration"
+  | "data-shield"
+  | "email"
+  | "endpoint"
+  | "identity"
   | "communication"
   | "cyber-consulting"
   | "cyber-software"
@@ -24,7 +28,38 @@ export type IconKey =
   | "system-integration"
   | "workstations";
 
+const LINE = { fill: "none", stroke: "currentColor", strokeWidth: 16, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
 export const ICONS: Record<IconKey, ReactElement> = {
+  // Cybersecurity domain icons, drawn in the same duotone style as the Services icons
+  "data-shield": (
+    <svg viewBox="0 0 256 256" fill="currentColor">
+      <path d="M216,60v60c0,56-40,88-88,104C80,208,40,176,40,120V60l88-28Z" opacity="0.2" />
+      <path d="M128,32,40,60v60c0,56,40,88,88,104,48-16,88-48,88-104V60Z" {...LINE} />
+      <path d="M92,128l24,24,48-48" {...LINE} />
+    </svg>
+  ),
+  email: (
+    <svg viewBox="0 0 256 256" fill="currentColor">
+      <rect x="32" y="56" width="192" height="144" rx="16" opacity="0.2" />
+      <rect x="32" y="56" width="192" height="144" rx="16" {...LINE} />
+      <path d="M40,72l88,72,88-72" {...LINE} />
+    </svg>
+  ),
+  endpoint: (
+    <svg viewBox="0 0 256 256" fill="currentColor">
+      <rect x="40" y="52" width="176" height="116" rx="12" opacity="0.2" />
+      <rect x="40" y="52" width="176" height="116" rx="12" {...LINE} />
+      <path d="M92,208h72M128,168v40" {...LINE} />
+    </svg>
+  ),
+  identity: (
+    <svg viewBox="0 0 256 256" fill="currentColor">
+      <circle cx="128" cy="96" r="44" opacity="0.2" />
+      <circle cx="128" cy="96" r="44" {...LINE} />
+      <path d="M44,216a84,76 0 0 1 168,0" {...LINE} />
+    </svg>
+  ),
   "cloud-migration": (
     <svg viewBox="0 0 256 256" fill="currentColor">
       <path d="M240,128a80,80,0,0,1-80,80H72A56,56,0,1,1,85.92,97.74l0,.1A80,80,0,0,1,240,128Z" opacity="0.2" />

@@ -1,20 +1,36 @@
 import Image from "next/image";
-import { quoteHref, type VendorDetail } from "@/lib/technology";
+import type { Dictionary } from "@/lib/content/dictionary";
+import { quoteHref } from "@/lib/content/links";
+import type { Vendor } from "@/lib/content/types";
 import PillButton from "./PillButton";
 import SectionHead from "./SectionHead";
+import VendorArt from "./VendorArt";
 
-/** Featured products: image on a soft glow, three spec bullets and a "Request a quote" button. No shop, so quotes go to the contact page. */
-export default function VendorProducts({ detail, locale }: { detail: VendorDetail; locale: string }) {
-  const f = detail.featuredProducts;
+/** Featured platforms: image or illustration on a soft glow, short spec lines and an enquiry button. No shop, so enquiries go to the contact page. */
+export default function VendorProducts({
+  platforms,
+  locale,
+  dict,
+}: {
+  platforms: NonNullable<Vendor["featuredPlatforms"]>;
+  locale: string;
+  dict: Dictionary;
+}) {
   return (
     <section className="tx-section tx-products" data-nav="light">
-      <SectionHead eyebrow={f.eyebrow} title={f.title} accent={f.accent} lead={f.lead} />
+      <SectionHead eyebrow={platforms.eyebrow} title={platforms.headline} accent={platforms.highlight} lead={platforms.paragraph} />
       <ul className="tx-product-grid">
-        {f.items.map((p, n) => (
+        {platforms.items.map((p, n) => (
           <li className={`tx-product reveal d${Math.min(n, 3)} hidden`} key={p.topic}>
             <div className="tx-product-media">
               <span className="tx-cat-glow" aria-hidden="true" />
-              <Image src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} sizes="(max-width: 900px) 70vw, 320px" loading="lazy" />
+              {p.image && "art" in p.image ? (
+                <VendorArt name={p.image.art} />
+              ) : p.image ? (
+                <Image src={p.image.src} alt={p.image.alt} width={p.image.width ?? 1000} height={p.image.height ?? 1000} sizes="(max-width: 900px) 70vw, 320px" loading="lazy" />
+              ) : (
+                <span className="tx-product-ph" aria-hidden="true" />
+              )}
             </div>
             <span className="tx-product-kind">
               {p.kind}
@@ -22,12 +38,12 @@ export default function VendorProducts({ detail, locale }: { detail: VendorDetai
             </span>
             <h3 className="tx-product-name">{p.name}</h3>
             <ul className="tx-product-specs">
-              {p.specs.map((s) => (
+              {p.text.map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ul>
             <PillButton href={quoteHref(locale, p.topic)}>
-              Request a quote <span aria-hidden="true">→</span>
+              {p.cta ?? dict.platforms.cta} <span aria-hidden="true">→</span>
             </PillButton>
           </li>
         ))}

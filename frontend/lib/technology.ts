@@ -9,28 +9,13 @@
  * Icons come from components/technology/shared/icons.tsx (reused from the
  * Services page). Logos are the ones already used on the partners page.
  */
-import type { IconKey } from "@/components/technology/shared/icons";
+import type { VendorArtKey } from "@/components/technology/shared/VendorArt";
 
-export type CategorySlug = "infrastructure" | "cybersecurity" | "software";
-
-export type Item = { icon: IconKey; name: string; desc: string };
-
-export type Step = { icon: IconKey; name: string; desc: string };
-
-export type Category = {
-  slug: CategorySlug;
-  /** Name exactly as in the menu / partners page */
-  name: string;
-  /** Services-page pillar variant: light ("pillar") or dark ("pillar pillar-navy") */
-  variant: "light" | "navy";
-  image: { src: string; alt: string };
-  hero: { title: string; accent: string; sub: string };
-  landscape: { eyebrow: string; title: string; accent: string; body: string };
-  pillar: { title: string; accent: string; desc: string; items: Item[] };
-  /** Category-specific way of working (process steps section) */
-  process: { eyebrow: string; title: string; accent: string; body: string; steps: Step[] };
-  seo: { title: string; description: string };
-};
+import type { Category, CategorySlug, Item, Step } from "@/lib/content/types";
+import { categoryPath, quoteHref, vendorPath } from "@/lib/content/links";
+export { categoryPath, quoteHref, vendorPath };
+import { CATEGORY_LIST } from "@/content/categories";
+export type { Category, CategorySlug, Item, Step };
 
 /**
  * Per-vendor colour tokens. Blended with the OVEEQ gradient by CSS variables
@@ -63,45 +48,9 @@ export type VendorTheme = {
 
 /** Image with explicit size (next/image needs it to avoid layout shift) */
 export type VendorImage = { src: string; alt: string; width: number; height: number };
+/** A photo, or an original inline illustration (decorative) when a vendor has no photos */
+export type VendorMedia = VendorImage | { art: VendorArtKey };
 
-/**
- * Rich content for a vendor page below the hero (Dell is the pilot). A vendor without `detail`
- * keeps the standard sections. Written so each further vendor only needs data, not code.
- * Quote links are built from `topic` (see quoteHref) so they stay locale-aware.
- */
-export type VendorDetail = {
-  /** Intro under the hero: headline (title + highlighted accent), paragraph, compact pills and two value points */
-  positioning: {
-    eyebrow: string;
-    title: string;
-    accent: string;
-    body: string;
-    pills: { icon: IconKey; label: string }[];
-    points: { icon: IconKey; title: string; desc: string }[];
-  };
-  /**
-   * Partner badge placeholder. EDIT HERE once the client confirms their partner level:
-   * set `src` (and `label`) and the badge appears in the intro. Nothing is shown while `src` is empty.
-   */
-  partnerBadge?: { label: string; src?: string; alt?: string; width?: number; height?: number };
-  /** Product categories, shown as large alternating blocks; the overview pills link to them */
-  categories: { slug: string; title: string; icon: IconKey; image: VendorImage; summary: string; bullets: string[] }[];
-  /** "Why work with us in <country>" */
-  benefits: { eyebrow: string; title: string; accent: string; lead: string; items: { icon: IconKey; title: string; text: string; featured?: boolean }[] };
-  /** "How we work with <vendor>": stepper on a dark band plus a closing note */
-  process?: { eyebrow: string; title: string; accent: string; lead: string; steps: { icon: IconKey; title: string; text: string }[]; note: string };
-  /** Featured products. `verified` stays false until name and specs are checked against the official product page. */
-  featuredProducts: { eyebrow: string; title: string; accent: string; lead: string; items: { kind: string; name: string; image: VendorImage; specs: string[]; verified: boolean; topic: string }[] };
-  /** Category shortcut tiles */
-  shortcutTiles: { eyebrow: string; title: string; accent: string; items: { icon: IconKey; image?: VendorImage; title: string; desc: string; topic: string }[] };
-  /** Closing call to action */
-  cta: { tag: string; title: string };
-};
-
-/** Contact link for a quote or expert request; the topic pre-fills the enquiry form. EDIT HERE if the client has an online shop. */
-export function quoteHref(locale: string, topic: string): string {
-  return `/${locale}/contact?topic=${encodeURIComponent(topic)}`;
-}
 
 export type Vendor = {
   slug: string;
@@ -139,254 +88,9 @@ export type Vendor = {
   logoDark?: string;
   /** "Why we recommend it" points (Infrastructure vendors) */
   why?: { title: string; desc: string }[];
-  /** One vendor-specific line for the "How we work with <vendor>" section (Infrastructure vendors) */
+  /** One vendor-specific line for the "How we work" section */
   approach?: string;
-  /** Rich below-the-hero content (Dell pilot) */
-  detail?: VendorDetail;
 };
-
-const CATEGORY_LIST: Category[] = [
-  {
-    slug: "infrastructure",
-    name: "Infrastructure & Hardware",
-    variant: "light",
-    image: {
-      src: "/assets/images/pillar-hardware-infrastructure.jpg",
-      alt: "Illustration of a nationwide 5G network of towers and infrastructure connecting a smart city, representing OVEEQ's hardware and infrastructure services",
-    },
-    hero: {
-      title: "Infrastructure & hardware,",
-      accent: "built to perform.",
-      sub: "Servers, storage, networking, application delivery and data centre infrastructure from the platforms we know best, specified for real-world Saudi workloads.",
-    },
-    landscape: {
-      eyebrow: "Infrastructure & Hardware",
-      title: "Ten platforms.",
-      accent: "One independent view.",
-      body: "The infrastructure brands we build our hardware practice around. Select a vendor to see how we work with it.",
-    },
-    pillar: {
-      title: "The physical foundation of",
-      accent: "performance.",
-      desc: "The right hardware is the foundation your entire operation runs on. We source, specify, and supply infrastructure built to perform under real-world conditions, not just benchmarks.",
-      items: [
-        {
-          icon: "servers-storage",
-          name: "Servers & Storage",
-          desc: "Rack, tower and hyper-converged servers with primary, backup and archive storage sized to your workloads.",
-        },
-        {
-          icon: "networking",
-          name: "Networking",
-          desc: "Campus and data centre switching, wireless, routing and SD-WAN, designed for performance and visibility.",
-        },
-        {
-          icon: "security-appliances",
-          name: "Application Delivery",
-          desc: "Load balancing, application delivery controllers and web application protection for critical services.",
-        },
-        {
-          icon: "power-dc",
-          name: "Power & Data Centre",
-          desc: "UPS, power distribution, racks, cooling and structured cabling that keep everything running.",
-        },
-      ],
-    },
-    process: {
-      eyebrow: "Deployment & Support",
-      title: "From specification",
-      accent: "to steady state.",
-      body: "Every infrastructure project follows the same disciplined path, whichever brand fits best.",
-      steps: [
-        {
-          icon: "step-discover",
-          name: "Assess",
-          desc: "We review your current environment, workloads, growth plans and constraints before recommending anything.",
-        },
-        {
-          icon: "step-design",
-          name: "Specify",
-          desc: "We size and specify the right platform, compare options across brands, and document the design.",
-        },
-        {
-          icon: "step-deploy",
-          name: "Deploy",
-          desc: "Installation, configuration, migration and testing, with minimal disruption and full documentation.",
-        },
-        {
-          icon: "step-support",
-          name: "Support",
-          desc: "Monitoring, firmware and lifecycle management, and a local team that answers when you call.",
-        },
-      ],
-    },
-    seo: {
-      title: "Infrastructure & Hardware Technologies | OVEEQ Saudi Arabia",
-      description:
-        "Servers, storage, networking, application delivery and data centre infrastructure from Dell, Cisco, HPE Aruba, F5 and more, specified and deployed by OVEEQ in Saudi Arabia.",
-    },
-  },
-  {
-    slug: "cybersecurity",
-    name: "Cybersecurity",
-    variant: "navy",
-    image: {
-      src: "/assets/images/it-security.jpg",
-      alt: "IT security professional typing on a laptop with a digital padlock overlay, representing cybersecurity protection",
-    },
-    hero: {
-      title: "Cybersecurity,",
-      accent: "prioritised by impact.",
-      sub: "Network, endpoint, identity and email security from leading platforms, selected and deployed in line with Saudi NCA requirements.",
-    },
-    landscape: {
-      eyebrow: "Cybersecurity",
-      title: "Ten platforms.",
-      accent: "Zero vendor bias.",
-      body: "The security brands we build our cybersecurity practice around. Select a vendor to see how we work with it.",
-    },
-    pillar: {
-      title: "Security that fits",
-      accent: "your real risk.",
-      desc: "We start from your risks and compliance obligations, then choose the controls that address them, rather than selling a fixed product stack.",
-      items: [
-        {
-          icon: "security-appliances",
-          name: "Network Security",
-          desc: "Next-generation firewalls, secure SD-WAN, intrusion prevention and network detection and response.",
-        },
-        {
-          icon: "cyber-software",
-          name: "Endpoint & Email Protection",
-          desc: "Endpoint detection and response, anti-malware and email security across users and servers.",
-        },
-        {
-          icon: "cyber-consulting",
-          name: "Identity & Privileged Access",
-          desc: "Privileged access management and identity controls that limit what attackers can reach.",
-        },
-        {
-          icon: "security-ops",
-          name: "Detection & Response",
-          desc: "XDR, monitoring and managed detection services that turn alerts into action.",
-        },
-      ],
-    },
-    process: {
-      eyebrow: "NCA-Aligned Approach",
-      title: "Compliance built in,",
-      accent: "not bolted on.",
-      body: "We map every security deployment to the Saudi National Cybersecurity Authority (NCA) controls that apply to you.",
-      steps: [
-        {
-          icon: "step-discover",
-          name: "Assess",
-          desc: "Risk assessment and gap analysis against the NCA controls and frameworks relevant to your organisation.",
-        },
-        {
-          icon: "step-design",
-          name: "Map",
-          desc: "We map each gap to the right control and technology, prioritised by actual business impact.",
-        },
-        {
-          icon: "step-deploy",
-          name: "Implement",
-          desc: "Deployment, hardening and policy configuration, documented for audit and handed over to your team.",
-        },
-        {
-          icon: "step-support",
-          name: "Monitor",
-          desc: "Ongoing monitoring, tuning and reporting so protection and compliance keep pace with new threats.",
-        },
-      ],
-    },
-    seo: {
-      title: "Cybersecurity Technologies & NCA Compliance | OVEEQ Saudi Arabia",
-      description:
-        "Firewalls, endpoint, identity, email and network detection platforms from Palo Alto Networks, CrowdStrike, Fortinet, Sophos and more, deployed in line with NCA requirements by OVEEQ.",
-    },
-  },
-  {
-    slug: "software",
-    name: "Software & Platforms",
-    variant: "light",
-    image: {
-      src: "/assets/images/pillar-digital-solutions.jpg",
-      alt: "A hand holding a phone with a glowing holographic message icon above a laptop, representing OVEEQ's digital solutions and connected platforms",
-    },
-    hero: {
-      title: "Software & platforms,",
-      accent: "licensed right.",
-      sub: "Productivity, virtualisation, backup, open-source, creative and communications platforms, licensed correctly, migrated carefully and supported locally.",
-    },
-    landscape: {
-      eyebrow: "Software & Platforms",
-      title: "Ten platforms.",
-      accent: "Chosen on merit.",
-      body: "The software brands we build our platforms practice around. Select a vendor to see how we work with it.",
-    },
-    pillar: {
-      title: "The intelligent layer that",
-      accent: "runs your business.",
-      desc: "Software only delivers value when it is licensed correctly, configured well and adopted by your people. We handle all three.",
-      items: [
-        {
-          icon: "cloud-services",
-          name: "Licensing & Subscriptions",
-          desc: "Right-sized licensing, renewals and true-ups, so you pay for what you use and stay compliant.",
-        },
-        {
-          icon: "cloud-migration",
-          name: "Migration & Deployment",
-          desc: "Planned migrations and new deployments with testing, rollback plans and minimal downtime.",
-        },
-        {
-          icon: "disaster-recovery",
-          name: "Backup & Data Protection",
-          desc: "Backup, replication and recovery for servers, virtual machines and cloud workloads.",
-        },
-        {
-          icon: "collaboration",
-          name: "Communications & Collaboration",
-          desc: "Voice, contact centre and meeting-room platforms that work together with your existing tools.",
-        },
-      ],
-    },
-    process: {
-      eyebrow: "Licensing to Adoption",
-      title: "From the right licence",
-      accent: "to real adoption.",
-      body: "We look after the whole software lifecycle, not just the purchase order.",
-      steps: [
-        {
-          icon: "step-discover",
-          name: "Review",
-          desc: "We review what you already own, how it is used, and where licensing or platforms no longer fit.",
-        },
-        {
-          icon: "step-design",
-          name: "License",
-          desc: "We recommend the right editions and subscriptions and manage procurement and renewals.",
-        },
-        {
-          icon: "step-deploy",
-          name: "Migrate",
-          desc: "Deployment or migration with testing, documentation and a clear plan for cut-over.",
-        },
-        {
-          icon: "step-support",
-          name: "Support",
-          desc: "Ongoing administration, updates and user support so the platform keeps delivering value.",
-        },
-      ],
-    },
-    seo: {
-      title: "Software & Platform Technologies | OVEEQ Saudi Arabia",
-      description:
-        "Licensing, migration and support for Microsoft, VMware, Veeam, Red Hat, Adobe, Acronis and more, delivered by OVEEQ Technologies in Saudi Arabia.",
-    },
-  },
-];
 
 const VENDOR_LIST: Vendor[] = [
   // ---------- Infrastructure & Hardware ----------
@@ -432,30 +136,15 @@ const VENDOR_LIST: Vendor[] = [
     logoAlt: "Cisco",
     accent: "enterprise networking at scale.",
     intro:
-      "Cisco's switching, routing, wireless and collaboration platforms run many of the world's largest enterprise networks, from campus to data centre.",
+      "Switching, wireless, security and collaboration from the Cisco portfolio, specified and supported by our Riyadh team for Saudi organisations.",
     overview:
       "We design Cisco networks for performance, resilience and visibility, then deploy, document and support them alongside the rest of your environment.",
     items: [
-      {
-        icon: "networking",
-        name: "Campus Switching",
-        desc: "Catalyst access and core switching for reliable, secure connectivity across your sites.",
-      },
-      {
-        icon: "servers-storage",
-        name: "Data Centre Networking",
-        desc: "Nexus data centre switching for high-throughput, low-latency server connectivity.",
-      },
-      {
-        icon: "cloud-services",
-        name: "Wireless & Cloud-Managed",
-        desc: "Enterprise Wi-Fi and Meraki cloud-managed networking for simpler multi-site operations.",
-      },
-      {
-        icon: "communication",
-        name: "Collaboration",
-        desc: "Webex calling, meetings and room devices for teams that work across locations.",
-      },
+      { icon: "networking", name: "Switching & Routing", desc: "Campus and branch switching, routing and SD-WAN." },
+      { icon: "cloud-services", name: "Wireless", desc: "Enterprise Wi-Fi and cloud-managed access points." },
+      { icon: "security-appliances", name: "Network Security", desc: "Next-generation firewalls and secure remote access." },
+      { icon: "cyber-consulting", name: "Identity & Access", desc: "Policy-based access control and multi-factor authentication." },
+      { icon: "communication", name: "Collaboration", desc: "Meetings, calling and devices with Webex." },
     ],
   },
   {
@@ -1399,7 +1088,7 @@ export const CATEGORIES: Record<CategorySlug, Category> = Object.fromEntries(
  */
 const INFRA_EXTRAS: Record<string, Pick<Vendor, "tagline" | "capabilities" | "theme" | "logoTreatment" | "logoDark">> = {
   dell: {
-    tagline: "Servers, storage and end-user computing",
+    tagline: "Servers, storage and devices", // TODO(client): shortened from "Servers, storage and end-user computing" so the hero heading stays within 3 lines; please approve
     logoTreatment: "white",
     capabilities: ["PowerEdge servers", "Storage", "Data protection", "Laptops & desktops"],
     theme: { accent: "#007db8", accentLight: "#4aa2da", accentDeep: "#001f33", glow: "#3ea2df", tint: "#eff8ff", ink: "#0f75ab", inkOnDark: "#2991cd", btnFrom: "#057fba", btnTo: "#3d9ad4", onAccent: "#04060f" },
@@ -1452,7 +1141,7 @@ const INFRA_EXTRAS: Record<string, Pick<Vendor, "tagline" | "capabilities" | "th
     theme: { accent: "#e21d38", accentLight: "#fd686a", accentDeep: "#3e0007", glow: "#fe545b", tint: "#fff4f3", ink: "#db0d32", inkOnDark: "#fa3d4b", btnFrom: "#e8263d", btnTo: "#fd5d61", onAccent: "#04060f" },
   },
   "schneider-electric": {
-    tagline: "Power and data centre infrastructure",
+    tagline: "Data centre power", // TODO(client): shortened from "Power and data centre infrastructure" so the hero heading stays within 3 lines; please approve
     logoTreatment: "original",
     capabilities: ["UPS systems", "Racks & power distribution", "Monitoring"],
     theme: { accent: "#3dcd58", accentLight: "#78f387", accentDeep: "#002505", glow: "#3dcd58", tint: "#edfced", ink: "#0a812b", inkOnDark: "#3dcd58", btnFrom: "#3dcd58", btnTo: "#69ea7a", onAccent: "#04060f" },
@@ -1539,170 +1228,6 @@ const CYBER_EXTRAS: Record<string, Pick<Vendor, "tagline" | "capabilities" | "th
   },
 };
 
-const IMG_STORAGE: VendorImage = { src: "/vendors/dell/storage-photo.webp", alt: "Rows of server and storage racks lit in blue in a data centre aisle", width: 1200, height: 900 };
-const IMG_ENDUSER: VendorImage = { src: "/vendors/dell/end-user-desk3.webp", alt: "Laptop and two monitors with a keyboard, mouse and headset on a desk", width: 1200, height: 900 };
-const IMG_SERVERS: VendorImage = { src: "/vendors/dell/servers-photo.webp", alt: "Close-up of a rack-mounted Dell server with a hexagon-pattern front bezel", width: 1200, height: 900 };
-const IMG_PROTECTION: VendorImage = { src: "/vendors/dell/data-protection-photo.webp", alt: "Hands typing on a laptop beside a shield and padlock graphic labelled Data Protection", width: 1200, height: 900 };
-const IMG_CONVERGED: VendorImage = { src: "/vendors/dell/converged-photo.webp", alt: "Row of tall server cabinets in a clean, brightly lit data centre", width: 1200, height: 900 };
-const IMG_NETWORKING: VendorImage = { src: "/vendors/dell/networking-photo.webp", alt: "Network of connected padlock icons, mostly blue with a few highlighted in red", width: 1200, height: 900 };
-const IMG_LAPTOP: VendorImage = { src: "/vendors/dell/product-latitude.webp", alt: "Dell Latitude 5520 laptop, front view", width: 1000, height: 1000 };
-const IMG_DESKTOP: VendorImage = { src: "/vendors/dell/product-optiplex.webp", alt: "Dell OptiPlex 7000 tower desktop", width: 1000, height: 1000 };
-const IMG_MONITOR: VendorImage = { src: "/vendors/dell/product-e2220h.webp", alt: "Dell E2220H 21.5-inch monitor", width: 1000, height: 1000 };
-const IMG_TILE_DESKTOPS: VendorImage = { src: "/vendors/dell/tile-desktops.webp", alt: "Dell all-in-one desktop with keyboard and mouse", width: 900, height: 600 };
-const IMG_TILE_MONITORS: VendorImage = { src: "/vendors/dell/tile-monitors.webp", alt: "Dell monitor on a stand", width: 900, height: 600 };
-const IMG_TILE_ACCESSORIES: VendorImage = { src: "/vendors/dell/tile-accessories.webp", alt: "Backpack, headset, keyboard, mouse and docking station", width: 900, height: 600 };
-
-/**
- * Dell below-the-hero content. All copy is original OVEEQ wording grounded in the facts already on the Dell page.
- * TODO(client): confirm every line marked below. No partner level is claimed anywhere.
- * Category images (storage, end-user, servers, data-protection, converged, networking) are the photos supplied by the client, cropped to 4:3.
- * Product and tile images were supplied by the client (white backgrounds, small originals, so they look soft at large sizes).
- * TODO(assets): confirm the client holds the rights to all photos and swap in higher-resolution Dell images when available.
- */
-const DELL_DETAIL: VendorDetail = {
-  positioning: {
-    eyebrow: "Dell in Saudi Arabia",
-    title: "Dell, specified and supported",
-    accent: "in Saudi Arabia.",
-    body: "OVEEQ is based in Riyadh. We specify, deploy and support Dell platforms for Saudi organisations, as part of one vendor-independent design.", // TODO(client): confirm wording about our Dell activity
-    pills: [
-      { icon: "cyber-consulting", label: "Riyadh-based team" },
-      { icon: "it-deployment", label: "Specify, deploy, support" },
-      { icon: "system-integration", label: "Vendor independent" },
-    ],
-    points: [
-      { icon: "data-analytics", title: "Sized to your workloads", desc: "Platforms chosen around what you run today and how you expect to grow, not around a standard bundle." },
-      { icon: "managed-it", title: "One accountable team", desc: "The same Riyadh team designs, deploys and supports the platform, so you have a single point of contact." },
-    ],
-  },
-  // EDIT HERE: partner badge. Leave `src` empty until the client confirms their Dell partner level.
-  partnerBadge: { label: "" },
-  categories: [
-    {
-      slug: "storage",
-      title: "Storage",
-      icon: "data-analytics",
-      image: IMG_STORAGE,
-      summary: "PowerStore and PowerScale storage for block, file and unstructured data, sized to the capacity and performance your applications need.",
-      bullets: ["Block, file and unstructured data", "Sized to capacity and growth", "Migration planning included"], // TODO(client): confirm migration scope
-    },
-    {
-      slug: "laptops-desktops-monitors",
-      title: "Laptops, desktops and monitors",
-      icon: "workstations",
-      image: IMG_ENDUSER,
-      summary: "Business laptops, desktops and monitors, configured and imaged to your standard and deployed to your users.",
-      bullets: ["Configured and imaged to your build", "Deployment to your teams", "Fleet refresh planning"], // TODO(client): confirm imaging and deployment services
-    },
-    {
-      slug: "servers",
-      title: "Servers",
-      icon: "servers-storage",
-      image: IMG_SERVERS,
-      summary: "PowerEdge rack, tower and modular servers for virtualisation, databases and line-of-business applications.",
-      bullets: ["Rack, tower and modular options", "Built for virtualisation and databases", "Specified around your workloads"],
-    },
-    {
-      slug: "data-protection",
-      title: "Data protection",
-      icon: "disaster-recovery",
-      image: IMG_PROTECTION,
-      summary: "Backup and recovery appliances that protect critical data and shorten the time it takes to get back to normal.",
-      bullets: ["Backup and recovery appliances", "Recovery targets agreed up front", "Tested, documented restores"], // TODO(client): confirm which Dell data protection lines we supply
-    },
-    {
-      slug: "converged-hyperconverged",
-      title: "Converged and hyperconverged",
-      icon: "system-integration",
-      image: IMG_CONVERGED,
-      summary: "Compute, storage and networking designed to work together, so capacity can be added in simple steps.", // TODO(client): confirm we supply converged and hyperconverged systems
-      bullets: ["Compute and storage designed together", "Simpler scaling", "Fewer moving parts to manage"],
-    },
-    {
-      slug: "networking-security",
-      title: "Networking and security",
-      icon: "networking",
-      image: IMG_NETWORKING,
-      summary: "Switching and security foundations that sit alongside the compute and storage layers of a Dell environment.", // TODO(client): confirm which Dell networking and security products we supply
-      bullets: ["Data centre and campus switching", "Security built into the design", "Aligned with your wider network"],
-    },
-  ],
-  benefits: {
-    eyebrow: "Why OVEEQ",
-    title: "Why work with us",
-    accent: "in Saudi Arabia.",
-    lead: "Dell technology is only part of the answer. How it is chosen, deployed and supported matters just as much.",
-    items: [
-      { icon: "cyber-consulting", featured: true, title: "Local market knowledge", text: "We work with Saudi organisations every day and design around how they operate." }, // TODO(client): confirm
-      { icon: "it-deployment", title: "End-to-end service", text: "Specification, deployment and ongoing support from one team, so nothing falls between suppliers." },
-      { icon: "managed-it", title: "A Saudi-focused approach", text: "Planning that takes account of Saudi requirements, including NCA obligations where they apply." }, // TODO(client): confirm wording on NCA
-    ],
-  },
-  process: {
-    eyebrow: "How we work",
-    title: "How we work with",
-    accent: "Dell.",
-    lead: "Every infrastructure project follows the same disciplined path, whichever brand fits best.",
-    steps: [
-      { icon: "step-discover", title: "Assess", text: "We review your current environment, workloads, growth plans and constraints before recommending anything." },
-      { icon: "step-design", title: "Specify", text: "We size and specify the right platform, compare options across brands, and document the design." },
-      { icon: "step-deploy", title: "Deploy", text: "Installation, configuration, migration and testing, with minimal disruption and full documentation." },
-      { icon: "step-support", title: "Support", text: "Monitoring, firmware and lifecycle management, and a local team that answers when you call." },
-    ],
-    note: "Whatever is specified, Dell is documented, tested and handed over with the same process we apply to every platform.",
-  },
-  featuredProducts: {
-    eyebrow: "Featured Dell products",
-    title: "Examples of what we",
-    accent: "supply.",
-    lead: "A sample of the devices we specify. Ask us for current models and pricing.",
-    // Names and specifications supplied by the client. TODO(client): check each against Dell's official product page before launch.
-    items: [
-      {
-        kind: "Business laptop",
-        name: "Dell Latitude 5520 Laptop",
-        image: IMG_LAPTOP,
-        specs: ["Intel Core i7-1185G7 vPro processor", "16GB (1x16GB) DDR4 non-ECC RAM", "M.2 1TB PCIe NVMe Class 40 solid state drive"],
-        verified: true,
-        topic: "Dell Latitude 5520 Laptop",
-      },
-      {
-        kind: "Business desktop",
-        name: "Dell OptiPlex 7000 Desktop",
-        image: IMG_DESKTOP,
-        specs: [
-          "12th Generation Intel Core i7-12700 (12 cores, 25MB cache, 20 threads, 2.1GHz to 4.9GHz, 65W)",
-          "8GB (1x8GB) DDR4 non-ECC memory",
-          "3.5 inch 1TB 7200rpm hard disk drive",
-        ],
-        verified: true,
-        topic: "Dell OptiPlex 7000 Desktop",
-      },
-      {
-        kind: "Monitor",
-        name: "Dell E2220H Monitor",
-        image: IMG_MONITOR,
-        specs: ["Screen type: active matrix TFT LCD", "Screen size: 21.5 in", "Brightness: 250 cd/m² (typical)"],
-        verified: true,
-        topic: "Dell E2220H Monitor",
-      },
-    ],
-  },
-  shortcutTiles: {
-    eyebrow: "Browse by category",
-    title: "Looking for something",
-    accent: "specific?",
-    items: [
-      { icon: "workstations", image: IMG_TILE_DESKTOPS, title: "Desktops", desc: "Business desktops for offices and workstations.", topic: "Dell desktops" },
-      { icon: "collaboration", image: IMG_TILE_MONITORS, title: "Monitors", desc: "Displays for desks, meeting rooms and control rooms.", topic: "Dell monitors" },
-      { icon: "communication", image: IMG_TILE_ACCESSORIES, title: "Accessories", desc: "Docks, keyboards, mice and other peripherals.", topic: "Dell accessories" }, // TODO(client): confirm accessories range
-    ],
-  },
-  cta: { tag: "Considering Dell?", title: "Talk to our Dell specialists in Saudi Arabia." },
-};
-
-const DETAIL: Record<string, VendorDetail> = { dell: DELL_DETAIL };
-
 /**
  * TODO(content): neutral placeholder copy for "Why we recommend it" and "How we work with <vendor>".
  * It makes no partner status, certification, award or performance claim; replace with
@@ -1732,8 +1257,7 @@ const EXTRAS: Partial<Record<CategorySlug, typeof INFRA_EXTRAS>> = { infrastruct
 
 export const VENDORS: Vendor[] = VENDOR_LIST.map((v) => {
   const extra = EXTRAS[v.category]?.[v.slug];
-  const detail = DETAIL[v.slug];
-  return extra ? { ...v, ...extra, ...placeholderCopy(v.name), ...(detail && v.category === "infrastructure" ? { detail } : {}) } : v;
+  return extra ? { ...v, ...extra, ...placeholderCopy(v.name), } : v;
 });
 
 /** A vendor with all the fields the themed vendor templates need */
@@ -1755,10 +1279,3 @@ export function getVendor(category: CategorySlug, slug: string): Vendor | undefi
   return VENDORS.find((v) => v.category === category && v.slug === slug);
 }
 
-export function categoryPath(category: CategorySlug): string {
-  return `/technology/${category}`;
-}
-
-export function vendorPath(vendor: Pick<Vendor, "category" | "slug">): string {
-  return `/technology/${vendor.category}/${vendor.slug}`;
-}
