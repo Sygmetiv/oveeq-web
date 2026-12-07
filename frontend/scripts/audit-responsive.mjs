@@ -29,7 +29,7 @@ const FULL = process.argv.includes("--full");
 /** With --selector ".cv-coverage" the screenshot is just that element (full width) */
 const SELECTOR = arg("selector", "");
 const PORT = Number(arg("port", "9333"));
-const WIDTHS = arg("widths", "320,360,390,414,768,820,1024,1280,1440,1536,1920").split(",").map(Number);
+const WIDTHS = arg("widths", "320,360,390,414,640,768,820,1024,1100,1280,1440,1536,1920").split(",").map(Number);
 const LANDSCAPE = !process.argv.includes("--no-landscape") && !arg("widths", "");
 const INFRA = ["dell", "cisco", "hpe-aruba", "synology", "exagrid", "kemp", "radware", "f5", "schneider-electric", "panduit"];
 const CYBER = ["palo-alto-networks", "crowdstrike", "fortinet", "sophos", "kaspersky", "trend-micro", "beyondtrust", "barracuda", "linkshadow", "gfi-software"];
@@ -109,6 +109,9 @@ function measure() {
   for (const g of document.querySelectorAll("main *, section *")) {
     const cs = getComputedStyle(g);
     if (cs.display !== "grid" || g.children.length < 2) continue;
+    // an icon/number marker beside a text column is not a row of cards
+    // (same for two-column layouts and the intentionally uneven bento grid)
+    if (g.matches(".cv-step, .service-item, .cv-why-row, .cv-bento, .tx-head, .tx-benefit-layout, .tx-cat, .pg-hero-main, .cv-loop-wrap")) continue;
     const rows = new Map();
     for (const c of g.children) {
       if (!visible(c) || getComputedStyle(c).position === "absolute") continue;
@@ -133,6 +136,15 @@ function measure() {
     const a = r.width / r.height;
     const b = img.naturalWidth / img.naturalHeight;
     if (Math.abs(a - b) / b > 0.03) out.distorted.push(`${(img.getAttribute("src") || "").slice(-30)} ${a.toFixed(2)} vs ${b.toFixed(2)}`);
+  }
+  // images without width/height attributes or an aspect-ratio (layout shift)
+  out.noDims = [];
+  for (const img of document.querySelectorAll("img")) {
+    if (!visible(img)) continue;
+    const cs = getComputedStyle(img);
+    // next/image `fill` images sit absolutely inside a sized box: no layout shift
+    if (cs.position === "absolute") continue;
+    if (!(img.getAttribute("width") && img.getAttribute("height")) && cs.aspectRatio === "auto") out.noDims.push((img.getAttribute("src") || "").slice(-30));
   }
   // clipped text
   out.clipped = [];
@@ -188,10 +200,14 @@ const once = (method, ms = 30000) =>
 
 await send("Page.enable");
 await send("Runtime.enable");
-await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+/** --motion: keep animations on (the default run freezes them) and sample the page width for a full radar turn (--sample ms, default 11000) */
+const MOTION = process.argv.includes("--motion");
+const SAMPLE = Number(arg("sample", "11000"));
+if (!MOTION) await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
 
 const viewports = WIDTHS.map((w) => ({ w, h: w <= 480 ? 844 : w <= 900 ? 1024 : 900, mobile: w <= 900 }));
 if (LANDSCAPE) viewports.push({ w: 844, h: 390, mobile: true, label: "844x390" });
+if (LANDSCAPE) viewports.push({ w: 360, h: 640, mobile: true, label: "360x640" });
 const results = [];
 for (const url of PAGES) {
   for (const vp of viewports) {
@@ -201,7 +217,15 @@ for (const url of PAGES) {
     await loaded;
     await sleep(700);
     const res = await send("Runtime.evaluate", { expression: `(${measure.toString()})()`, returnByValue: true });
-    results.push({ url, width: vp.label ?? vp.w, vh: vp.h, ...res.result.value });
+    let maxOverflow = res.result.value.overflowPx;
+    if (MOTION) {
+      for (let t = 0; t < SAMPLE; t += 500) {
+        await sleep(500);
+        const o = await send("Runtime.evaluate", { expression: "Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)", returnByValue: true });
+        maxOverflow = Math.max(maxOverflow, o.result.value);
+      }
+    }
+    results.push({ url, width: vp.label ?? vp.w, vh: vp.h, ...res.result.value, overflowPx: maxOverflow });
     if (SHOTS) {
       let clip;
       if (SELECTOR) {

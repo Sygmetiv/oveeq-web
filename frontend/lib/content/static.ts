@@ -21,6 +21,16 @@ import { panduit } from "../../content/vendors/panduit";
 import { radware } from "../../content/vendors/radware";
 import { schneiderElectric } from "../../content/vendors/schneider-electric";
 import { synology } from "../../content/vendors/synology";
+import { microsoft } from "../../content/vendors/microsoft";
+import { vmware } from "../../content/vendors/vmware";
+import { veeam } from "../../content/vendors/veeam";
+import { redHat } from "../../content/vendors/red-hat";
+import { adobe } from "../../content/vendors/adobe";
+import { acronis } from "../../content/vendors/acronis";
+import { avaya } from "../../content/vendors/avaya";
+import { ribbon } from "../../content/vendors/ribbon";
+import { veritas } from "../../content/vendors/veritas";
+import { logitech } from "../../content/vendors/logitech";
 import type { Locale } from "../i18n";
 import { VENDORS as LEGACY_VENDORS, type Vendor as LegacyVendor } from "../technology";
 import type { ContentProvider } from "./provider";
@@ -33,6 +43,8 @@ const FILES: Vendor[] = [
   dell, cisco, hpeAruba, synology, exagrid, kemp, radware, f5, schneiderElectric, panduit,
   // Cybersecurity (order 1 to 10 = menu order)
   paloAltoNetworks, crowdstrike, fortinet, sophos, kaspersky, trendMicro, beyondtrust, barracuda, linkshadow, gfiSoftware,
+  // Software & Platforms (order 1 to 10 = menu order)
+  microsoft, vmware, veeam, redHat, adobe, acronis, avaya, ribbon, veritas, logitech,
 ];
 
 const toTheme = (t: NonNullable<LegacyVendor["theme"]>): ThemeInput => ({
@@ -124,7 +136,7 @@ function allSummaries(category: CategorySlug): VendorSummary[] {
   const fileSlugs = new Set(files.map((v) => v.slug));
   const legacy = LEGACY_VENDORS.filter((v) => v.category === category);
   const rest = legacy.map((v, i) => ({ v, i })).filter(({ v }) => !fileSlugs.has(v.slug)).map(({ v, i }) => legacySummary(v, i + 1));
-  return [...files, ...rest].sort((a, b) => a.order - b.order).map(({ slug, category: c, order, name, logo, theme }) => ({ slug, category: c, order, name, logo, theme }));
+  return [...files, ...rest].sort((a, b) => a.order - b.order).map(({ slug, category: c, order, name, logo, theme, area }) => ({ slug, category: c, order, name, logo, theme, ...(area ? { area } : {}) }));
 }
 
 export const staticProvider: ContentProvider = {

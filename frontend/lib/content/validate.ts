@@ -40,7 +40,7 @@ export function validateVendor(v: Vendor): Validation {
   if (v.intro) {
     max(`${v.intro.headline} ${v.intro.highlight}`, LIMITS.headline, "intro headline");
     max(v.intro.paragraph, LIMITS.paragraph, "intro.paragraph");
-    const want = v.category === "cybersecurity" ? 3 : 4;
+    const want = v.category === "infrastructure" ? 4 : 3;
     if (v.intro.benefits.length !== want) warnings.push(at(`intro.benefits should have ${want} items`));
     v.intro.benefits.forEach((b, i) => max(b.text, LIMITS.cardText, `intro.benefits[${i}].text`));
   }
@@ -93,6 +93,31 @@ export function validateVendor(v: Vendor): Validation {
     const icons = (v.productFamilies ?? []).map((f) => f.icon);
     if (new Set(icons).size !== icons.length) errors.push(at("productFamilies icons must be different from each other"));
   }
+  // ---- Software blocks ----
+  if (v.category === "software") {
+    if (!v.area) errors.push(at("area is required for Software vendors"));
+    else if (!AREAS.includes(v.area)) errors.push(at(`area must be one of: ${AREAS.join(", ")}`));
+    const fam = v.productFamilies?.length ?? 0;
+    if (fam !== 4) errors.push(at(`productFamilies must have exactly 4 items for Software (has ${fam})`));
+    const why = v.whyUs?.cards.length ?? 0;
+    if (why !== 4) errors.push(at(`whyUs must have exactly 4 cards for Software (has ${why})`));
+    if (!v.faq) errors.push(at("faq is required for Software vendors"));
+    const icons = (v.productFamilies ?? []).map((f) => f.icon);
+    if (new Set(icons).size !== icons.length) warnings.push(at("productFamilies icons should be different from each other"));
+  } else if (v.area) {
+    errors.push(at("area is only used by Software vendors"));
+  }
+  if (v.faq) {
+    const n = v.faq.items.length;
+    if (n < 3 || n > 4) errors.push(at(`faq must have 3 to 4 items (has ${n})`));
+    v.faq.items.forEach((q, i) => {
+      req(q.question, `faq.items[${i}].question`);
+      req(q.answer, `faq.items[${i}].answer`);
+      max(q.question, 90, `faq.items[${i}].question`);
+      max(q.answer, 320, `faq.items[${i}].answer`);
+    });
+    if (v.faq.verified && v.category !== "software") warnings.push(at("faq.verified is only meaningful for Software"));
+  }
   // art used more than once on one page is always a mistake
   const arts = [...(v.productFamilies ?? []).map((f) => f.image), ...(v.featuredPlatforms?.items ?? []).map((p) => p.image)].flatMap((m) => (m && "art" in m ? [m.art] : []));
   const dup = arts.filter((a, i) => arts.indexOf(a) !== i);
@@ -118,6 +143,7 @@ export function validateVendor(v: Vendor): Validation {
   return { errors, warnings };
 }
 
+const AREAS = ["productivity", "virtualisation", "backup", "open-source", "creative", "communications"];
 const DOMAINS = ["network", "endpoint", "cloud", "identity", "email", "data"] as const;
 
 /** Words and patterns that would turn copy into a claim the client has not approved */
@@ -137,8 +163,8 @@ function copyStrings(v: Vendor): [string, string][] {
     else if (Array.isArray(val)) val.forEach((x, i) => walk(x, `${path}[${i}]`));
     else if (val && typeof val === "object") for (const [k, x] of Object.entries(val)) walk(x, path ? `${path}.${k}` : k);
   };
-  const { hero, intro, productFamilies, featuredPlatforms, whyUs, process, coverage, threatMap, cta } = v;
-  walk({ hero: { ...hero, stats: undefined }, intro, productFamilies, featuredPlatforms, whyUs, process, coverage, threatMap, cta }, "");
+  const { hero, intro, productFamilies, featuredPlatforms, whyUs, process, coverage, threatMap, cta, faq } = v;
+  walk({ hero: { ...hero, stats: undefined }, intro, productFamilies, featuredPlatforms, whyUs, process, coverage, threatMap, cta, faq: faq && { ...faq, verified: undefined } }, "");
   // keys that are identifiers, not copy
   return out.filter(([p]) => !/\.(icon|slug|topic|illustration|domain|level|image)\b/.test(p) && !/\.(icon|slug|topic|illustration|domain|level)$/.test(p));
 }

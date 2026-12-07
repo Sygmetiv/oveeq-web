@@ -21,6 +21,7 @@ export default function PageHero({
   mediaCards,
   calm = false,
   strip,
+  tone = "dark",
 }: {
   eyebrow: string;
   eyebrowTone?: "gold" | "vendor";
@@ -41,10 +42,12 @@ export default function PageHero({
   calm?: boolean;
   /** Optional slim band directly below the hero (a sibling, not part of the hero): it never changes the hero's height */
   strip?: ReactNode;
+  /** "light" gives a pale hero with dark text (Software pages); the default "dark" output is unchanged */
+  tone?: "dark" | "light";
 }) {
   return (
     <>
-    <section className={calm ? "pg-hero pg-hero-calm" : "pg-hero"} data-nav="dark">
+    <section className={["pg-hero", calm && "pg-hero-calm", tone === "light" && "pg-hero-light"].filter(Boolean).join(" ")} data-nav={tone}>
       <div className="tx-orb tx-orb-a" aria-hidden="true" />
       <div className="tx-orb tx-orb-b" aria-hidden="true" />
       {!calm && (

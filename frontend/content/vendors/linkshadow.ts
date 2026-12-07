@@ -14,7 +14,7 @@ export const linkshadow: Vendor = {
   category: "cybersecurity",
   order: 9,
   name: "LinkShadow",
-  logo: { src: "/assets/logos/partners/linkshadow.png", darkSrc: "/assets/logos/partners/linkshadow-on-dark.png", alt: "LinkShadow", treatment: "original" },
+  logo: { src: "/assets/logos/partners/linkshadow-v2.png", darkSrc: "/assets/logos/partners/linkshadow-on-dark-v2.png", alt: "LinkShadow", treatment: "original" },
   theme: { accent: "#e94c44", accentLight: "#ff887c", deep: "#240f0d", glow: "#f2554c", tint: "#fff4f2", ink: "#ce302d", inkOnDark: "#ed4f47", btnFrom: "#e94c44", btnTo: "#fc786c", onAccent: "#04060f", glowStrength: 11 },
   hero: {
     eyebrow: "Cybersecurity",

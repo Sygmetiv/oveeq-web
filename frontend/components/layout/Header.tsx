@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 
@@ -15,12 +16,16 @@ export type NavPage = "home" | "about" | "services" | "partners" | "contact";
  *  - `scrolled` class once the page is scrolled past 60px
  *  - `nav-light` class when the section under the nav has data-nav="light"
  *  - burger menu: open/close, aria-expanded, z-index bump, body scroll lock,
- *    closes on link click and when the window grows past 860px
+ *    closes on link click, on route change and when the window grows past 860px
  * The "Technology" mega-dropdown is pure CSS (:hover / :focus-within).
  */
 export default function Header({ locale, active, menu }: { locale: Locale; active: NavPage; menu?: NavMenu }) {
   const navRef = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // The menu is open only for the route it was opened on, so any route change (links, back/forward) closes it.
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === pathname;
+  const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
   const close = () => setOpen(false);
 
   useEffect(() => {
@@ -49,7 +54,7 @@ export default function Header({ locale, active, menu }: { locale: Locale; activ
     document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
     const onResize = () => {
-      if (window.innerWidth > 860) setOpen(false);
+      if (window.innerWidth > 860) setOpenAt(null);
     };
     window.addEventListener("resize", onResize);
     return () => {

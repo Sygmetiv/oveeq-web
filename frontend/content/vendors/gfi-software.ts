@@ -14,7 +14,7 @@ export const gfiSoftware: Vendor = {
   category: "cybersecurity",
   order: 10,
   name: "GFI Software",
-  logo: { src: "/assets/logos/partners/gfisoftware.png", darkSrc: "/assets/logos/partners/gfisoftware-on-dark.png", alt: "GFI Software", treatment: "original" },
+  logo: { src: "/assets/logos/partners/gfisoftware-v2.png", darkSrc: "/assets/logos/partners/gfisoftware-on-dark-v2.png", alt: "GFI Software", treatment: "original" },
   theme: { accent: "#288cd4", accentLight: "#5eb2f6", deep: "#001c33", glow: "#3899e2", tint: "#f0f8ff", ink: "#0673b7", inkOnDark: "#2a8ed6", btnFrom: "#288cd4", btnTo: "#50a8ee", onAccent: "#04060f", glowStrength: 18 },
   hero: {
     eyebrow: "Cybersecurity",

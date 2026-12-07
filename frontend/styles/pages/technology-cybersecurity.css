@@ -35,11 +35,6 @@
 :root:has(.pg-technology) .tx-cy.tx-vendor-themed .pg-hero::before{background-image:radial-gradient(circle,color-mix(in oklch,var(--vendor-glow) 14%,transparent) 1px,transparent 1px)}
 :root:has(.pg-technology) .tx-cy.tx-vendor-themed .tx-cta{background:linear-gradient(115deg,var(--vendor-deep) 0%,color-mix(in oklch,var(--vendor-deep) 78%,var(--vendor-accent)) 100%)}
 
-/* ================= logo cards: equal logo box so every logo sits on the same baseline ================= */
-:root:has(.pg-technology) .tx-cy .tx-logo-card{min-height:208px;gap:14px}
-:root:has(.pg-technology) .tx-cy .tx-logo-card-logo{flex:none;height:84px;min-height:0}
-:root:has(.pg-technology) .tx-cy .tx-logo-card-logo img{padding:8px 6%}
-:root:has(.pg-technology) .tx-cy .tx-logo-card-foot{flex-direction:column;align-items:flex-start;gap:8px}
 :root:has(.pg-technology) .tx-cy:not(.tx-vendor-themed) .tx-glass{max-width:236px}
 :root:has(.pg-technology) .tx-cy .tx-glass-label{line-height:1.35;letter-spacing:0.08em}
 
@@ -52,8 +47,6 @@
   :root:has(.pg-technology) .tx-cy .tx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:560px){
-  :root:has(.pg-technology) .tx-cy .tx-logo-card{min-height:170px}
-  :root:has(.pg-technology) .tx-cy .tx-logo-card-logo{height:60px}
 }
 @media(max-width:640px){
   /* lighter effects on mobile */
@@ -65,4 +58,9 @@
 @media(prefers-reduced-motion:reduce){
   :root:has(.pg-technology) .tx-radar,:root:has(.pg-technology) .tx-ring,:root:has(.pg-technology) .tx-node,:root:has(.pg-technology) .tx-hex-lit,:root:has(.pg-technology) .tx-draw{animation:none!important}
   :root:has(.pg-technology) .tx-draw{stroke-dashoffset:0}
+}
+
+/* phones: the radar sweep, rings, node pulses and lit hexes stand still */
+@media(max-width:640px){
+  :root:has(.pg-technology) .tx-radar,:root:has(.pg-technology) .tx-ring,:root:has(.pg-technology) .tx-node,:root:has(.pg-technology) .tx-hex-lit{animation:none}
 }

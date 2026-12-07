@@ -1,6 +1,7 @@
 import HowWeDeliver from "./HowWeDeliver";
 import { noBreak } from "./nobreak";
 import PageHero from "./PageHero";
+import TalkLabel from "./TalkLabel";
 import PillButton from "./PillButton";
 import PillCta from "./PillCta";
 import VendorLogo from "./VendorLogo";
@@ -55,7 +56,7 @@ export default function VendorPageTemplate({
         actions={
           <>
             <PillButton href={`/${locale}/contact`}>
-              {format(dict.hero.talkAbout, { vendor: vendor.name })} <span aria-hidden="true">→</span>
+              <TalkLabel long={dict.hero.talkAbout} short={dict.hero.talkShort} vendor={vendor.name} /> <span aria-hidden="true">→</span>
             </PillButton>
             <PillButton href={`/${locale}${categoryPath(category.slug)}`} variant="ghost">
               <span aria-hidden="true">←</span> {backLabel}

@@ -3,6 +3,7 @@ import type { Dictionary } from "@/lib/content/dictionary";
 import { format } from "@/lib/content/dictionary";
 import type { CoverageLevel, Vendor } from "@/lib/content/types";
 import { ICONS } from "@/components/technology/shared/icons";
+import CyberSectionHead from "./CyberSectionHead";
 
 const LEVELS: CoverageLevel[] = ["core", "supported", "not-offered"];
 
@@ -13,11 +14,13 @@ const LEVELS: CoverageLevel[] = ["core", "supported", "not-offered"];
  * Wide screens: ring layout. Narrow screens: a 2 x 3 grid below the text (see technology-cyber-vendor.css).
  */
 export default function CyberCoverage({
+  index,
   intro,
   coverage,
   vendorName,
   dict,
 }: {
+  index: number;
   intro: NonNullable<Vendor["intro"]>;
   coverage: NonNullable<Vendor["coverage"]>;
   vendorName: string;
@@ -30,17 +33,10 @@ export default function CyberCoverage({
     return { x: 50 + R * Math.cos(a), y: 50 + R * Math.sin(a) };
   });
   return (
-    <section className="cv-sec cv-coverage" data-nav="dark">
+    <section className="cv-sec cv-coverage" id="cv-coverage" data-nav="dark">
       <div className="cv-coverage-grid">
         <div className="cv-coverage-text reveal hidden">
-          <div className="cv-eyebrow">
-            <span className="cv-eyebrow-dot" aria-hidden="true" />
-            {intro.eyebrow}
-          </div>
-          <h2 className="cv-title">
-            {intro.headline} <span className="cv-title-accent">{intro.highlight}</span>
-          </h2>
-          <p className="cv-lead">{intro.paragraph}</p>
+          <CyberSectionHead index={index} eyebrow={intro.eyebrow} title={intro.headline} accent={intro.highlight} lead={intro.paragraph} />
           <ul className="cv-benefits">
             {intro.benefits.slice(0, 3).map((b) => (
               <li className="cv-benefit" key={b.title}>
@@ -53,7 +49,7 @@ export default function CyberCoverage({
             ))}
           </ul>
         </div>
-        <div className="cv-map reveal d1 hidden" role="group" aria-label={format(t.aria, { vendor: vendorName })}>
+        <div className="cv-map cv-panel reveal d1 hidden" role="group" aria-label={format(t.aria, { vendor: vendorName })}>
           <div className="cv-ring-box">
             <svg className="cv-ring-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
               <circle cx="50" cy="50" r={R} className="cv-ring-track" />
@@ -83,7 +79,7 @@ export default function CyberCoverage({
           <ul className="cv-legend" aria-label={t.legendTitle}>
             {LEVELS.map((l) => (
               <li className="cv-legend-item" key={l}>
-                <span className={`cv-legend-swatch cv-node-${l}`} aria-hidden="true" />
+                <i className={`cv-led cv-led-${l}`} aria-hidden="true" />
                 <span>
                   <strong>{t.level[l]}</strong> <span className="cv-legend-hint">{t.levelHint[l]}</span>
                 </span>

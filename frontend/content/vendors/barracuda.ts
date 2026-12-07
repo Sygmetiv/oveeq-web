@@ -14,7 +14,7 @@ export const barracuda: Vendor = {
   category: "cybersecurity",
   order: 8,
   name: "Barracuda",
-  logo: { src: "/assets/logos/partners/barracuda.png", alt: "Barracuda", treatment: "original" },
+  logo: { src: "/assets/logos/partners/barracuda-v2.png", darkSrc: "/assets/logos/partners/barracuda-on-dark-v2.png", alt: "Barracuda", treatment: "original" },
   theme: { accent: "#1375ba", accentLight: "#4c9adc", deep: "#001c34", glow: "#4198e0", tint: "#f0f8ff", ink: "#0d72b7", inkOnDark: "#358ed4", btnFrom: "#1f7dc2", btnTo: "#4799dc", onAccent: "#04060f", glowStrength: 18 },
   hero: {
     eyebrow: "Cybersecurity",

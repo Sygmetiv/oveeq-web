@@ -6,21 +6,26 @@ import type { Category, Vendor, VendorSummary } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import { noBreak } from "@/components/technology/shared/nobreak";
 import PageHero from "@/components/technology/shared/PageHero";
+import TalkLabel from "../shared/TalkLabel";
 import PillButton from "@/components/technology/shared/PillButton";
-import PillCta from "@/components/technology/shared/PillCta";
 import VendorLogo from "@/components/technology/shared/VendorLogo";
 import VendorPager from "@/components/technology/shared/VendorPager";
 import VendorThemeProvider from "@/components/technology/shared/VendorThemeProvider";
 import CyberCapabilities from "./CyberCapabilities";
 import CyberCoverage from "./CyberCoverage";
+import CyberCta from "./CyberCta";
+import CyberHud from "./CyberHud";
 import CyberLifecycle from "./CyberLifecycle";
 import CyberPlatforms from "./CyberPlatforms";
+import CyberRail from "./CyberRail";
 import CyberThreatMap from "./CyberThreatMap";
 import CyberWhy from "./CyberWhy";
 
 /**
  * Cybersecurity vendor page: renders one Vendor object (lib/content/types.ts), nothing else. Fixed section order:
  * hero → coverage → capabilities → threat to control → why us → security lifecycle → featured platforms → cta → previous / next.
+ * The sections sit in a console shell (a sticky section rail on wide screens, a continuous dark base); the index in each
+ * section head and in the rail is the position among the sections that render.
  * A section renders only if its data exists. No page text lives here: it comes from the vendor file and the dictionary.
  */
 export default function CyberVendorPage({
@@ -43,6 +48,33 @@ export default function CyberVendorPage({
     highlight: h.headline.highlight,
     after: h.headline.after ? noBreak(h.headline.after) : undefined,
   };
+  const rail = dict.cyber.rail;
+  // fixed section order; a section is listed only if its data exists
+  const parts: { id: string; label: string; render: (index: number) => ReactNode }[] = [];
+  if (vendor.intro && vendor.coverage) {
+    const { intro, coverage } = vendor;
+    parts.push({ id: "cv-coverage", label: rail.coverage, render: (i) => <CyberCoverage key="coverage" index={i} intro={intro} coverage={coverage} vendorName={vendor.name} dict={dict} /> });
+  }
+  if (vendor.productFamilies) {
+    const families = vendor.productFamilies;
+    parts.push({ id: "cv-capabilities", label: rail.capabilities, render: (i) => <CyberCapabilities key="capabilities" index={i} families={families} vendorName={vendor.name} dict={dict} /> });
+  }
+  if (vendor.threatMap) {
+    const threatMap = vendor.threatMap;
+    parts.push({ id: "cv-threats", label: rail.threats, render: (i) => <CyberThreatMap key="threats" index={i} threatMap={threatMap} labels={dict.cyber.threats} /> });
+  }
+  if (vendor.whyUs) {
+    const whyUs = vendor.whyUs;
+    parts.push({ id: "cv-why", label: rail.why, render: (i) => <CyberWhy key="why" index={i} whyUs={whyUs} dict={dict} /> });
+  }
+  if (vendor.process) {
+    const process = vendor.process;
+    parts.push({ id: "cv-lifecycle", label: rail.lifecycle, render: (i) => <CyberLifecycle key="lifecycle" index={i} process={process} dict={dict} /> });
+  }
+  if (vendor.featuredPlatforms) {
+    const platforms = vendor.featuredPlatforms;
+    parts.push({ id: "cv-platforms", label: rail.platforms, render: (i) => <CyberPlatforms key="platforms" index={i} platforms={platforms} locale={locale} dict={dict} /> });
+  }
   return (
     <VendorThemeProvider theme={vendor.theme ? deriveTheme(vendor.theme) : undefined} className="tx-cy cv-page">
       <PageHero
@@ -55,7 +87,7 @@ export default function CyberVendorPage({
         actions={
           <>
             <PillButton href={`/${locale}/contact`}>
-              {format(dict.hero.talkAbout, { vendor: vendor.name })} <span aria-hidden="true">→</span>
+              <TalkLabel long={dict.hero.talkAbout} short={dict.hero.talkShort} vendor={vendor.name} /> <span aria-hidden="true">→</span>
             </PillButton>
             <PillButton href={`/${locale}${categoryPath(category.slug)}`} variant="ghost">
               <span aria-hidden="true">←</span> {dict.hero.back[category.slug]}
@@ -63,20 +95,23 @@ export default function CyberVendorPage({
           </>
         }
         stats={h.stats}
-        media={<VendorLogo logo={vendor.logo.darkSrc ?? vendor.logo.src} alt={`${vendor.logo.alt} logo`} treatment={vendor.logo.treatment} />}
+        media={
+          <CyberHud dict={dict}>
+            <VendorLogo logo={vendor.logo.darkSrc ?? vendor.logo.src} alt={`${vendor.logo.alt} logo`} treatment={vendor.logo.treatment} />
+          </CyberHud>
+        }
         calm
       />
-      {vendor.intro && vendor.coverage && <CyberCoverage intro={vendor.intro} coverage={vendor.coverage} vendorName={vendor.name} dict={dict} />}
-      {vendor.productFamilies && <CyberCapabilities families={vendor.productFamilies} vendorName={vendor.name} dict={dict} />}
-      {vendor.threatMap && <CyberThreatMap threatMap={vendor.threatMap} labels={dict.cyber.threats} />}
-      {vendor.whyUs && <CyberWhy whyUs={vendor.whyUs} dict={dict} />}
-      {vendor.process && <CyberLifecycle process={vendor.process} dict={dict} />}
-      {vendor.featuredPlatforms && <CyberPlatforms platforms={vendor.featuredPlatforms} locale={locale} dict={dict} />}
-      <PillCta
+      <div className="cv-shell cv-shell-rail">
+        <CyberRail items={parts.map(({ id, label }) => ({ id, label }))} aria={rail.aria} />
+        <div className="cv-main">{parts.map((p, i) => p.render(i + 1))}</div>
+      </div>
+      <CyberCta
         href={`/${locale}/contact`}
         tag={vendor.cta?.tag ?? format(dict.cta.defaultTag, { vendor: vendor.name })}
         title={vendor.cta?.title ?? dict.cta.defaultTitle}
         button={dict.cta.button}
+        dict={dict}
       />
       <VendorPager locale={locale} category={category} prev={prev} next={next} dict={dict} />
     </VendorThemeProvider>

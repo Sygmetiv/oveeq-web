@@ -5,7 +5,9 @@ export type VendorArtKey =
   | "loadbalancer" | "ddos" | "nas" | "backup" | "surveillance" | "timelock" | "integration" | "geo" | "nginx"
   | "cloudservices" | "ups" | "rack" | "monitoring" | "fiberpath" | "cabling" | "cablemanager"
   // Cybersecurity
-  | "endpoint" | "email-security" | "siem" | "dlp" | "zero-trust" | "sase" | "cloud-posture" | "web-app" | "patching";
+  | "endpoint" | "email-security" | "siem" | "dlp" | "zero-trust" | "sase" | "cloud-posture" | "web-app" | "patching"
+  // Software & Platforms
+  | "cloud-suite" | "virtual-stack" | "backup-vault" | "containers" | "creative-tools" | "voice-contact" | "sbc" | "meeting-room" | "licence-key" | "automation" | "document" | "esign";
 
 const ACC = { fill: "var(--vendor-accent, #2f7bff)" };
 const BLOB = "M30 64 C26 36 52 12 82 14 C116 16 140 36 136 68 C132 100 104 118 74 114 C48 111 33 92 30 64 Z";
@@ -547,10 +549,217 @@ function Patching({ id }: { id: string }) {
   );
 }
 
+// ---------- Software & Platforms ----------
+function CloudSuite({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <rect x="22" y="40" width="116" height="72" rx="12" fill={`url(#${id}-b)`} />
+      <rect x="22" y="40" width="116" height="16" rx="8" fill="#fff" opacity="0.2" />
+      <circle cx="33" cy="48" r="2.4" fill="#fff" opacity="0.8" /><circle cx="42" cy="48" r="2.4" fill="#fff" opacity="0.6" /><circle cx="51" cy="48" r="2.4" fill="#fff" opacity="0.4" />
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={32 + i * 36} y="66" width="28" height="36" rx="6" fill={`url(#${id}-w)`} />
+      ))}
+      <circle cx="46" cy="79" r="5" style={ACC} /><rect x="39" y="90" width="14" height="3" rx="1.5" fill="#0a3ec2" opacity="0.5" />
+      <circle cx="82" cy="79" r="5" fill="#0a3ec2" opacity="0.6" /><rect x="75" y="90" width="14" height="3" rx="1.5" fill="#0a3ec2" opacity="0.5" />
+      <circle cx="118" cy="79" r="5" style={ACC} /><rect x="111" y="90" width="14" height="3" rx="1.5" fill="#0a3ec2" opacity="0.5" />
+      <path d="M62 30 a9 9 0 0 1 1 -18 a13 13 0 0 1 25 3 a8 8 0 0 1 -1 15 z" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.2" />
+    </>
+  );
+}
+
+function VirtualStack({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      {[0, 1, 2].map((i) => (
+        <g key={i}>
+          <path d={`M24 ${90 - i * 24} l56 -22 l56 22 l-56 22 z`} fill={i === 2 ? `url(#${id}-b)` : `url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d={`M24 ${90 - i * 24} v8 l56 22 v-8`} fill="none" stroke="#0a3ec2" strokeWidth="2.2" strokeLinejoin="round" opacity="0.5" />
+        </g>
+      ))}
+      <path d="M62 44 l18 -7 l18 7 l-18 7 z" fill="#fff" opacity="0.35" />
+      <circle cx="116" cy="78" r="3" style={ACC} /><circle cx="116" cy="54" r="3" style={ACC} /><circle cx="116" cy="102" r="3" style={ACC} />
+      <Shadow y={120} rx={50} />
+    </>
+  );
+}
+
+function BackupVault({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <rect x="30" y="22" width="100" height="88" rx="14" fill={`url(#${id}-b)`} />
+      <rect x="30" y="22" width="100" height="26" rx="13" fill="#fff" opacity="0.18" />
+      <circle cx="80" cy="66" r="28" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="3" />
+      <circle cx="80" cy="66" r="18" fill="none" style={STROKE} strokeWidth="4" strokeDasharray="2 6" strokeLinecap="round" />
+      <circle cx="80" cy="66" r="6" style={ACC} />
+      <path d="M80 60 V48 M80 72 V84 M68 66 H56 M92 66 H104" stroke="#0a3ec2" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
+      <rect x="40" y="108" width="16" height="8" rx="3" fill="#0a3ec2" opacity="0.7" /><rect x="104" y="108" width="16" height="8" rx="3" fill="#0a3ec2" opacity="0.7" />
+    </>
+  );
+}
+
+function Containers({ id }: { id: string }) {
+  const cube = (x: number, y: number, k: number) => (
+    <g key={k}>
+      <path d={`M${x} ${y} l22 -10 l22 10 v26 l-22 10 l-22 -10 z`} fill={k === 1 ? `url(#${id}-b)` : `url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d={`M${x} ${y} l22 10 l22 -10 M${x + 22} ${y + 10} v26`} fill="none" stroke="#0a3ec2" strokeWidth="2.2" strokeLinejoin="round" opacity="0.55" />
+    </g>
+  );
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      {cube(24, 68, 0)}
+      {cube(70, 68, 2)}
+      {cube(47, 36, 1)}
+      <circle cx="69" cy="56" r="4" fill="#fff" opacity="0.85" />
+      <circle cx="136" cy="30" r="5" style={ACC} /><path d="M136 36 V54" stroke="#0a3ec2" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 6" />
+      <Shadow y={116} rx={52} />
+    </>
+  );
+}
+
+function CreativeTools({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <rect x="24" y="24" width="88" height="76" rx="12" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" />
+      <path d="M38 84 C50 40 74 40 82 70 S100 90 102 56" fill="none" style={STROKE} strokeWidth="4.5" strokeLinecap="round" />
+      <circle cx="38" cy="84" r="5" fill="#fff" stroke="#0a3ec2" strokeWidth="2.5" /><circle cx="102" cy="56" r="5" fill="#fff" stroke="#0a3ec2" strokeWidth="2.5" />
+      <path d="M38 84 L50 62 M102 56 L92 74" stroke="#0a3ec2" strokeWidth="2" strokeDasharray="2 4" />
+      <path d="M118 30 l12 -6 l6 12 l-30 54 l-12 -4 z" fill={`url(#${id}-b)`} />
+      <path d="M106 86 l12 4 l-8 14 z" fill="#0a3ec2" opacity="0.7" />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={40 + i * 14} cy="110" r="5.5" fill={i === 1 ? "#0a3ec2" : "#4d92ff"} opacity={i === 2 ? 0.5 : 0.9} style={i === 0 ? ACC : undefined} />
+      ))}
+    </>
+  );
+}
+
+function VoiceContact({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <path d="M38 70 V62 a42 42 0 0 1 84 0 V70" fill="none" stroke="#0a3ec2" strokeWidth="7" strokeLinecap="round" />
+      <rect x="28" y="62" width="20" height="36" rx="10" fill={`url(#${id}-b)`} />
+      <rect x="112" y="62" width="20" height="36" rx="10" fill={`url(#${id}-b)`} />
+      <path d="M122 98 C122 112 108 116 92 116" fill="none" stroke="#0a3ec2" strokeWidth="4" strokeLinecap="round" />
+      <rect x="82" y="110" width="16" height="12" rx="6" style={ACC} />
+      <rect x="62" y="28" width="52" height="30" rx="10" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" />
+      <path d="M72 58 l-6 10 l16 -10" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" strokeLinejoin="round" />
+      <circle cx="76" cy="43" r="3" style={ACC} /><circle cx="88" cy="43" r="3" fill="#0a3ec2" opacity="0.6" /><circle cx="100" cy="43" r="3" style={ACC} />
+    </>
+  );
+}
+
+function Sbc({ id }: { id: string }) {
+  const sh = "M80 22 L108 32 V58 C108 76 96 88 80 96 C64 88 52 76 52 58 V32 Z";
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <rect x="12" y="52" width="26" height="40" rx="7" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" />
+      <circle cx="25" cy="82" r="2.5" style={ACC} /><rect x="18" y="58" width="14" height="14" rx="3" fill="#0a3ec2" opacity="0.5" />
+      <rect x="122" y="52" width="26" height="40" rx="7" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" />
+      <circle cx="135" cy="82" r="2.5" style={ACC} /><rect x="128" y="58" width="14" height="14" rx="3" fill="#0a3ec2" opacity="0.5" />
+      <path d="M40 72 H52 M108 72 H120" stroke="#0a3ec2" strokeWidth="3" strokeLinecap="round" strokeDasharray="1 6" />
+      <path d={sh} fill={`url(#${id}-b)`} />
+      <path d="M80 22 L108 32 V58 C108 76 96 88 80 96 Z" fill="#04060f" opacity="0.12" />
+      <path d="M66 62 H94 M88 54 L96 62 L88 70" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M94 74 H66 M72 66 L64 74 L72 82" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <Shadow y={112} rx={46} />
+    </>
+  );
+}
+
+function MeetingRoom({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <rect x="22" y="20" width="116" height="66" rx="10" fill={`url(#${id}-b)`} />
+      <rect x="22" y="20" width="116" height="20" rx="10" fill="#fff" opacity="0.16" />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          <rect x={30 + (i % 2) * 54 + (i > 1 ? 0 : 0)} y={30 + Math.floor(i / 2) * 26} width="46" height="22" rx="5" fill={`url(#${id}-w)`} opacity="0.92" />
+          <circle cx={42 + (i % 2) * 54} cy={41 + Math.floor(i / 2) * 26} r="5" style={ACC} />
+        </g>
+      ))}
+      <rect x="46" y="94" width="68" height="12" rx="6" fill="#0a3ec2" />
+      <circle cx="80" cy="100" r="2.6" fill="#fff" opacity="0.9" />
+      <rect x="58" y="96" width="6" height="8" rx="2" fill="#fff" opacity="0.4" /><rect x="96" y="96" width="6" height="8" rx="2" fill="#fff" opacity="0.4" />
+      <path d="M30 118 H130" stroke="#0a3ec2" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
+    </>
+  );
+}
+
+function LicenceKey({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <rect x="28" y="30" width="86" height="64" rx="10" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" />
+      <rect x="28" y="30" width="86" height="16" rx="8" fill="#0a3ec2" opacity="0.85" />
+      <rect x="38" y="56" width="40" height="5" rx="2.5" fill="#0a3ec2" opacity="0.5" /><rect x="38" y="68" width="56" height="5" rx="2.5" fill="#0a3ec2" opacity="0.3" /><rect x="38" y="80" width="30" height="5" rx="2.5" fill="#0a3ec2" opacity="0.3" />
+      <circle cx="108" cy="90" r="18" fill={`url(#${id}-b)`} />
+      <circle cx="108" cy="90" r="6" fill="#fff" />
+      <path d="M122 98 L146 118 M138 112 L134 118 M144 118 L140 124" stroke="#0a3ec2" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="46" cy="38" r="2.6" fill="#fff" /><circle cx="56" cy="38" r="2.6" fill="#fff" opacity="0.7" /><circle cx="66" cy="38" r="2.6" fill="#fff" opacity="0.5" />
+    </>
+  );
+}
+
+function Automation({ id }: { id: string }) {
+  const teeth = Array.from({ length: 8 }, (_, i) => i);
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <g transform="translate(80 62)">
+        {teeth.map((i) => (
+          <rect key={i} x="-6" y="-40" width="12" height="14" rx="3" fill="#0a3ec2" transform={`rotate(${i * 45})`} />
+        ))}
+        <circle r="30" fill={`url(#${id}-b)`} />
+        <circle r="30" fill="none" stroke="#fff" strokeOpacity="0.3" strokeWidth="2" />
+        <circle r="13" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" />
+        <circle r="5" style={ACC} />
+      </g>
+      <path d="M26 104 a58 20 0 0 0 108 0" fill="none" style={STROKE} strokeWidth="4.5" strokeLinecap="round" />
+      <path d="M130 94 l6 12 l-13 3 z" style={ACC} />
+    </>
+  );
+}
+
+function Document({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <path d="M44 16 H98 L120 38 V112 a6 6 0 0 1 -6 6 H44 a6 6 0 0 1 -6 -6 V22 a6 6 0 0 1 6 -6 z" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M98 16 V32 a6 6 0 0 0 6 6 H120" fill="#0a3ec2" opacity="0.35" />
+      <rect x="50" y="48" width="38" height="20" rx="5" fill={`url(#${id}-b)`} />
+      <path d="M58 58 h22 M58 63 h12" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" opacity="0.9" />
+      <rect x="50" y="78" width="58" height="5" rx="2.5" fill="#0a3ec2" opacity="0.4" /><rect x="50" y="90" width="48" height="5" rx="2.5" fill="#0a3ec2" opacity="0.3" /><rect x="50" y="102" width="34" height="5" rx="2.5" style={ACC} opacity="0.7" />
+    </>
+  );
+}
+
+function Esign({ id }: { id: string }) {
+  return (
+    <>
+      <Defs id={id} /><Blob />
+      <rect x="28" y="16" width="86" height="104" rx="10" fill={`url(#${id}-w)`} stroke="#0a3ec2" strokeWidth="2.5" />
+      <rect x="40" y="30" width="46" height="5" rx="2.5" fill="#0a3ec2" opacity="0.5" /><rect x="40" y="42" width="62" height="5" rx="2.5" fill="#0a3ec2" opacity="0.3" /><rect x="40" y="54" width="54" height="5" rx="2.5" fill="#0a3ec2" opacity="0.3" />
+      <path d="M40 98 C48 80 54 112 62 94 S72 88 78 98 S90 94 100 90" fill="none" style={STROKE} strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M40 106 H102" stroke="#0a3ec2" strokeWidth="2" strokeDasharray="3 4" opacity="0.5" />
+      <path d="M96 84 L128 40 l12 8 L108 92 l-14 4 z" fill={`url(#${id}-b)`} />
+      <path d="M94 96 l14 -4 l-6 10 z" fill="#0a3ec2" opacity="0.8" />
+      <circle cx="116" cy="30" r="12" style={ACC} /><path d="M110 30 l4 4 l8 -9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
 const ART: Record<VendorArtKey, (p: { id: string }) => ReactElement> = {
   endpoint: Endpoint, "email-security": EmailSecurity, siem: Siem, dlp: Dlp, "zero-trust": ZeroTrust, sase: Sase, "cloud-posture": CloudPosture, "web-app": WebApp, patching: Patching, switch: Switch, wireless: Wireless, firewall: Firewall, identity: Identity, collab: Collab, cloud: Cloud, mfa: Mfa,
   loadbalancer: LoadBalancer, ddos: Ddos, nas: Nas, backup: Backup, surveillance: Surveillance, timelock: Timelock, integration: Integration, geo: Geo, nginx: Nginx,
-  cloudservices: CloudServices, ups: Ups, rack: Rack, monitoring: Monitoring, fiberpath: FiberPath, cabling: Cabling, cablemanager: CableManager };
+  cloudservices: CloudServices, ups: Ups, rack: Rack, monitoring: Monitoring, fiberpath: FiberPath, cabling: Cabling, cablemanager: CableManager,
+  "cloud-suite": CloudSuite, "virtual-stack": VirtualStack, "backup-vault": BackupVault, containers: Containers, "creative-tools": CreativeTools, "voice-contact": VoiceContact, sbc: Sbc, "meeting-room": MeetingRoom, "licence-key": LicenceKey, automation: Automation, document: Document, esign: Esign };
 
 /** Original soft-gradient illustration for vendor families and platform cards. Decorative (aria-hidden): the card text carries the meaning. */
 export default function VendorArt({ name, className }: { name: VendorArtKey; className?: string }) {

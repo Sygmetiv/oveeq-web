@@ -522,7 +522,7 @@ const VENDOR_LIST: Vendor[] = [
     slug: "sophos",
     category: "cybersecurity",
     name: "Sophos",
-    logo: "/assets/logos/partners/sophos.png",
+    logo: "/assets/logos/partners/sophos-v2.png",
     logoAlt: "Sophos",
     accent: "protection with managed response.",
     intro:
@@ -624,7 +624,7 @@ const VENDOR_LIST: Vendor[] = [
     slug: "beyondtrust",
     category: "cybersecurity",
     name: "BeyondTrust",
-    logo: "/assets/logos/partners/beyondtrust.png",
+    logo: "/assets/logos/partners/beyondtrust-v2.png",
     logoAlt: "BeyondTrust",
     accent: "privileged access management.",
     intro:
@@ -658,7 +658,7 @@ const VENDOR_LIST: Vendor[] = [
     slug: "barracuda",
     category: "cybersecurity",
     name: "Barracuda",
-    logo: "/assets/logos/partners/barracuda.png",
+    logo: "/assets/logos/partners/barracuda-v2.png",
     logoAlt: "Barracuda",
     accent: "email, network and data protection.",
     intro:
@@ -687,7 +687,7 @@ const VENDOR_LIST: Vendor[] = [
     slug: "linkshadow",
     category: "cybersecurity",
     name: "LinkShadow",
-    logo: "/assets/logos/partners/linkshadow.png",
+    logo: "/assets/logos/partners/linkshadow-v2.png",
     logoAlt: "LinkShadow",
     accent: "network detection and response.",
     intro:
@@ -721,7 +721,7 @@ const VENDOR_LIST: Vendor[] = [
     slug: "gfi-software",
     category: "cybersecurity",
     name: "GFI Software",
-    logo: "/assets/logos/partners/gfisoftware.png",
+    logo: "/assets/logos/partners/gfisoftware-v2.png",
     logoAlt: "GFI Software",
     accent: "practical security for growing businesses.",
     intro:
@@ -1215,14 +1215,14 @@ const CYBER_EXTRAS: Record<string, Pick<Vendor, "tagline" | "capabilities" | "th
   linkshadow: {
     tagline: "Network detection and behavioural analytics",
     logoTreatment: "original",
-    logoDark: "/assets/logos/partners/linkshadow-on-dark.png",
+    logoDark: "/assets/logos/partners/linkshadow-on-dark-v2.png",
     capabilities: ["Network Detection & Response", "Behavioural Analytics", "Identity Intelligence", "Threat Hunting"],
     theme: { accent: "#e94c44", accentLight: "#ff887c", accentDeep: "#240f0d", glow: "#f2554c", tint: "#fff4f2", ink: "#ce302d", inkOnDark: "#ed4f47", btnFrom: "#e94c44", btnTo: "#fc786c", onAccent: "#04060f", glowStrength: 11 },
   },
   "gfi-software": {
     tagline: "Network security and email tools",
     logoTreatment: "original",
-    logoDark: "/assets/logos/partners/gfisoftware-on-dark.png",
+    logoDark: "/assets/logos/partners/gfisoftware-on-dark-v2.png",
     capabilities: ["KerioControl", "LanGuard", "MailEssentials", "Setup & Support"],
     theme: { accent: "#288cd4", accentLight: "#5eb2f6", accentDeep: "#001c33", glow: "#3899e2", tint: "#f0f8ff", ink: "#0673b7", inkOnDark: "#2a8ed6", btnFrom: "#288cd4", btnTo: "#50a8ee", onAccent: "#04060f", glowStrength: 18 },
   },

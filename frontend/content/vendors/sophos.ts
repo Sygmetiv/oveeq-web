@@ -15,7 +15,7 @@ export const sophos: Vendor = {
   category: "cybersecurity",
   order: 4,
   name: "Sophos",
-  logo: { src: "/assets/logos/partners/sophos.png", alt: "Sophos", treatment: "original" },
+  logo: { src: "/assets/logos/partners/sophos-v2.png", darkSrc: "/assets/logos/partners/sophos-on-dark-v2.png", alt: "Sophos", treatment: "original" },
   theme: { accent: "#0274ba", accentLight: "#4799dc", deep: "#001c34", glow: "#3c99e1", tint: "#f0f8ff", ink: "#0e73b5", inkOnDark: "#2e8dd4", btnFrom: "#157cc2", btnTo: "#4298dc", onAccent: "#04060f", glowStrength: 18 },
   hero: {
     eyebrow: "Cybersecurity",

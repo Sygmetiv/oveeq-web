@@ -2,6 +2,8 @@
 export const en = {
   hero: {
     talkAbout: "Talk to us about {vendor}",
+    /** Short label used on phones instead of talkAbout */
+    talkShort: "Talk to us",
     back: { infrastructure: "Infrastructure", cybersecurity: "Back to Cybersecurity", software: "Back to Software & Platforms" },
   },
   categoryHero: { eyebrow: "Technology Landscape", viewVendors: "View our vendors", talk: "Talk to us" },
@@ -25,6 +27,33 @@ export const en = {
     why: { listAria: "Reasons to work with us" },
     lifecycle: { aria: "Security lifecycle: assess, design, deploy, monitor and support" },
     platforms: { placeholder: "Placeholder" },
+    /** Console chrome: short section names for the side rail, status captions, closing alert strip */
+    rail: { aria: "Page sections", coverage: "Coverage", capabilities: "Capabilities", threats: "Threat map", why: "Why OVEEQ", lifecycle: "Lifecycle", platforms: "Platforms", vendors: "Vendors", overview: "Overview", deliver: "Delivery" },
+    hud: { status: "System status" },
+    status: { active: "Active" },
+    alert: { status: "Ready to assess your environment" },
+    pillar: { cta: "Get a quote" },
+  },
+  // Software & Platforms template (UI text only; the content is in content/vendors/<slug>.ts and content/categories.ts)
+  software: {
+    tabs: { aria: "Page sections", overview: "Overview", areas: "Areas", roadmap: "Roadmap", why: "Why us", platforms: "Platforms", faq: "FAQ", vendors: "Vendors" },
+    areaNames: { productivity: "Productivity", virtualisation: "Virtualisation", backup: "Backup", "open-source": "Open source", creative: "Creative", communications: "Communications" },
+    glance: { title: "{vendor} at a glance", area: "Area", areas: "Platform areas", steps: "Roadmap steps", aria: "{vendor} summary" },
+    tour: { aria: "{vendor} platform areas", windowTitle: "Platform areas", cta: "Talk to an expert" },
+    roadmap: { aria: "Roadmap: review, license, migrate and support", step: "Step" },
+    platforms: { placeholder: "Image to come", windowTitle: "Platform" },
+    faq: { aria: "Frequently asked questions" },
+    cta: { status: "Talk to our team" },
+    filter: { aria: "Filter platforms by area", all: "All", count: "{n} platforms shown", countOne: "1 platform shown" },
+    category: {
+      statPlatforms: "Platforms",
+      statAreas: "Platform areas",
+      statSteps: "Lifecycle steps",
+      areasEyebrow: "Platform areas",
+      ctaTag: "Licensing, migration or support?",
+      ctaTitle: "Tell us what you run today and we will tell you honestly what to keep, change or retire.",
+    },
+    stack: { aria: "Illustration of layered application windows" },
   },
   generic: {
     overview: { eyebrow: "Overview", title: "{vendor} in", accent: "our practice.", aria: "{vendor} capabilities" },

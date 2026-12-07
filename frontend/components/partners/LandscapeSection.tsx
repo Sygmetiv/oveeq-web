@@ -77,7 +77,7 @@ export default function LandscapeSection({ locale }: { locale: Locale }) {
                   height="22"
                   loading="eager"
                 />{" "}
-                <img src="/assets/logos/partners/sophos.png" alt="Sophos" width="128" height="22" loading="eager" />{" "}
+                <img src="/assets/logos/partners/sophos-v2.png" alt="Sophos" width="128" height="22" loading="eager" />{" "}
                 <img
                   src="/assets/logos/partners/kaspersky.svg"
                   alt="Kaspersky"
@@ -152,7 +152,7 @@ export default function LandscapeSection({ locale }: { locale: Locale }) {
                   loading="eager"
                 />{" "}
                 <img
-                  src="/assets/logos/partners/sophos.png"
+                  src="/assets/logos/partners/sophos-v2.png"
                   alt=""
                   aria-hidden="true"
                   width="128"
@@ -256,7 +256,7 @@ export default function LandscapeSection({ locale }: { locale: Locale }) {
             <span className="logo-caption">Fortinet</span>
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/sophos`} className="logo-tile">
-            <img src="/assets/logos/partners/sophos.png" alt="Sophos" loading="lazy" />
+            <img src="/assets/logos/partners/sophos-v2.png" alt="Sophos" loading="lazy" />
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/kaspersky`} className="logo-tile">
             <img src="/assets/logos/partners/kaspersky.svg" alt="Kaspersky" loading="lazy" />
@@ -266,16 +266,16 @@ export default function LandscapeSection({ locale }: { locale: Locale }) {
             <span className="logo-caption">Trend Micro</span>
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/beyondtrust`} className="logo-tile">
-            <img src="/assets/logos/partners/beyondtrust.png" alt="BeyondTrust" loading="lazy" />
+            <img src="/assets/logos/partners/beyondtrust-v2.png" alt="BeyondTrust" loading="lazy" />
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/barracuda`} className="logo-tile">
-            <img src="/assets/logos/partners/barracuda.png" alt="Barracuda" loading="lazy" />
+            <img src="/assets/logos/partners/barracuda-v2.png" alt="Barracuda" loading="lazy" />
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/linkshadow`} className="logo-tile">
-            <img src="/assets/logos/partners/linkshadow.png" alt="LinkShadow" loading="lazy" />
+            <img src="/assets/logos/partners/linkshadow-v2.png" alt="LinkShadow" loading="lazy" />
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/gfi-software`} className="logo-tile">
-            <img src="/assets/logos/partners/gfisoftware.png" alt="GFI Software" loading="lazy" />
+            <img src="/assets/logos/partners/gfisoftware-v2.png" alt="GFI Software" loading="lazy" />
           </Link>
         </div>
       </div>

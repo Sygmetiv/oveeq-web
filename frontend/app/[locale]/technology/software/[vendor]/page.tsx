@@ -1,30 +1,35 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
-import VendorTemplate from "@/components/technology/software/VendorTemplate";
+import SoftwareVendorPage from "@/components/technology/software/SoftwareVendorPage";
 import { breadcrumbJsonLd } from "@/components/technology/shared/jsonLd";
 import { locales, type Locale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
-import { categoryPath, getCategory, getVendor, vendorPath, vendorsInCategory } from "@/lib/technology";
+import { content } from "@/lib/content";
+import { categoryPath, vendorPath } from "@/lib/content/links";
+import { getCategory } from "@/lib/technology";
 import "@/styles/pages/technology.css";
 import "@/styles/pages/technology-overrides.css";
+import "@/styles/pages/technology-shared.css";
+import "@/styles/pages/technology-software.css";
 
 const category = getCategory("software");
 type Props = { params: Promise<{ locale: string; vendor: string }> };
 
 // Only this category's 10 vendors exist; anything else is a 404.
 export const dynamicParams = false;
-export function generateStaticParams() {
-  return locales.flatMap((locale) => vendorsInCategory(category.slug).map((v) => ({ locale, vendor: v.slug })));
+export async function generateStaticParams() {
+  const all = await Promise.all(locales.map(async (locale) => (await content.getAllVendorParams(locale)).map((p) => ({ ...p, locale }))));
+  return all.flat().filter((p) => p.category === category.slug).map((p) => ({ locale: p.locale, vendor: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, vendor: slug } = await params;
-  const vendor = getVendor(category.slug, slug);
+  const vendor = await content.getVendor(category.slug, slug, locale as Locale);
   if (!vendor) return {};
   return buildMetadata({
-    title: `${vendor.name} | ${category.name} | OVEEQ Saudi Arabia`,
-    description: vendor.intro,
+    title: vendor.seo.title,
+    description: vendor.seo.description,
     path: vendorPath(vendor),
     locale: locale as Locale,
   });
@@ -33,8 +38,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale: l, vendor: slug } = await params;
   const locale = l as Locale;
-  const vendor = getVendor(category.slug, slug);
+  const vendor = await content.getVendor(category.slug, slug, locale);
   if (!vendor) notFound();
+  const list = await content.getVendors(category.slug, locale);
+  const i = list.findIndex((v) => v.slug === vendor.slug);
+  const prev = list[(i - 1 + list.length) % list.length];
+  const next = list[(i + 1) % list.length];
   return (
     <PageShell
       page="technology"
@@ -44,7 +53,7 @@ export default async function Page({ params }: Props) {
         { name: vendor.name, path: vendorPath(vendor) },
       ])}
     >
-      <VendorTemplate locale={locale} vendor={vendor} />
+      <SoftwareVendorPage locale={locale} vendor={vendor} category={category} prev={prev} next={next} />
     </PageShell>
   );
 }

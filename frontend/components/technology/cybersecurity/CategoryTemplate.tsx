@@ -1,22 +1,23 @@
 import GlassCard from "@/components/technology/shared/GlassCard";
-import HowWeDeliver from "@/components/technology/shared/HowWeDeliver";
 import { noBreak } from "@/components/technology/shared/nobreak";
 import PageHero from "@/components/technology/shared/PageHero";
-import PillarBlock from "@/components/technology/shared/PillarBlock";
 import PillButton from "@/components/technology/shared/PillButton";
-import PillCta from "@/components/technology/shared/PillCta";
-import VendorGrid from "@/components/technology/shared/VendorGrid";
 import VendorThemeProvider from "@/components/technology/shared/VendorThemeProvider";
 import { content } from "@/lib/content";
 import { getDictionary } from "@/lib/content/dictionary";
 import type { Locale } from "@/lib/i18n";
 import { getCategory } from "@/lib/technology";
+import CyberCta from "./CyberCta";
+import CyberDeliver from "./CyberDeliver";
+import CyberPillar from "./CyberPillar";
+import CyberVendorGrid from "./CyberVendorGrid";
 import ShieldScene from "./ShieldScene";
 
 /**
  * Cybersecurity category page.
  * Order: hero → vendor-independence band → vendor logos → pillar → how we deliver → cta.
- * Identity: shield / radar / hex grid in ice-cyan over the OVEEQ navy (the "tx-cy" class), unlike Infrastructure's racks.
+ * Same "security console" design language as the Cyber vendor pages (chamfered panels, console section heads, dark base),
+ * with the shield / radar scene in the hero (the "tx-cy" class).
  * All text comes from the category data (content/categories.ts) and the dictionary.
  */
 export default async function CategoryTemplate({ locale }: { locale: Locale }) {
@@ -61,16 +62,14 @@ export default async function CategoryTemplate({ locale }: { locale: Locale }) {
           )
         }
       />
-      <VendorGrid locale={locale} category={category} vendors={vendors} dict={dict} />
-      <PillarBlock locale={locale} variant={category.variant} image={category.image} {...category.pillar} />
-      <HowWeDeliver
-        eyebrow={x?.deliver.eyebrow ?? ""}
-        title={x?.deliver.title ?? ""}
-        accent={x?.deliver.accent ?? ""}
-        lead={category.process.body}
-        steps={category.process.steps}
-      />
-      {x && <PillCta href={`/${locale}/contact`} tag={x.cta.tag} title={x.cta.title} />}
+      <div className="cv-shell">
+        <div className="cv-main">
+          <CyberVendorGrid index={1} locale={locale} category={category} vendors={vendors} dict={dict} />
+          <CyberPillar locale={locale} image={category.image} {...category.pillar} dict={dict} />
+          {x && <CyberDeliver index={2} eyebrow={x.deliver.eyebrow} title={x.deliver.title} accent={x.deliver.accent} lead={category.process.body} steps={category.process.steps} />}
+        </div>
+      </div>
+      {x && <CyberCta href={`/${locale}/contact`} tag={x.cta.tag} title={x.cta.title} button={dict.cta.button} dict={dict} />}
     </VendorThemeProvider>
   );
 }

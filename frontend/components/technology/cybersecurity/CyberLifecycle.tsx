@@ -1,6 +1,6 @@
 import type { Dictionary } from "@/lib/content/dictionary";
 import type { Vendor } from "@/lib/content/types";
-import SectionHead from "@/components/technology/shared/SectionHead";
+import CyberSectionHead from "./CyberSectionHead";
 
 const SIZE = 100;
 const R = 32;
@@ -16,15 +16,15 @@ const arc = (from: number, to: number) => {
 };
 
 /**
- * Section 6: the security lifecycle (`vendor.process`, four steps): a loop of four oval nodes joined by a glowing
+ * Section 6: the security lifecycle (`vendor.process`, four steps): a loop of four chamfered nodes joined by a glowing
  * path, with the step text in a timeline beside it. On narrow screens the loop is hidden and the timeline runs vertically.
  */
-export default function CyberLifecycle({ process, dict }: { process: NonNullable<Vendor["process"]>; dict: Dictionary }) {
+export default function CyberLifecycle({ index, process, dict }: { index: number; process: NonNullable<Vendor["process"]>; dict: Dictionary }) {
   const steps = process.steps.slice(0, 4);
   const n = steps.length;
   return (
-    <section className="cv-sec cv-lifecycle" data-nav="dark">
-      <SectionHead eyebrow={process.eyebrow} title={process.headline} accent={process.highlight} lead={process.paragraph} dark />
+    <section className="cv-sec cv-lifecycle" id="cv-lifecycle" data-nav="dark">
+      <CyberSectionHead index={index} eyebrow={process.eyebrow} title={process.headline} accent={process.highlight} lead={process.paragraph} />
       <div className="cv-loop-wrap">
         <div className="cv-loop reveal hidden" role="img" aria-label={dict.cyber.lifecycle.aria}>
           <svg className="cv-loop-svg" viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" focusable="false">
@@ -55,7 +55,7 @@ export default function CyberLifecycle({ process, dict }: { process: NonNullable
           ))}
         </ol>
       </div>
-      <p className="cv-note reveal hidden">{process.note}</p>
+      <p className="cv-note cv-panel reveal hidden">{process.note}</p>
     </section>
   );
 }

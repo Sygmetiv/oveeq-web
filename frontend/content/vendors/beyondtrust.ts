@@ -14,7 +14,7 @@ export const beyondtrust: Vendor = {
   category: "cybersecurity",
   order: 7,
   name: "BeyondTrust",
-  logo: { src: "/assets/logos/partners/beyondtrust.png", alt: "BeyondTrust", treatment: "original" },
+  logo: { src: "/assets/logos/partners/beyondtrust-v2.png", alt: "BeyondTrust", treatment: "original" },
   theme: { accent: "#ed5d2e", accentLight: "#fe9879", deep: "#23100a", glow: "#ed5d2e", tint: "#fff4f1", ink: "#c53d04", inkOnDark: "#ed5d2e", btnFrom: "#ed5d2e", btnTo: "#fd8864", onAccent: "#04060f", glowStrength: 11 },
   hero: {
     eyebrow: "Cybersecurity",
