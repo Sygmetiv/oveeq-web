@@ -106,7 +106,6 @@ export const CATEGORY_LIST: Category[] = [
         { label: "Email and data protection", value: "Email security" },
       ],
       stats: { brands: "Technology brands", domains: "Security domains", third: { value: "100%", label: "Vendor independent" } },
-      strip: { title: "Vendor independent by design.", text: "We are not contracted to promote any brand." },
       deliver: { eyebrow: "How we deliver", title: "Compliance built in,", accent: "not bolted on." },
       cta: { tag: "Ready to get started?", title: "Tell us about your risks and we will match the right controls to them." },
     },

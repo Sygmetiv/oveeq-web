@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): product names were read from fortinet.com on 2026-12-05 (FortiGate, FortiSASE, FortiManager, FortiAnalyzer, FortiEDR, FortiMail, FortiSIEM). Part of that reading was a machine summary, so please re-check FortiSASE, FortiManager and FortiSIEM against the site. "Security Fabric" could not be confirmed as a product name and is left out.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all five families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against fortinet.com on 2026-12-08: current names confirmed (FortiGate, FortiSASE, FortiSwitch, FortiAP, FortiAnalyzer, FortiSIEM, FortiEDR/XDR, FortiMail, FortiWeb, FortiNAC, FortiAuthenticator, FortiManager and the Security Fabric). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const fortinet: Vendor = {

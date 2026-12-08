@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): Umbrella is in end-of-sale with Secure Access as its replacement (cisco.com), so only Secure Access is listed. TrustSec status could not be confirmed.
  * TODO(client): confirm that OVEEQ offers all five families, the NCA wording and the vendor-independence claim.
  * TODO(client): the five family photos are stock images supplied by the client; confirm the licence (the collaboration photo shows identifiable people).
+ * TODO(client): re-checked against cisco.com on 2026-12-08: the site now groups the portfolio as Networking, Security, Observability and Collaboration, and features Smart Switches and Hybrid Mesh Firewall (added as tags). Meraki and Webex names were not on the home page and are kept from the earlier check.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const cisco: Vendor = {
@@ -93,7 +94,7 @@ export const cisco: Vendor = {
       title: "Switching and routing",
       text: "Wired networks sized to your sites, from a single branch to a multi-building campus. We design the switching and routing layer so it stays fast, secure and easy to grow.",
       icon: "networking",
-      tags: ["Catalyst switching", "Meraki switches", "Routing", "SD-WAN"],
+      tags: ["Catalyst switching", "Smart Switches", "Meraki switches", "SD-WAN"],
       image: {
         src: "/vendors/cisco/families/switching.webp",
         alt: "Two engineers working on network cabling in a server rack",
@@ -119,7 +120,7 @@ export const cisco: Vendor = {
       title: "Network security",
       text: "Firewalls and secure access that protect your network edge, remote users and branch offices, with traffic visibility to spot threats early.",
       icon: "security-appliances",
-      tags: ["Secure Firewall", "Secure Access", "Secure Network Analytics", "Meraki security"],
+      tags: ["Secure Firewall", "Hybrid Mesh Firewall", "Secure Access", "Secure Network Analytics"],
       image: {
         src: "/vendors/cisco/families/security.webp",
         alt: "Glowing padlock over a digital network, representing network security",

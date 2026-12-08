@@ -2,73 +2,117 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import MobileMenu from "./MobileMenu";
+import "@/styles/header.css";
+
+const PILLAR_ICONS = [
+  <span className="nav-dd-cat-icon" key="0">
+                      <svg viewBox="0 0 256 256" fill="currentColor">
+                        <path
+                          d="M216,152v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8H208A8,8,0,0,1,216,152ZM208,48H48a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V56A8,8,0,0,0,208,48Z"
+                          opacity="0.2"
+                        />
+                        <path d="M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,64H48V152H208v48Zm0-160H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,64H48V56H208v48ZM192,80a12,12,0,1,1-12-12A12,12,0,0,1,192,80Zm0,96a12,12,0,1,1-12-12A12,12,0,0,1,192,176Z" />
+                      </svg>
+                    </span>,
+  <span className="nav-dd-cat-icon" key="1">
+                      <svg viewBox="0 0 256 256" fill="currentColor">
+                        <path d="M232,120v72a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V120Z" opacity="0.2" />
+                        <path d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM32,80H224v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32ZM224,192H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z" />
+                      </svg>
+                    </span>,
+  <span className="nav-dd-cat-icon" key="2">
+                      <svg viewBox="0 0 256 256" fill="currentColor">
+                        <path
+                          d="M240,128a80,80,0,0,1-80,80H72A56,56,0,1,1,85.92,97.74l0,.1A80,80,0,0,1,240,128Z"
+                          opacity="0.2"
+                        />
+                        <path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z" />
+                      </svg>
+                    </span>,
+];
+
+/** Pillars and services of the Services mega menu, read from the content provider by PageShell */
+export type NavPillar = { slug: string; name: string; services: { slug: string; name: string }[] };
 
 /** Vendor links of the Technology mega menu, read from the content provider by PageShell */
-export type NavMenu = Partial<Record<"infrastructure" | "cybersecurity" | "software", { slug: string; name: string }[]>>;
+export type NavMenu = Partial<Record<"infrastructure" | "cybersecurity" | "software", { slug: string; name: string; logo?: string }[]>> & { services?: NavPillar[] };
 
 export type NavPage = "home" | "about" | "services" | "partners" | "contact";
+
+/** Burger + mobile menu show up to this width and on every touch device (desktop dropdowns need real hover) */
+const MOBILE_QUERY = "(max-width: 1100px), (hover: none)";
 
 /**
  * Site header: the original <nav id="nav"> + mobile menu panel, markup unchanged.
  * Behaviour ported from the original inline scripts:
  *  - `scrolled` class once the page is scrolled past 60px
  *  - `nav-light` class when the section under the nav has data-nav="light"
- *  - burger menu: open/close, aria-expanded, z-index bump, body scroll lock,
- *    closes on link click, on route change and when the window grows past 860px
+ *  - burger menu: open/close, aria-expanded, body scroll lock,
+ *    closes on link click, on route change and when the window leaves the mobile range (see MobileMenu)
  * The "Technology" mega-dropdown is pure CSS (:hover / :focus-within).
  */
 export default function Header({ locale, active, menu }: { locale: Locale; active: NavPage; menu?: NavMenu }) {
   const navRef = useRef<HTMLElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   // The menu is open only for the route it was opened on, so any route change (links, back/forward) closes it.
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === pathname;
-  const setOpen = (v: boolean) => setOpenAt(v ? pathname : null);
-  const close = () => setOpen(false);
+  const close = useCallback(() => setOpenAt(null), []);
 
   useEffect(() => {
     const navEl = navRef.current;
     if (!navEl) return;
-    const onScrollState = () => navEl.classList.toggle("scrolled", window.scrollY > 60);
-    const updateNav = () => {
+    // Sections are listed once per page instead of on every scroll event.
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-nav]"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      navEl.classList.toggle("scrolled", window.scrollY > 60);
       const navMidY = navEl.getBoundingClientRect().bottom - 10;
       let theme = "dark";
-      document.querySelectorAll("[data-nav]").forEach((s) => {
+      for (const s of sections) {
         const r = s.getBoundingClientRect();
         if (r.top <= navMidY && r.bottom >= navMidY) theme = s.getAttribute("data-nav") || theme;
-      });
+      }
       navEl.classList.toggle("nav-light", theme === "light");
     };
-    window.addEventListener("scroll", onScrollState);
-    window.addEventListener("scroll", updateNav, { passive: true });
-    updateNav();
-    return () => {
-      window.removeEventListener("scroll", onScrollState);
-      window.removeEventListener("scroll", updateNav);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
-  }, []);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
-    const onResize = () => {
-      if (window.innerWidth > 860) setOpenAt(null);
+    document.body.style.overflow = "hidden";
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const onChange = () => {
+      if (!mq.matches) setOpenAt(null);
     };
-    window.addEventListener("resize", onResize);
+    mq.addEventListener("change", onChange);
     return () => {
-      window.removeEventListener("resize", onResize);
+      mq.removeEventListener("change", onChange);
       document.body.style.overflow = "";
     };
   }, [open]);
 
   return (
     <>
-      <nav id="nav" ref={navRef} style={open ? { zIndex: 200 } : undefined}>
+      <nav id="nav" ref={navRef}>
         <Link href={`/${locale}`} className="nav-logo">
-          <img src="/assets/logos/brandmark-reverse.png" alt="OVEEQ" className="logo-w" />{" "}
-          <img src="/assets/logos/logo-rgb.png" alt="OVEEQ" className="logo-b logo-purple" />
+          <img src="/assets/logos/brandmark-reverse.png" alt="OVEEQ" className="logo-w" width={694} height={229} />{" "}
+          <img src="/assets/logos/logo-rgb.png" alt="OVEEQ" className="logo-b logo-purple" width={694} height={229} />
         </Link>{" "}
         <ul className="nav-links">
           <li className="nav-item has-dd">
@@ -173,112 +217,23 @@ export default function Header({ locale, active, menu }: { locale: Locale; activ
             </Link>{" "}
             <div className="nav-dd nav-dd-wide">
               <div className="nav-dd-panel nav-dd-panel-wide">
-                <div className="nav-dd-col">
-                  <div className="nav-dd-cathead">
-                    <span className="nav-dd-cat-icon">
-                      <svg viewBox="0 0 256 256" fill="currentColor">
-                        <path
-                          d="M216,152v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8H208A8,8,0,0,1,216,152ZM208,48H48a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8H208a8,8,0,0,0,8-8V56A8,8,0,0,0,208,48Z"
-                          opacity="0.2"
-                        />
-                        <path d="M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,64H48V152H208v48Zm0-160H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,64H48V56H208v48ZM192,80a12,12,0,1,1-12-12A12,12,0,0,1,192,80Zm0,96a12,12,0,1,1-12-12A12,12,0,0,1,192,176Z" />
-                      </svg>
-                    </span>
-                    <Link href={`/${locale}/services#hardware`} className="nav-dd-cat">
-                      Hardware &amp; Infrastructure
-                    </Link>
-                  </div>
-                  <ul className="nav-dd-sublist">
-                    <li>
-                      <Link href={`/${locale}/services#svc-networking`}>Networking Equipment</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-servers-storage`}>Servers &amp; Storage</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-security-appliances`}>Security Appliances</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-communication`}>Communication Systems</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-workstations`}>Workstations &amp; End-User Devices</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-power-dc`}>Power &amp; Data Centre Infrastructure</Link>
-                    </li>
-                  </ul>
-                </div>
-                <div className="nav-dd-col">
-                  <div className="nav-dd-cathead">
-                    <span className="nav-dd-cat-icon">
-                      <svg viewBox="0 0 256 256" fill="currentColor">
-                        <path d="M232,120v72a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V120Z" opacity="0.2" />
-                        <path d="M224,64H176V56a24,24,0,0,0-24-24H104A24,24,0,0,0,80,56v8H32A16,16,0,0,0,16,80V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V80A16,16,0,0,0,224,64ZM96,56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM32,80H224v32H192v-8a8,8,0,0,0-16,0v8H80v-8a8,8,0,0,0-16,0v8H32ZM224,192H32V128H64v8a8,8,0,0,0,16,0v-8h96v8a8,8,0,0,0,16,0v-8h32v64Z" />
-                      </svg>
-                    </span>
-                    <Link href={`/${locale}/services#professional`} className="nav-dd-cat">
-                      Professional Services
-                    </Link>
-                  </div>
-                  <ul className="nav-dd-sublist">
-                    <li>
-                      <Link href={`/${locale}/services#svc-it-deployment`}>IT Infrastructure Deployment</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-cyber-consulting`}>
-                        Cybersecurity Consulting &amp; NCA Compliance
+                {(menu?.services ?? []).map((p, i) => (
+                  <div className="nav-dd-col" key={p.slug}>
+                    <div className="nav-dd-cathead">
+                      {PILLAR_ICONS[i]}
+                      <Link href={`/${locale}/services/${p.slug}`} className="nav-dd-cat">
+                        {p.name}
                       </Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-cloud-migration`}>Cloud Migration</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-managed-it`}>Managed IT Support</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-disaster-recovery`}>
-                        Disaster Recovery &amp; Business Continuity
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-security-ops`}>Security Operations</Link>
-                    </li>
-                  </ul>
-                </div>
-                <div className="nav-dd-col">
-                  <div className="nav-dd-cathead">
-                    <span className="nav-dd-cat-icon">
-                      <svg viewBox="0 0 256 256" fill="currentColor">
-                        <path
-                          d="M240,128a80,80,0,0,1-80,80H72A56,56,0,1,1,85.92,97.74l0,.1A80,80,0,0,1,240,128Z"
-                          opacity="0.2"
-                        />
-                        <path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z" />
-                      </svg>
-                    </span>
-                    <Link href={`/${locale}/services#digital`} className="nav-dd-cat">
-                      Digital Solutions
-                    </Link>
+                    </div>
+                    <ul className="nav-dd-sublist">
+                      {p.services.map((sv) => (
+                        <li key={sv.slug}>
+                          <Link href={`/${locale}/services/${p.slug}/${sv.slug}`}>{sv.name}</Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="nav-dd-sublist">
-                    <li>
-                      <Link href={`/${locale}/services#svc-cloud-services`}>Cloud Services</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-cyber-software`}>Cybersecurity Software</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-collaboration`}>Collaboration Platforms</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-data-analytics`}>Data Analytics &amp; AI Platforms</Link>
-                    </li>
-                    <li>
-                      <Link href={`/${locale}/services#svc-system-integration`}>System Integration</Link>
-                    </li>
-                  </ul>
-                </div>
+                ))}
               </div>
             </div>
           </li>
@@ -296,47 +251,19 @@ export default function Header({ locale, active, menu }: { locale: Locale; activ
         <button
           className={"nav-burger" + (open ? " open" : "")}
           id="navBurger"
-          aria-label="Menu"
+          ref={burgerRef}
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-controls="navMobile"
+          onClick={() => setOpenAt(open ? null : pathname)}
         >
           <span />
           <span />
           <span />
         </button>
       </nav>
-      <div className={"nav-mobile" + (open ? " open" : "")} id="navMobile">
-        <div className="nav-mobile-inner">
-          <Link
-            href={`/${locale}/partners`}
-            className={"nav-mobile-link" + (active === "partners" ? " active" : "")}
-            onClick={close}
-          >
-            Technology
-          </Link>{" "}
-          <Link
-            href={`/${locale}/services`}
-            className={"nav-mobile-link" + (active === "services" ? " active" : "")}
-            onClick={close}
-          >
-            Services
-          </Link>{" "}
-          <Link
-            href={`/${locale}/about`}
-            className={"nav-mobile-link" + (active === "about" ? " active" : "")}
-            onClick={close}
-          >
-            About
-          </Link>{" "}
-          <Link
-            href={`/${locale}/contact`}
-            className={"nav-mobile-cta" + (active === "contact" ? " active" : "")}
-            onClick={close}
-          >
-            Contact
-          </Link>
-        </div>
-      </div>
+      <MobileMenu locale={locale} active={active} menu={menu} open={open} onClose={close} burgerRef={burgerRef} />
     </>
   );
 }

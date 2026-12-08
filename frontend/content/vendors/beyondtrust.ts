@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): PRODUCT NAMES NOT VERIFIED. beyondtrust.com refused automated access (HTTP 403) on 2026-12-05, so no product name could be checked. The four families below use descriptive names, not product names. Please supply the current official product names (the old data used Password Safe, Privileged Remote Access and Endpoint Privilege Management) and the three featured platforms are marked "Placeholder" until you do.
  * TODO(client): coverage levels are cautious guesses from the product areas (privileged access = identity). Please confirm every level, and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all four families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against beyondtrust.com on 2026-12-08: Password Safe, Privileged Remote Access, Endpoint Privilege Management, Identity Security Insights, Entitle, Remote Support and Active Directory Bridge are current product names. Entitle, Remote Support and Active Directory Bridge are not listed here: confirm whether OVEEQ offers them.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const beyondtrust: Vendor = {
@@ -52,28 +53,28 @@ export const beyondtrust: Vendor = {
       title: "Privileged password management",
       text: "A vault for privileged credentials, with rotation and session monitoring so shared admin passwords stop being shared.",
       icon: "cyber-consulting",
-      tags: ["Credential vaulting", "Password rotation", "Session monitoring"],
+      tags: ["Password Safe", "Credential vaulting", "Session monitoring"],
     },
     {
       slug: "privileged-remote-access",
       title: "Privileged remote access",
       text: "Secure, recorded remote access for administrators and outside vendors, without handing out network access.",
       icon: "networking",
-      tags: ["Admin access", "Vendor access", "Session recording"],
+      tags: ["Privileged Remote Access", "Vendor access", "Session recording"],
     },
     {
       slug: "endpoint-privilege",
       title: "Endpoint privilege management",
       text: "Remove local admin rights from everyday users without stopping them from doing their work.",
       icon: "workstations",
-      tags: ["Least privilege", "Application rules", "Elevation on request"],
+      tags: ["Endpoint Privilege Management", "Least privilege", "Application rules"],
     },
     {
       slug: "audit-reporting",
       title: "Audit and reporting",
       text: "Session records and reports that show who accessed what, and when.",
       icon: "data-analytics",
-      tags: ["Session records", "Activity reports"],
+      tags: ["Identity Security Insights", "Session records", "Activity reports"],
     },
   ],
   threatMap: {
@@ -93,9 +94,9 @@ export const beyondtrust: Vendor = {
     highlight: "work with.",
     paragraph: "A sample of the areas we specify. Tell us about your environment and we will recommend what fits.",
     items: [
-      { kind: "Privileged access", name: "Privileged password management", text: ["Vaulting, rotation and session monitoring"], image: { art: "mfa" }, topic: "BeyondTrust privileged password management", cta: "Talk to us", verified: false },
-      { kind: "Privileged access", name: "Privileged remote access", text: ["Recorded access for admins and outside vendors"], image: { art: "zero-trust" }, topic: "BeyondTrust privileged remote access", cta: "Talk to us", verified: false },
-      { kind: "Privileged access", name: "Endpoint privilege management", text: ["Least privilege on user devices"], image: { art: "endpoint" }, topic: "BeyondTrust endpoint privilege management", cta: "Talk to us", verified: false },
+      { kind: "Privileged access", name: "Password Safe", text: ["Vaulting, rotation and session recording for privileged credentials"], image: { art: "mfa" }, topic: "BeyondTrust Password Safe", cta: "Talk to us", verified: false },
+      { kind: "Privileged access", name: "Privileged Remote Access", text: ["Recorded access for admins and outside vendors"], image: { art: "zero-trust" }, topic: "BeyondTrust Privileged Remote Access", cta: "Talk to us", verified: false },
+      { kind: "Privileged access", name: "Endpoint Privilege Management", text: ["Least privilege on user devices"], image: { art: "endpoint" }, topic: "BeyondTrust Endpoint Privilege Management", cta: "Talk to us", verified: false },
     ],
   },
   whyUs: {

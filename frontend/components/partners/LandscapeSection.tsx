@@ -71,7 +71,7 @@ export default function LandscapeSection({ locale }: { locale: Locale }) {
                 <img src="/assets/logos/partners/redhat.svg" alt="Red Hat" width="94" height="22" loading="eager" />{" "}
                 <img src="/assets/logos/partners/adobe.svg" alt="Adobe" width="84" height="22" loading="eager" />{" "}
                 <img
-                  src="/assets/logos/partners/crowdstrike.png"
+                  src="/assets/logos/partners/crowdstrike-red.png"
                   alt="CrowdStrike"
                   width="120"
                   height="22"
@@ -144,7 +144,7 @@ export default function LandscapeSection({ locale }: { locale: Locale }) {
                   loading="eager"
                 />{" "}
                 <img
-                  src="/assets/logos/partners/crowdstrike.png"
+                  src="/assets/logos/partners/crowdstrike-red.png"
                   alt=""
                   aria-hidden="true"
                   width="120"
@@ -249,7 +249,7 @@ export default function LandscapeSection({ locale }: { locale: Locale }) {
             <span className="logo-caption">Palo Alto Networks</span>
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/crowdstrike`} className="logo-tile">
-            <img src="/assets/logos/partners/crowdstrike.png" alt="CrowdStrike" loading="lazy" />
+            <img src="/assets/logos/partners/crowdstrike-red.png" alt="CrowdStrike" loading="lazy" />
           </Link>
           <Link href={`/${locale}/technology/cybersecurity/fortinet`} className="logo-tile logo-tile-combo">
             <img src="/assets/logos/partners/fortinet.svg" alt="Fortinet" loading="lazy" />

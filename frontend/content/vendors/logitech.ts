@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): product names (Rally Bar, Rally Bar 2, Tap IP, Brio, Zone) were current on logitech.com on 2026-12-07; confirm which to feature. Logi Dock status could not be confirmed and it is not used.
  * TODO(client): no Microsoft or Zoom certification claim is made; Logitech says to check its certifications page for the latest, so add it only with confirmation.
  * TODO(client): room design and installation services were not confirmed on Logitech's pages; this describes OVEEQ's own service.
+ * TODO(client): re-checked against logitech.com on 2026-12-08: the business page names Rally Bar 2, Rally System 2 Pro, Logitech Sync, CollabOS, Logitech Select, MX Brio 705 for Business and Zone Vibe Pro. MeetUp and Logitech Tap IP were not on the page and are no longer featured; Tap controllers are still mentioned in the Teams and Zoom rooms family, so confirm the current controller name with Logitech.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const logitech: Vendor = {
@@ -81,7 +82,7 @@ export const logitech: Vendor = {
     {
       slug: "video-conferencing-rooms",
       title: "Video conferencing rooms",
-      text: "Room systems such as Rally Bar and MeetUp for spaces from huddle rooms to boardrooms.",
+      text: "Room systems such as Rally Bar 2 and Rally System 2 Pro for spaces from huddle rooms to boardrooms.",
       icon: "collaboration",
       tags: [
         "Huddle to boardroom",
@@ -109,7 +110,7 @@ export const logitech: Vendor = {
     {
       slug: "personal-devices",
       title: "Personal devices",
-      text: "Webcams and headsets, such as Brio and Zone, for people who work from home or desks.",
+      text: "Webcams and headsets, such as MX Brio 705 and Zone Vibe Pro, for people who work from home or desks.",
       icon: "workstations",
       tags: [
         "Webcams",
@@ -143,44 +144,32 @@ export const logitech: Vendor = {
     items: [
       {
         kind: "Room system",
-        name: "Logitech Rally Bar",
-        text: [
-          "Video bar for meeting rooms",
-          "Placed and cabled to suit the room",
-          "Set up for your meeting platform"
-        ],
+        name: "Logitech Rally Bar 2",
+        text: ["AI-framed video bar for meeting rooms", "Placed and cabled to suit the room", "Set up for your meeting platform"],
         image: {
           art: "meeting-room"
         },
-        topic: "Logitech Rally Bar",
+        topic: "Logitech Rally Bar 2",
         verified: false
       },
       {
-        kind: "Room controller",
-        name: "Logitech Tap IP",
-        text: [
-          "Touch control for meetings",
-          "Network-connected setup",
-          "Configured with your rooms"
-        ],
+        kind: "Large room system",
+        name: "Logitech Rally System 2 Pro",
+        text: ["Video conferencing system for large rooms, boardrooms and training spaces", "Placed and cabled to suit the room", "Set up for your meeting platform"],
         image: {
           art: "switch"
         },
-        topic: "Logitech Tap IP",
+        topic: "Logitech Rally System 2 Pro",
         verified: false
       },
       {
         kind: "Webcam",
-        name: "Logitech Brio",
-        text: [
-          "Camera for desks and small rooms",
-          "Rolled out to teams",
-          "Settings standardised"
-        ],
+        name: "Logitech MX Brio 705 for Business",
+        text: ["4K webcam for desks and small rooms", "Rolled out to teams", "Settings standardised"],
         image: {
           art: "surveillance"
         },
-        topic: "Logitech Brio",
+        topic: "Logitech MX Brio 705 for Business",
         verified: false
       }
     ]
@@ -268,6 +257,10 @@ export const logitech: Vendor = {
       {
         question: "Can Logitech rooms work with Teams and Zoom?",
         answer: "Logitech room systems are built for both Microsoft Teams Rooms and Zoom Rooms. We confirm the exact model and platform fit before ordering."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Logitech stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

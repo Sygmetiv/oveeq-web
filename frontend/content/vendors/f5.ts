@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the product families and platform names (checked against f5.com: BIG-IP, F5 WAF for BIG-IP, NGINX, Distributed Cloud Services). BIG-IP Advanced WAF is now marketed as F5 WAF for BIG-IP; no models or BIG-IP Next versions are listed.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): re-checked against f5.com on 2026-12-08: BIG-IP, NGINX One, Distributed Cloud Services, WAF, API Security, bot management, SSL orchestration and DNS are current. The site now leads with the F5 Application Delivery and Security Platform and AI security products (AI Gateway, AI Guardrails); they are not added because they go beyond the lines OVEEQ describes. BIG-IP Next, rSeries and VELOS were not named on the pages read.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const f5: Vendor = {
@@ -106,7 +107,7 @@ export const f5: Vendor = {
       title: "Application security",
       text: "Protect web applications and APIs from common attacks, with policies that follow the application.",
       icon: "security-appliances",
-      tags: ["F5 WAF for BIG-IP", "OWASP Top 10", "API protection"],
+      tags: ["Web application firewall", "API Security", "Bot management"],
       image: {
         src: "/vendors/f5/families/application-security.webp",
         alt: "Shield protecting web applications and APIs",
@@ -119,7 +120,7 @@ export const f5: Vendor = {
       title: "NGINX",
       text: "Lightweight load balancing, reverse proxy and API gateway for modern and containerised applications.",
       icon: "cloud-services",
-      tags: ["NGINX", "API gateway", "Kubernetes"],
+      tags: ["NGINX One", "API gateway", "Kubernetes"],
       image: {
         src: "/vendors/f5/families/nginx.webp",
         alt: "Containerised applications behind a reverse proxy",

@@ -34,8 +34,9 @@ import { logitech } from "../../content/vendors/logitech";
 import type { Locale } from "../i18n";
 import { VENDORS as LEGACY_VENDORS, type Vendor as LegacyVendor } from "../technology";
 import type { ContentProvider } from "./provider";
-import type { Category, CategorySlug, DeepPartial, Media, MediaOrArt, ThemeInput, Vendor, VendorSummary } from "./types";
-import { validateVendor } from "./validate";
+import type { Category, CategorySlug, DeepPartial, Media, MediaOrArt, PillarSlug, Service, ServicePillar, ThemeInput, Vendor, VendorSummary } from "./types";
+import { PILLARS, SERVICES } from "../../content/services/index";
+import { validateService, validateServiceCatalog, validateServicePillar, validateVendor } from "./validate";
 
 /** Vendors with full content live in content/vendors/<slug>.ts, one file each. */
 const FILES: Vendor[] = [
@@ -139,6 +140,24 @@ function allSummaries(category: CategorySlug): VendorSummary[] {
   return [...files, ...rest].sort((a, b) => a.order - b.order).map(({ slug, category: c, order, name, logo, theme, area }) => ({ slug, category: c, order, name, logo, theme, ...(area ? { area } : {}) }));
 }
 
+// ---- Services: validated once (errors stop the build, warnings are logged in development) ----
+let servicesChecked = false;
+function checkServices() {
+  if (servicesChecked) return;
+  servicesChecked = true;
+  const vendorSlugs = (["infrastructure", "cybersecurity", "software"] as const).flatMap((c) => allSummaries(c).map((v) => v.slug));
+  const results = [...PILLARS.map(validateServicePillar), ...SERVICES.map(validateService), validateServiceCatalog(PILLARS, SERVICES, vendorSlugs)];
+  const warnings = results.flatMap((r) => r.warnings);
+  const errors = results.flatMap((r) => r.errors);
+  if (warnings.length && process.env.NODE_ENV !== "production") console.warn(`[content] ${warnings.join("\n[content] ")}`);
+  if (errors.length) throw new Error(`Invalid services content:\n${errors.join("\n")}`);
+}
+function localise<T extends ServicePillar | Service>(v: T, locale: Locale): T {
+  if (locale !== "ar" || !v.ar) return v;
+  const { ar, ...rest } = v;
+  return merge(rest as T, ar as DeepPartial<T>);
+}
+
 export const staticProvider: ContentProvider = {
   async getCategories() {
     return CATEGORY_LIST;
@@ -163,5 +182,27 @@ export const staticProvider: ContentProvider = {
   },
   async getAllVendorParams() {
     return (["infrastructure", "cybersecurity", "software"] as const).flatMap((category) => allSummaries(category).map((v) => ({ category, slug: v.slug })));
+  },
+  async getPillars(locale) {
+    checkServices();
+    return [...PILLARS].sort((a, b) => a.order - b.order).map((p) => localise(p, locale));
+  },
+  async getPillar(slug, locale) {
+    checkServices();
+    const p = PILLARS.find((x) => x.slug === slug);
+    return p && localise(p, locale);
+  },
+  async getServices(pillar: PillarSlug, locale) {
+    checkServices();
+    return SERVICES.filter((s) => s.pillarSlug === pillar).sort((a, b) => a.order - b.order).map((s) => localise(s, locale));
+  },
+  async getService(pillar, slug, locale) {
+    checkServices();
+    const s = SERVICES.find((x) => x.pillarSlug === pillar && x.slug === slug);
+    return s && localise(s, locale);
+  },
+  async getAllServiceParams() {
+    checkServices();
+    return [...SERVICES].sort((a, b) => a.order - b.order).map((s) => ({ pillar: s.pillarSlug, slug: s.slug }));
   },
 };

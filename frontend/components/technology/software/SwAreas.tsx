@@ -12,7 +12,6 @@ export default function SwAreas({ id, families, vendorName, locale, dict }: { id
       <SwSectionHead icon="cloud-services" eyebrow={dict.families.eyebrow} title={dict.families.title} accent={`${vendorName}.`} lead={dict.families.lead} />
       <SoftwareTour
         label={format(dict.software.tour.aria, { vendor: vendorName })}
-        windowTitle={dict.software.tour.windowTitle}
         cta={dict.software.tour.cta}
         items={families.map((f) => ({ slug: f.slug, title: f.title, text: f.text, icon: f.icon, tags: f.tags, image: f.image, href: quoteHref(locale, `${vendorName} ${f.title}`) }))}
       />

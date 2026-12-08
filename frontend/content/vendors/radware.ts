@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): the "Monitoring" family has no verified Radware product name, so its tags are descriptive only; supply the product name or remove the family.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): re-checked against radware.com on 2026-12-08: Cloud DDoS Protection Service, DefensePro X, Alteon, Cloud WAF, Bot Manager, API Security and Kubernetes WAAP. AppWall was not on the page and was replaced by Cloud WAF.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const radware: Vendor = {
@@ -107,7 +108,7 @@ export const radware: Vendor = {
       title: "DDoS protection",
       text: "Defend against attacks that try to knock services offline, in the cloud, on site or both.",
       icon: "security-appliances",
-      tags: ["Cloud DDoS Protection Service", "On-demand and always-on", "Hybrid"],
+      tags: ["Cloud DDoS Protection Service", "DefensePro X", "Hybrid"],
       image: {
         src: "/vendors/radware/families/ddos-protection.webp",
         alt: "Shield blocking a flood of attack traffic",
@@ -120,7 +121,7 @@ export const radware: Vendor = {
       title: "Web application security",
       text: "Protect web applications and APIs from common attacks, with a web application firewall tuned to your services.",
       icon: "cyber-software",
-      tags: ["AppWall", "Cloud WAF", "API protection"],
+      tags: ["Cloud WAF", "API Security", "Bot Manager"],
       image: {
         src: "/vendors/radware/families/web-application-security.webp",
         alt: "Web application firewall in front of web applications",
@@ -172,12 +173,12 @@ export const radware: Vendor = {
       },
       {
         kind: "Web application firewall",
-        name: "AppWall",
-        text: ["Web application firewall that works with Alteon"],
+        name: "Cloud WAF",
+        text: ["Cloud web application firewall for applications and APIs"],
         image: {
           art: "firewall",
         },
-        topic: "Radware AppWall",
+        topic: "Radware Cloud WAF",
         cta: "Talk to us",
         verified: true,
       },

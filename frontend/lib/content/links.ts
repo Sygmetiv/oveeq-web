@@ -10,3 +10,10 @@ export function categoryPath(category: CategorySlug): string {
 export function vendorPath(vendor: { category: CategorySlug; slug: string }): string {
   return `/technology/${vendor.category}/${vendor.slug}`;
 }
+
+export function pillarPath(pillar: string): string {
+  return `/services/${pillar}`;
+}
+export function servicePath(service: { pillarSlug: string; slug: string }): string {
+  return `/services/${service.pillarSlug}/${service.slug}`;
+}

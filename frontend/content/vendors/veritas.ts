@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): NEEDS DECISION. veritas.com now redirects to cohesity.com. Per Cohesity's and Arctera's own announcements (both 2024-12-10), NetBackup and Alta went to Cohesity, and Backup Exec and InfoScale went to Arctera. Cohesity's pages returned 403 to research, and Arctera's Backup Exec page returned 404, so product branding is unverified.
  * TODO(client): Enterprise Vault is described in Veritas documentation as renamed Arctera Enterprise Vault from version 15.2; it is not on this page. Confirm if it should be.
  * TODO(client): decide whether this page keeps the Veritas name and logo, or becomes Cohesity and Arctera pages. Check logo usage guidelines first.
+ * TODO(client): veritas.com redirects to cohesity.com on 2026-12-08, and the Cohesity home page says nothing about NetBackup, Backup Exec or InfoScale. The ownership wording on this page (NetBackup with Cohesity; Backup Exec and InfoScale with Arctera) comes from earlier research and could not be re-verified from the official sites: confirm it, and the support route for each product, with the client before launch.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const veritas: Vendor = {
@@ -268,6 +269,10 @@ export const veritas: Vendor = {
       {
         question: "Should we stay or move to another backup platform?",
         answer: "It depends on your recovery targets and current estate. We review both options openly and plan any move in stages."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Veritas stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

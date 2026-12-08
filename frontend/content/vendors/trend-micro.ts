@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): product names were read from trendmicro.com on 2026-12-05 (Trend Vision One, Endpoint Security, Workload Security, Email and Collaboration Security, Cloud Security, Network Security, Security Operations). The site also uses a "TrendAI" business brand name (for example "TrendAI Vision One"); please confirm which form to show. "Apex One", "Deep Security" and "Server & Workload Protection" were not on the pages read and are not used.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all five families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against trendmicro.com on 2026-12-08: the site is introducing TrendAI as the new global brand (for example 'TrendAI Vision One TippingPoint') while other pages still say Trend Vision One and Trend Cloud One. Names here follow the older Trend Vision One wording; confirm which name OVEEQ should use before launch.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const trendMicro: Vendor = {

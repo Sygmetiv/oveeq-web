@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): the Schneider Electric headline was shortened from "Power and data centre infrastructure" to stay within 3 lines; please approve.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): re-checked against se.com on 2026-12-08 (EcoStruxure Data Center Solutions and Networks page): APC Smart-UPS, Galaxy UPS, APC NetShelter, Uniflair cooling, EcoStruxure IT Advisor, DCIM and EcoCare services. Easy UPS and rack PDUs were not on the page and are kept from the earlier check. The slug 'racks-power-distribution' is kept for stable links.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const schneiderElectric: Vendor = {
@@ -94,7 +95,7 @@ export const schneiderElectric: Vendor = {
       title: "UPS systems",
       text: "Power protection from a single rack to a full data centre, sized to your load and the runtime you need.",
       icon: "power-dc",
-      tags: ["Smart-UPS", "Easy UPS", "Galaxy"],
+      tags: ["Smart-UPS", "Easy UPS", "Galaxy UPS"],
       image: {
         src: "/vendors/schneider-electric/families/ups-systems.webp",
         alt: "UPS units installed beside equipment racks",
@@ -104,10 +105,10 @@ export const schneiderElectric: Vendor = {
     },
     {
       slug: "racks-power-distribution",
-      title: "Racks and power distribution",
-      text: "Racks for IT equipment and the power distribution inside them, planned together with your cabling and cooling.",
+      title: "Racks, cooling and power distribution",
+      text: "Racks for IT equipment, with the cooling and power distribution around them, planned together with your cabling.",
       icon: "servers-storage",
-      tags: ["NetShelter racks", "Rack PDUs", "Metered and switched"],
+      tags: ["NetShelter racks", "Uniflair cooling", "Rack PDUs"],
       image: {
         src: "/vendors/schneider-electric/families/racks-power-distribution.webp",
         alt: "Rack cabinets with rack power distribution units",
@@ -120,7 +121,7 @@ export const schneiderElectric: Vendor = {
       title: "Monitoring",
       text: "See the state of your power and rack equipment from one place, and get alerts before small problems become outages.",
       icon: "data-analytics",
-      tags: ["EcoStruxure IT", "Network management cards", "Alerts and reporting"],
+      tags: ["EcoStruxure IT", "EcoStruxure IT Advisor", "DCIM software"],
       image: {
         src: "/vendors/schneider-electric/families/monitoring.webp",
         alt: "Dashboard showing power and equipment status",
@@ -133,7 +134,7 @@ export const schneiderElectric: Vendor = {
       title: "Maintenance",
       text: "Planned maintenance and local support that keeps your power equipment ready when you need it.",
       icon: "managed-it",
-      tags: ["Planned maintenance", "Battery replacement", "Local support"],
+      tags: ["Planned maintenance", "EcoCare services", "Local support"],
       image: {
         src: "/vendors/schneider-electric/families/maintenance.webp",
         alt: "Engineer servicing a UPS in an equipment room",

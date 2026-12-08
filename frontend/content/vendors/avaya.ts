@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): Avaya's portfolio has changed. avaya.com currently highlights Avaya Infinity, Avaya Nexus, Avaya Aura and Avaya IP Office; Avaya Experience Platform, Avaya IX and Communication Manager could not be confirmed, so they are not used.
  * TODO(client): Avaya Cloud Office is serviced by RingCentral according to Avaya's pages; it is not mentioned. Confirm how OVEEQ should describe it.
  * TODO(client): the Scopia name is outdated and is not used. Current ownership could not be confirmed; no ownership wording is used.
+ * TODO(client): re-checked against avaya.com on 2026-12-08: current names confirmed (Avaya Infinity, Avaya Aura, Avaya Aura Private Cloud, Avaya IP Office and Avaya Nexus; the site shows no standalone contact-centre product other than Infinity and no session border controllers). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const avaya: Vendor = {
@@ -268,6 +269,10 @@ export const avaya: Vendor = {
       {
         question: "Do you also look after the contact centre side?",
         answer: "Yes. We help with routing, agent tools, reporting and integration with your other business systems."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Avaya stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

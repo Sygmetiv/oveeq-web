@@ -13,6 +13,8 @@ The site sends `X-Frame-Options: DENY`, so pages cannot be checked inside an ifr
 
 **Pages:** `/en/technology/infrastructure`, its 10 vendor pages (dell, cisco, hpe-aruba, synology, exagrid, kemp, radware, f5, schneider-electric, panduit), `/en/technology/cybersecurity`, and its 10 vendor pages (palo-alto-networks, crowdstrike, fortinet, sophos, kaspersky, trend-micro, beyondtrust, barracuda, linkshadow, gfi-software).
 
+**Services pages (21):** `/en/services` (hub), the 3 pillar pages `/en/services/hardware-infrastructure`, `/en/services/professional-services`, `/en/services/digital-solutions`, and the 17 service pages below them: hardware (servers-storage, networking, security-appliances, communication, workstations, power-dc), professional (it-deployment, cyber-consulting, cloud-migration, managed-it, disaster-recovery, security-ops), digital (cloud-services, cyber-software, collaboration, data-analytics, system-integration). Run them all with `node scripts/audit-responsive.mjs --pages services`.
+
 **Widths:** 320, 360, 390, 414, 640, 768, 820, 1024, 1100, 1280, 1440, 1536, 1920, and a landscape phone 844 x 390. Also 360 x 640 (a short phone).
 
 **Animations on or off:** the radar on the Cybersecurity category page only overflows while it turns. Keep animations on (do not tick "reduce motion" in the Rendering tab) and run the script twice, about 5 seconds apart, on that page at 320, 390 and 768.
@@ -153,3 +155,21 @@ console.dir((function measure() {
   return out;
 })());
 ```
+
+
+## Services pages: extra checks
+- **Known false positives:** `span.sv-sr` under `clipped` (screen-reader text is clipped to 1 px on purpose); the sticky title card on a hardware service page can be shorter than its table; the uneven bento (`.dg-solutions`) and the lineup rows (`.pro-row`) are skipped by the `unequal` check.
+- **Hero height:** `.pg-hero` is 720 px at 1280 x 720 and 1920 x 1080 on every Services page, the same as the Technology pages.
+- **Keyboard:** Hardware pillar: Tab through the rack bays and check the matching row highlights. Professional: the contents list and the lineup rows open on focus. Digital service: the use cases are tabs at 900 px and wider (arrow keys, Home and End move between tabs) and an accordion below 900 px; the FAQ on all three is native `<details>`.
+- **Reduced motion:** with "prefers-reduced-motion: reduce" the Digital diagram and map lines must not move.
+- **Old anchors:** `/en/services#svc-networking` must end up on `/en/services/hardware-infrastructure/networking` (all 17 `#svc-*` ids), and `#hardware`, `#professional`, `#digital` must scroll to the three cards.
+- **Without JavaScript:** every use-case panel, FAQ answer and lineup text is in the HTML (inactive panels carry `hidden`).
+
+## Header and menu (added with the header polish)
+
+- **Burger and mobile menu** show up to 1100px wide and on every device without hover (phones, tablets, iPad in landscape). Above that, the desktop dropdowns. Check at 1100 and 1101, and with touch emulation at 1366 x 1024.
+- **Menu sheet:** full height (dvh), scrolls inside, sticky top bar and sticky bottom bar (Contact, phone, email). Check 320 x 568 and landscape 844 x 390: the last row must scroll clear of the bottom bar.
+- **Keyboard:** Tab stays inside the open sheet, Escape closes it, focus returns to the burger. The first Tab stop on every page is "Skip to content".
+- **Sticky offsets** use `--nav-h` (88px, 76px up to 1024px). Anchored sections and sticky sidebars should land just under the header at every width.
+- **Hero:** two columns from 900px (copy left, media right), one column below.
+- **Audit in headless Chrome:** it has no pointing device, so `audit-responsive.mjs` rewrites the hover media rules for non-mobile widths. Do the same in any new browser script, or desktop widths will show the burger.

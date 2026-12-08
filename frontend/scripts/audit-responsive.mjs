@@ -33,8 +33,18 @@ const WIDTHS = arg("widths", "320,360,390,414,640,768,820,1024,1100,1280,1440,15
 const LANDSCAPE = !process.argv.includes("--no-landscape") && !arg("widths", "");
 const INFRA = ["dell", "cisco", "hpe-aruba", "synology", "exagrid", "kemp", "radware", "f5", "schneider-electric", "panduit"];
 const CYBER = ["palo-alto-networks", "crowdstrike", "fortinet", "sophos", "kaspersky", "trend-micro", "beyondtrust", "barracuda", "linkshadow", "gfi-software"];
+/** `--pages services` expands to the Services hub, the 3 pillar pages and the 17 service pages */
+const SERVICES = [
+  "/en/services",
+  ...["hardware-infrastructure", "professional-services", "digital-solutions"].map((p) => `/en/services/${p}`),
+  ...Object.entries({
+    "hardware-infrastructure": ["servers-storage", "networking", "security-appliances", "communication", "workstations", "power-dc"],
+    "professional-services": ["it-deployment", "cyber-consulting", "cloud-migration", "managed-it", "disaster-recovery", "security-ops"],
+    "digital-solutions": ["cloud-services", "cyber-software", "collaboration", "data-analytics", "system-integration"],
+  }).flatMap(([p, list]) => list.map((s) => `/en/services/${p}/${s}`)),
+];
 const PAGES = arg("pages", "")
-  ? arg("pages", "").split(",")
+  ? arg("pages", "") === "services" ? SERVICES : arg("pages", "").split(",")
   : [
       "/en/technology/infrastructure",
       ...INFRA.map((s) => `/en/technology/infrastructure/${s}`),
@@ -85,7 +95,7 @@ function measure() {
   // tap targets: links/buttons, skipping links that sit inside running text
   out.smallTaps = [];
   for (const el of document.querySelectorAll("a[href],button,[role=button],summary")) {
-    if (!visible(el)) continue;
+    if (!visible(el) || el.classList.contains("skip-link")) continue;
     const r = el.getBoundingClientRect();
     const inline = el.tagName === "A" && getComputedStyle(el).display === "inline" && el.closest("p,li") && el.parentElement.textContent.trim() !== el.textContent.trim();
     if (inline) continue;
@@ -111,7 +121,7 @@ function measure() {
     if (cs.display !== "grid" || g.children.length < 2) continue;
     // an icon/number marker beside a text column is not a row of cards
     // (same for two-column layouts and the intentionally uneven bento grid)
-    if (g.matches(".cv-step, .service-item, .cv-why-row, .cv-bento, .tx-head, .tx-benefit-layout, .tx-cat, .pg-hero-main, .cv-loop-wrap")) continue;
+    if (g.matches(".cv-step, .service-item, .cv-why-row, .cv-bento, .tx-head, .tx-benefit-layout, .tx-cat, .pg-hero-main, .cv-loop-wrap, .pro-row, .pro-story, .dg-solutions, .hw-spec-layout"))  continue;
     const rows = new Map();
     for (const c of g.children) {
       if (!visible(c) || getComputedStyle(c).position === "absolute") continue;
@@ -148,10 +158,12 @@ function measure() {
   }
   // clipped text
   out.clipped = [];
-  for (const el of document.querySelectorAll("main *, section *, h1, h2, h3, p, a, button")) {
+  for (const el of document.querySelectorAll("main *:not(section), section *, h1, h2, h3, p, a, button")) {
     const cs = getComputedStyle(el);
     if (!(cs.overflowX === "hidden" || cs.overflow === "hidden" || cs.overflowX === "clip")) continue;
     if (!el.textContent.trim() || !visible(el)) continue;
+    // the hero media box clips the soft logo glow on purpose (decorative, no text is cut)
+    if (el.matches(".pg-hero-media-box, .tx-stage, .sw-sr")) continue;
     if (el.scrollWidth > el.clientWidth + 2 && !/svg|img/.test(el.tagName.toLowerCase()) && el.children.length < 4) out.clipped.push(`${sel(el)} ${el.scrollWidth}>${el.clientWidth}`);
   }
   out.docHeight = Math.round(doc.scrollHeight);
@@ -208,6 +220,9 @@ if (!MOTION) await send("Emulation.setEmulatedMedia", { features: [{ name: "pref
 const viewports = WIDTHS.map((w) => ({ w, h: w <= 480 ? 844 : w <= 900 ? 1024 : 900, mobile: w <= 900 }));
 if (LANDSCAPE) viewports.push({ w: 844, h: 390, mobile: true, label: "844x390" });
 if (LANDSCAPE) viewports.push({ w: 360, h: 640, mobile: true, label: "360x640" });
+
+// Headless Chrome has no pointing device (hover:none). For non-touch viewports, rewrite the hover media rules so the page behaves like a desktop with a mouse.
+const MOUSE_PATCH = `(() => { const walk = (rules) => { for (const r of rules) { if (r.media) { const t = r.media.mediaText; if (/hover:\\s*none/.test(t)) { const u = t.replace(/,\\s*\\(hover:\\s*none\\)/, ""); r.media.mediaText = /hover:\\s*none/.test(u) ? "not all" : u; } else if (/hover:\\s*hover/.test(t)) r.media.mediaText = t.replace(/\\s*and\\s*\\(hover:\\s*hover\\)/, ""); } if (r.cssRules) walk(r.cssRules); } }; for (const s of document.styleSheets) { try { walk(s.cssRules); } catch {} } })()`;
 const results = [];
 for (const url of PAGES) {
   for (const vp of viewports) {
@@ -215,6 +230,7 @@ for (const url of PAGES) {
     const loaded = once("Page.loadEventFired");
     await send("Page.navigate", { url: BASE + url });
     await loaded;
+    if (!vp.mobile) await send("Runtime.evaluate", { expression: MOUSE_PATCH });
     await sleep(700);
     const res = await send("Runtime.evaluate", { expression: `(${measure.toString()})()`, returnByValue: true });
     let maxOverflow = res.result.value.overflowPx;

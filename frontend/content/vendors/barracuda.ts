@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): product names were read from barracuda.com on 2026-12-05 (Barracuda Email Protection, Data Protection, Network Protection with SecureEdge and CloudGen Firewall, Application Protection, Managed XDR). Whether any of these is legacy or end-of-sale could not be confirmed.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all five families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against barracuda.com on 2026-12-08: current names confirmed (Email Protection, CloudGen Firewall, SecureEdge, Application Protection, Data Protection and Barracuda Managed XDR). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const barracuda: Vendor = {

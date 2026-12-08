@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the logo file, brand usage guidelines and licences for any images; platform images are not supplied yet, so shared illustrations are used (see docs/vendor-assets-checklist.md).
  * TODO(client): subscription tiers (for example Standard or Premium) could not be confirmed on redhat.com, so none are named.
  * TODO(client): redhat.com says Red Hat has been joined with IBM since 2019; no ownership wording is used on the page. Confirm if you want it.
+ * TODO(client): re-checked against redhat.com on 2026-12-08: Red Hat Enterprise Linux, OpenShift, Ansible Automation Platform, OpenShift AI, OpenShift Virtualization, Satellite, Quay, Advanced Cluster Management and Red Hat Lightspeed (the former Insights) are current. Confirm whether OVEEQ supports OpenShift Virtualization and Satellite before launch.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const redHat: Vendor = {
@@ -96,11 +97,7 @@ export const redHat: Vendor = {
       title: "Red Hat OpenShift",
       text: "A container platform for building, running and managing modern applications.",
       icon: "cloud-services",
-      tags: [
-        "Cluster design",
-        "Application onboarding",
-        "Operations handover"
-      ],
+      tags: ["Cluster design", "OpenShift Virtualization", "Operations handover"],
       image: {
         art: "containers"
       }
@@ -124,11 +121,7 @@ export const redHat: Vendor = {
       title: "Subscriptions and support",
       text: "Subscription management, support access and renewals, kept clear and in one place.",
       icon: "managed-it",
-      tags: [
-        "Subscription review",
-        "Support access",
-        "Renewal planning"
-      ],
+      tags: ["Subscription review", "Red Hat Satellite", "Renewal planning"],
       image: {
         art: "licence-key"
       }
@@ -267,6 +260,10 @@ export const redHat: Vendor = {
       {
         question: "Can you help us start with containers?",
         answer: "Yes. We assess your applications, design a small first cluster and move workloads across in stages, with documentation for your team."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Red Hat stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

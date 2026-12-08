@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): the site showed no IT network, identity, email or data product, so those domains are shown as not offered; please confirm each.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all five families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against kaspersky.com on 2026-12-08: current names confirmed (Kaspersky Next (EDR Foundations, EDR Optimum, EDR Expert, XDR Optimum, XDR Expert, MXDR Optimum), Kaspersky MDR, Threat Intelligence and Hybrid Cloud Security). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const kaspersky: Vendor = {

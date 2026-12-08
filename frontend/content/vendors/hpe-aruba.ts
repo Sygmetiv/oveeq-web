@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the product families and platform names (checked against hpe.com: AOS-CX switches, access points, ClearPass, Central). Wi-Fi 7 access point models could not be confirmed, so no model names are listed.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): re-checked against hpe.com/us/en/networking.html on 2026-12-08: Aruba products now appear as HPE Aruba Networking and HPE Networking (CX and EX switches, Aruba Central, SASE), and HPE has added HPE Juniper Networking (Mist, Marvis, PTX, QFX, SRX) after the Juniper acquisition. Mist and Marvis are mentioned as tags only: confirm whether OVEEQ offers the Juniper line before featuring it. ClearPass is not on that page and is kept from the earlier check.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const hpeAruba: Vendor = {
@@ -83,7 +84,9 @@ export const hpeAruba: Vendor = {
     ],
     image: {
       src: "/vendors/hpe-aruba/intro.webp",
-      alt: "Illustration of a network switch, a wireless access point and a shield for wired, wireless and secure access",
+      alt: "HPE Aruba networking illustration: a stack of switches and a wireless access point, with security, wireless and networking labels",
+      width: 1536,
+      height: 1024,
     },
     pills: [],
   },
@@ -93,7 +96,7 @@ export const hpeAruba: Vendor = {
       title: "CX switching",
       text: "Campus access, aggregation and core switching with one operating system, sized to your buildings and growth.",
       icon: "networking",
-      tags: ["AOS-CX switches", "Campus access", "Aggregation and core"],
+      tags: ["HPE Networking CX switches", "Campus access", "Aggregation and core"],
       image: {
         src: "/vendors/hpe-aruba/families/cx-switching.webp",
         alt: "Network switch with cabling in a server rack",
@@ -106,7 +109,7 @@ export const hpeAruba: Vendor = {
       title: "Wi-Fi access points",
       text: "Wireless planned around your floor plans and user density, with site surveys and tuning.",
       icon: "cloud-services",
-      tags: ["Wi-Fi 6E and Wi-Fi 7", "Indoor access points", "Outdoor access points"],
+      tags: ["HPE Aruba Networking access points", "HPE Mist access points", "Wi-Fi controllers"],
       image: {
         src: "/vendors/hpe-aruba/families/wi-fi-access-points.webp",
         alt: "Wi-Fi signal icons over an office floor plan",
@@ -132,7 +135,7 @@ export const hpeAruba: Vendor = {
       title: "Central management",
       text: "One place to configure, monitor and troubleshoot wired and wireless networks across every site.",
       icon: "data-analytics",
-      tags: ["Central", "Cloud management", "Insights and alerts"],
+      tags: ["HPE Aruba Central", "HPE Mist", "Marvis assistant"],
       image: {
         src: "/vendors/hpe-aruba/families/central-management.webp",
         alt: "Dashboard showing network health across several sites",
@@ -150,23 +153,23 @@ export const hpeAruba: Vendor = {
     items: [
       {
         kind: "Switching",
-        name: "CX switches",
+        name: "HPE Networking CX switches",
         text: ["Campus and branch access, aggregation and core"],
         image: {
           art: "switch",
         },
-        topic: "HPE Aruba CX switches",
+        topic: "HPE Networking CX switches",
         cta: "Talk to us",
         verified: true,
       },
       {
         kind: "Wireless",
-        name: "Access points",
-        text: ["Wi-Fi 6E and Wi-Fi 7 for offices, campuses and outdoor areas"],
+        name: "HPE Aruba Networking access points",
+        text: ["AI-powered Wi-Fi for offices, campuses and outdoor areas"],
         image: {
           art: "wireless",
         },
-        topic: "HPE Aruba access points",
+        topic: "HPE Aruba Networking access points",
         cta: "Talk to us",
         verified: true,
       },

@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): product names were read from the linkshadow.com homepage on 2026-12-05 (Network Detection and Response, Identity Threat Detection and Response, Data Security Posture Management, User and Entity Behavior Analytics, CyberMeshX Platform). Subpages were not read. The old family names "Identity Intelligence" and "Threat Hunting" were not on the homepage and are not used.
  * TODO(client): confirm each coverage level (endpoint and email shown as not offered because none appeared on the homepage) and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all five families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against linkshadow.com on 2026-12-08: current names confirmed (NDR, ITDR, DSPM, UEBA, Open XDR, MDR, Cloud Detection and Response and the CyberMeshX Platform). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const linkshadow: Vendor = {

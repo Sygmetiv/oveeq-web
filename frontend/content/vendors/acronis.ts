@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the logo file, brand usage guidelines and licences for any images; platform images are not supplied yet, so shared illustrations are used (see docs/vendor-assets-checklist.md).
  * TODO(client): edition names (Standard, Advanced, Backup Advanced) come from acronis.com; confirm before naming them on the page.
  * TODO(client): no ownership statement was found on the pages read; none is used.
+ * TODO(client): re-checked against acronis.com on 2026-12-08: Acronis Cyber Protect (Standard, Advanced and Backup Advanced editions), Cyber Protect Cloud (service providers), Cyber Protect Connect, Cyber Infrastructure and Cyber Disaster Recovery. Email security and data loss prevention were not named on the pages read, so they are not claimed.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const acronis: Vendor = {
@@ -124,11 +125,7 @@ export const acronis: Vendor = {
       title: "Central management",
       text: "One console for protection status, policies and reporting across your devices.",
       icon: "managed-it",
-      tags: [
-        "Policies in one place",
-        "Status reporting",
-        "Role-based access"
-      ],
+      tags: ["Policies in one place", "Cyber Protect Connect", "Role-based access"],
       image: {
         art: "monitoring"
       }
@@ -267,6 +264,10 @@ export const acronis: Vendor = {
       {
         question: "Does one agent really cover backup and protection?",
         answer: "Acronis Cyber Protect combines both in a single agent and console. We check whether that fits your environment before recommending it."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Acronis stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

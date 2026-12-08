@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the logo file, brand usage guidelines and licences for any images; platform images are not supplied yet, so shared illustrations are used (see docs/vendor-assets-checklist.md).
  * TODO(client): plan names change often; Creative Cloud Pro, Acrobat Pro and Acrobat Sign were current on adobe.com on 2026-12-07. Confirm before launch.
  * TODO(client): an upcoming lower-cost Creative Cloud plan for small teams was announced; no plan details or prices are used.
+ * TODO(client): re-checked against adobe.com on 2026-12-08: current names confirmed (Creative Cloud, Acrobat, Acrobat Sign, Adobe Express, Firefly and Frame.io). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const adobe: Vendor = {
@@ -267,6 +268,10 @@ export const adobe: Vendor = {
       {
         question: "Can we mix creative and document plans?",
         answer: "Yes. Many teams do. We review how each group works and match each user to the plan that fits."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Adobe stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

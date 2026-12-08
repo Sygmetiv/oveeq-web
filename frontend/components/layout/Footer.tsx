@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n";
 import "@/styles/footer.css";
+import { CONTACT } from "@/lib/site";
 
 /** The one site footer, used on every page (styles in styles/footer.css). */
 export default function Footer({ locale }: { locale: Locale }) {
@@ -65,13 +66,13 @@ export default function Footer({ locale }: { locale: Locale }) {
               <svg viewBox="0 0 256 256" fill="currentColor">
                 <path d="M215.94,182.08A48.33,48.33,0,0,1,168,224,136,136,0,0,1,32,88,48.33,48.33,0,0,1,73.92,40.06a8,8,0,0,1,8.3,4.8l21.13,47.2a8,8,0,0,1-.66,7.53L81.32,125a7.93,7.93,0,0,0-.54,7.81c8.27,16.93,25.77,34.22,42.75,42.41a7.92,7.92,0,0,0,7.83-.59l25-21.3a8,8,0,0,1,7.59-.69l47.16,21.13A8,8,0,0,1,215.94,182.08Z" />
               </svg>
-              <a href="tel:+966533316156">+966 53 331 6156</a>
+              <a href={CONTACT.phoneHref}>{CONTACT.phoneLabel}</a>
             </li>
             <li>
               <svg viewBox="0 0 256 256" fill="currentColor">
                 <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" />
               </svg>
-              <a href="mailto:hello@oveeq.com">hello@oveeq.com</a>
+              <a href={CONTACT.emailHref}>{CONTACT.emailLabel}</a>
             </li>
             <li>
               <svg viewBox="0 0 256 256" fill="currentColor">

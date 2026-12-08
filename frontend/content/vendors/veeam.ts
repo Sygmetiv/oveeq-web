@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): "Veeam Backup & Replication" was not named on veeam.com during research (no retirement notice seen), so it is not used. Confirm whether to name it.
  * TODO(client): Veeam Data Cloud plan names conflict across Veeam pages, so no tiers are quoted. Backup for AWS, Azure and Google Cloud product names were not confirmed and are left out.
  * TODO(client): Veeam now describes itself as a data and AI trust company after its 2025 acquisition; confirm whether OVEEQ wants to reflect this.
+ * TODO(client): re-checked against veeam.com on 2026-12-08: Veeam Data Platform (Foundation, Advanced, Premium), Backup & Replication, Veeam ONE, Recovery Orchestrator, Veeam Data Cloud Vault, Veeam Software Appliance and Veeam Cyber Secure. Backup for Microsoft 365 and Kasten were not on the page read and are kept from the earlier check.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const veeam: Vendor = {
@@ -83,11 +84,7 @@ export const veeam: Vendor = {
       title: "Veeam Data Platform",
       text: "Backup and recovery for virtual, physical and cloud servers, built around the recovery targets you set.",
       icon: "disaster-recovery",
-      tags: [
-        "Recovery targets agreed first",
-        "Virtual, physical and cloud",
-        "Tested restores"
-      ],
+      tags: ["Foundation, Advanced and Premium editions", "Virtual, physical and cloud", "Tested restores"],
       image: {
         art: "backup"
       }
@@ -111,11 +108,7 @@ export const veeam: Vendor = {
       title: "Ransomware resilience",
       text: "Immutable copies and regular restore tests, so recovery is a rehearsed process and not a first attempt.",
       icon: "security-appliances",
-      tags: [
-        "Immutable copies",
-        "Restore testing",
-        "Documented recovery steps"
-      ],
+      tags: ["Immutable copies", "Veeam Data Cloud Vault", "Restore testing"],
       image: {
         art: "backup-vault"
       }
@@ -268,6 +261,10 @@ export const veeam: Vendor = {
       {
         question: "Can Veeam protect Microsoft 365 data?",
         answer: "Veeam has a dedicated product for Microsoft 365 that covers Exchange, SharePoint, OneDrive and Teams. We review what you need to keep and for how long."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Veeam stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

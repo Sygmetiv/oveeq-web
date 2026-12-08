@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): product names were read from paloaltonetworks.com on 2026-12-05 (Strata Network Security Platform, Prisma SASE, Cortex Cloud, Cortex XDR, Cortex XSIAM). "Prisma Cloud" and "Next-Generation Firewalls" were not found on the pages read, so they are left out. "Idira" (identity) is on the site but not used; confirm whether to add it.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all five families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against paloaltonetworks.com on 2026-12-08: current names confirmed (Strata, Prisma (Prisma Access, Prisma Cloud, Prisma SD-WAN) and Cortex (XDR, XSIAM, Cortex Cloud, XSOAR)). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const paloAltoNetworks: Vendor = {

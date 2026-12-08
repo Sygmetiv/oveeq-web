@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): Sophos shows no data-protection product in its menu, so "Data" is shown as not offered; please confirm.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all four families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against sophos.com on 2026-12-08: current names confirmed (endpoint and EDR, XDR, Next-Gen SIEM, firewall, NDR, ZTNA, email, switches, wireless and MDR (listed as a service); Intercept X no longer appears on the products page). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const sophos: Vendor = {

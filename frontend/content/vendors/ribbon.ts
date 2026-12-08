@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): Ribbon's current site is ribboncommunications.com. Product names (SBC SWe, SBC SWe Edge, SBC 5400, SBC 7000) were seen in Ribbon documentation of unclear date; confirm current models before launch.
  * TODO(client): SBC 1000 and 2000 are older appliances with unconfirmed sale status and are not used. Ribbon Analytics could not be confirmed and is not used.
  * TODO(client): no Microsoft certification or programme status is claimed; add it only with documented proof.
+ * TODO(client): re-checked against ribboncommunications.com on 2026-12-08: SBC 1000, SBC 2000, SBC SWe, SBC 5400, SBC 7000, Cloud Native SBC, Microsoft Teams Direct Routing and Analytics (RAMP). 'SBC SWe Edge' was not on the page and was replaced by Cloud Native SBC.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const ribbon: Vendor = {
@@ -156,17 +157,13 @@ export const ribbon: Vendor = {
         verified: false
       },
       {
-        kind: "Edge SBC",
-        name: "Ribbon SBC SWe Edge",
-        text: [
-          "Edge connectivity for sites and cloud",
-          "Teams calling scenarios",
-          "Deployed and supported locally"
-        ],
+        kind: "Cloud SBC",
+        name: "Ribbon Cloud Native SBC",
+        text: ["Session border controller that runs in a cloud environment", "Teams calling scenarios", "Deployed and supported locally"],
         image: {
           art: "cloudservices"
         },
-        topic: "Ribbon SBC SWe Edge",
+        topic: "Ribbon Cloud Native SBC",
         verified: false
       },
       {
@@ -268,6 +265,10 @@ export const ribbon: Vendor = {
       {
         question: "Can Ribbon help us add calling to Microsoft Teams?",
         answer: "Ribbon documents Direct Routing for Teams. We plan the design, test it with a pilot group and document the steps before wider rollout."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Ribbon stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

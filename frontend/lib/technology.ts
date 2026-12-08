@@ -453,7 +453,7 @@ const VENDOR_LIST: Vendor[] = [
     slug: "crowdstrike",
     category: "cybersecurity",
     name: "CrowdStrike",
-    logo: "/assets/logos/partners/crowdstrike.png",
+    logo: "/assets/logos/partners/crowdstrike-red.png",
     logoAlt: "CrowdStrike",
     accent: "cloud-native endpoint protection.",
     intro:
@@ -1172,7 +1172,7 @@ const CYBER_EXTRAS: Record<string, Pick<Vendor, "tagline" | "capabilities" | "th
   crowdstrike: {
     tagline: "Endpoint and identity protection",
     logoTreatment: "original",
-    logoDark: "/assets/logos/partners/crowdstrike-on-dark.png",
+    logoDark: "/assets/logos/partners/crowdstrike-red.png",
     capabilities: ["Endpoint Detection & Response", "Identity Protection", "Managed Detection", "Rollout & Tuning"],
     theme: { accent: "#ee1212", accentLight: "#fe7363", accentDeep: "#240f0d", glow: "#fd4639", tint: "#fff4f2", ink: "#dd0309", inkOnDark: "#fd3b30", btnFrom: "#bc0206", btnTo: "#e61f1a", onAccent: "#ffffff", glowStrength: 11 },
   },

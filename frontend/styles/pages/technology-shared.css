@@ -38,7 +38,7 @@
 :root:has(.pg-technology) .tx-theme.tx-vendor-themed{--tx-hl-end:color-mix(in srgb,var(--vendor-glow) 50%,#fff)}
 
 /* ================= hero ================= */
-:root:has(.pg-technology) .tx-hero{position:relative;overflow:hidden;color:#fff;min-height:min(100vh,880px);display:flex;align-items:center;padding:132px 72px 100px;
+:root:has(.pg-technology) .tx-hero{position:relative;overflow:hidden;color:#fff;min-height:min(100vh,880px);min-height:min(100svh,880px);display:flex;align-items:center;padding:132px 72px 100px;
   background:
     radial-gradient(ellipse 62% 74% at 88% 26%,color-mix(in srgb,var(--vendor-accent) 34%,transparent) 0%,transparent 70%),
     linear-gradient(135deg,#04060f 0%,#050a22 40%,var(--vendor-deep) 100%)}
@@ -335,7 +335,8 @@
 @media(max-width:1099px){
   /* single column: copy, then a compact media box, then the stats. The hero is only as tall as its content. */
   :root:has(.pg-technology) .pg-hero{min-height:0;padding:100px 0 36px}
-  :root:has(.pg-technology) .pg-hero-main{grid-template-columns:minmax(0,1fr);gap:28px;align-content:start;padding-bottom:0}
+  /* two columns from 900px (copy left, compact media box right); one column below */
+  :root:has(.pg-technology) .pg-hero-main{gap:28px;align-content:start;padding-bottom:0}
   :root:has(.pg-technology) .pg-hero-media-box{aspect-ratio:auto;width:100%;max-width:480px;height:300px}
   :root:has(.pg-technology) .pg-hero-media-box>.tx-scene{width:auto;height:100%;max-width:100%;aspect-ratio:5/4}
   :root:has(.pg-technology) .pg-hero-stats{max-width:none}
@@ -343,6 +344,7 @@
   :root:has(.pg-technology) .pg-hero-media-box>.tx-glass{display:none}
 }
 @media(max-width:899px){
+  :root:has(.pg-technology) .pg-hero-main{grid-template-columns:minmax(0,1fr)}
   :root:has(.pg-technology) .pg-hero{padding:96px 0 32px}
   :root:has(.pg-technology) .pg-hero-main{gap:24px}
   :root:has(.pg-technology) .pg-hero-title{font-size:clamp(2.25rem,5.4vw,2.75rem)}
@@ -382,17 +384,11 @@
 :root:has(.pg-technology) .tx-btn{font-size:14px;min-height:48px;letter-spacing:0.06em}
 :root:has(.pg-technology) .tx-cta-tag{font-size:13px}
 :root:has(.pg-technology) .tx-logo-card-go{font-size:13px}
-:root:has(.pg-technology) .nav-burger{width:44px;height:44px}
 :root:has(.pg-technology) .nav-cta{min-height:44px;display:inline-flex;align-items:center;font-size:13px!important}
 :root:has(.pg-technology) .tx-pager-link{min-height:64px}
 :root:has(.pg-technology) .tx-product-kind{font-size:13px}
 :root:has(.pg-technology) .pillar-cta,:root:has(.pg-technology) .pillar-cta span{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
 /* mobile menu: scrolls when the screen is short (landscape phones, 320 wide), content stays reachable */
-:root:has(.pg-technology) .nav-mobile{overflow-y:auto;overscroll-behavior:contain;align-items:flex-start;-webkit-overflow-scrolling:touch}
-:root:has(.pg-technology) .nav-mobile-inner{margin:auto;min-height:0;gap:clamp(8px,2.5vh,26px);padding:88px 24px 32px;width:100%}
-:root:has(.pg-technology) .nav-mobile-link{display:inline-flex;align-items:center;min-height:48px}
-:root:has(.pg-technology) .nav-mobile-cta{min-height:48px;display:inline-flex;align-items:center}
-@media(prefers-reduced-motion:reduce){:root:has(.pg-technology) .nav-mobile,:root:has(.pg-technology) .nav-burger span{transition:none}}
 
 /* ================= hero fixes: scene clip, phone button label, stat labels, phone motion ================= */
 /* A rotating child (the radar) counts as scrollable overflow through its rotated box: clip it to the scene. The glass cards are siblings of the scene, so they are not cut. */
@@ -417,3 +413,17 @@
   :root:has(.pg-technology) .tx-glass,:root:has(.pg-technology) .tx-glass-dot{animation:none}
 }
 :root:has(.pg-technology) .pg-hero .tx-stat-label{text-wrap:balance}
+
+/* ================= PHASE 1: hero rhythm and the vendor logo stage ================= */
+/* One spacing token for the single-column hero (below 1100px): the same value above the media box, below it, and between the box and the stats. */
+:root:has(.pg-technology) .pg-hero{--hero-gap:20px}
+@media(min-width:561px) and (max-width:1099px){
+  :root:has(.pg-technology) .pg-hero{--hero-gap:clamp(24px,3.4vw,32px)}
+}
+@media(max-width:1099px){
+  :root:has(.pg-technology) .pg-hero-main{gap:var(--hero-gap)}
+  :root:has(.pg-technology) .pg-hero-stats{margin-top:var(--hero-gap)}
+  /* the plain vendor logo sizes the box: logo 140 to 170px high, no fixed 200px box */
+  :root:has(.pg-technology) .pg-hero-media-box:has(>.tx-vlogo){height:auto}
+  :root:has(.pg-technology) .pg-hero-media-box>.tx-vlogo{height:clamp(140px,40vw,170px)}
+}

@@ -1,0 +1,95 @@
+/*
+ * Services templates: shared structure only (container, sections, hero media, pager, focus, motion).
+ * Everything is scoped under .sv, which exists only on the pillar and service pages, and every template adds its own
+ * look in its own file (sv-hw.css, sv-pro.css, sv-dg.css) under .sv-hw / .sv-pro / .sv-dg, so templates cannot affect each other,
+ * the Technology pages or the /services hub. The shared hero (PageHero) keeps its size, container and type scale from technology-shared.css;
+ * the template files only re-skin its colours.
+ */
+:root:has(.pg-technology) .sv {
+  --sv-focus: var(--sv-accent, #0055ee);
+  position: relative;
+  overflow-x: clip;
+  background: var(--sv-surface);
+  color: var(--sv-text, #2a3550);
+  font-family: 'Codec Pro', sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  &.sv-dark { --sv-focus: #80b3ff; }
+
+  /* same box as the header and the hero container, so the page lines up with the nav */
+  .sv-wrap { width: calc(100% - 80px); max-width: 1280px; margin-inline: auto; padding-inline: 24px; min-width: 0; }
+  .sv-section { position: relative; padding-block: clamp(56px, 8vw, 96px); }
+
+  /* hero media: any illustration fills the square box of the shared hero */
+  .sv-hero-art { display: grid; place-items: center; width: 100%; height: 100%; }
+  .sv-hero-art svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+  .sv-art { display: inline-grid; place-items: center; }
+  .sv-art svg { width: 100%; height: 100%; display: block; }
+
+  /* long highlighted phrases wrap between words instead of running into the media box */
+  .pg-hero-title .tx-highlight { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* hero buttons: short labels, stacked full width on phones */
+  .pg-hero-actions .sv-btn { white-space: normal; text-align: center; }
+
+  /* the shared hero stats keep the Technology type scale; light skins restyle the tiles in each template file */
+  .pg-hero-stats .tx-stat-num { font-variant-numeric: tabular-nums; }
+
+  /* focus: always visible */
+  a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--sv-focus); outline-offset: 3px; border-radius: 4px; }
+
+  /* pager: previous / next card of the same pillar */
+  .sv-pager-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .sv-pager-card { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px 20px; text-decoration: none; color: inherit; min-width: 0; }
+  .sv-pager-next { flex-direction: row-reverse; text-align: end; }
+  .sv-pager-art { flex: 0 0 44px; width: 44px; height: 44px; }
+  .sv-pager-text { display: grid; gap: 4px; min-width: 0; }
+  .sv-pager-dir { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  .sv-pager-name { font-size: 17px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+  .sv-pager-all { align-self: center; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+  .sv-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .sv-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+  .sv-logo { position: relative; display: grid; grid-template-rows: 72px auto; gap: 12px; align-content: start; min-height: 44px; height: 100%; text-decoration: none; color: inherit; }
+  .sv-logo-img { position: relative; display: block; }
+  .sv-logo-name { text-align: center; font-size: 13px; font-weight: 700; }
+  .sv-faq { display: grid; gap: 10px; max-width: 880px; }
+  .sv-q-sum { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 20px; font-size: 17px; font-weight: 700; line-height: 1.35; cursor: pointer; }
+  .sv-q-sum::-webkit-details-marker { display: none; }
+  .sv-q-icon { flex: none; width: 24px; height: 24px; position: relative; }
+  .sv-q-icon::before, .sv-q-icon::after { content: ''; position: absolute; inset-inline-start: 4px; inset-block-start: 11px; width: 16px; height: 2px; background: currentColor; }
+  .sv-q-icon::after { transform: rotate(90deg); transition: transform 0.2s; }
+  details[open] > .sv-q-sum .sv-q-icon::after { transform: rotate(0); }
+  .sv-q-a { margin: 0; padding: 0 20px 20px; font-size: 16.5px; line-height: 1.65; max-width: 70ch; }
+
+  /* Phase 1 service index (replaced by each template's own index in Phases 2 to 4) */
+  .sv-index { list-style: none; margin: 32px 0 0; padding: 0; display: grid; }
+  .sv-index-row { display: grid; grid-template-columns: auto 44px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 4px; text-decoration: none; color: inherit; min-height: 44px; }
+  .sv-index-num { font-variant-numeric: tabular-nums; font-weight: 900; font-size: 18px; min-width: 2ch; }
+  .sv-index-art { width: 44px; height: 44px; }
+  .sv-index-text { display: grid; gap: 4px; min-width: 0; }
+  .sv-index-name { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .sv-index-desc { font-size: 16px; line-height: 1.55; opacity: 0.9; }
+  .sv-index-go { font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .sv-placeholder-note { margin: 28px 0 0; font-size: 14px; opacity: 0.75; }
+}
+
+@media (max-width: 1024px) {
+  :root:has(.pg-technology) .sv .sv-wrap { width: calc(100% - 32px); padding-inline: 16px; }
+}
+@media (max-width: 820px) {
+  :root:has(.pg-technology) .sv .sv-pager-row { grid-template-columns: minmax(0, 1fr); }
+  :root:has(.pg-technology) .sv .sv-pager-next { flex-direction: row; text-align: start; }
+  :root:has(.pg-technology) .sv .sv-pager-all { order: 3; }
+  :root:has(.pg-technology) .sv .sv-index-row { grid-template-columns: auto minmax(0, 1fr); }
+  :root:has(.pg-technology) .sv .sv-index-art { display: none; }
+  :root:has(.pg-technology) .sv .sv-index-go { grid-column: 2; }
+}
+@media (max-width: 560px) {
+  /* stacked, full-width hero buttons */
+  :root:has(.pg-technology) .sv .pg-hero-actions { flex-direction: column; align-items: stretch; }
+  :root:has(.pg-technology) .sv .pg-hero-actions .sv-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.pg-technology) .sv *, :root:has(.pg-technology) .sv *::before, :root:has(.pg-technology) .sv *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -7,9 +7,10 @@
 import type { IconKey } from "@/components/technology/shared/icons";
 import type { StepIllustrationKey } from "@/components/technology/shared/StepIllustrations";
 import type { VendorArtKey } from "@/components/technology/shared/VendorArt";
+import type { ServiceArtKey } from "@/components/services/ServiceArt";
 
 export type CategorySlug = "infrastructure" | "cybersecurity" | "software";
-export type { IconKey, StepIllustrationKey, VendorArtKey };
+export type { IconKey, StepIllustrationKey, VendorArtKey, ServiceArtKey };
 
 /** Image or file: a path today, a Strapi media URL later. `alt` is empty only for decorative images. */
 export type Media = { src: string; alt: string; width?: number; height?: number };
@@ -174,3 +175,174 @@ export type Vendor = VendorSummary & {
 };
 
 export type DeepPartial<T> = T extends (infer U)[] ? DeepPartial<U>[] : T extends object ? { [K in keyof T]?: DeepPartial<T[K]> } : T;
+
+
+// ======================================================================================================
+// Services: 3 pillars (category templates) and 17 services (sub-category templates).
+// Plain data only, like the vendor types above. Text, icon keys, art keys, hex colours, images and links all live in
+// content/services/*.ts; the templates in components/services/ only draw them.
+// ======================================================================================================
+
+export type PillarSlug = "hardware-infrastructure" | "professional-services" | "digital-solutions";
+/** Which design language a pillar and its services use */
+export type ServiceTemplate = "hardware" | "professional" | "digital";
+/** The ids the old single Services page used for the pillars; kept on the hub teaser cards so old links still land */
+export type PillarHubId = "hardware" | "professional" | "digital";
+
+/** Hex colours beyond ThemeInput that the templates need (all #rrggbb). Light accents are never used for text. */
+export type PillarColors = {
+  /** Page background of the template */
+  surface: string;
+  /** Second surface: cards, alternate sections */
+  surfaceAlt: string;
+  /** Hairlines, grid and frames */
+  line: string;
+  /** Decorative accent (rules, ticks, dots, glows): never text */
+  decor: string;
+  /** Accent that may be used for small text on `surface` (checked for 4.5:1) */
+  decorText: string;
+};
+
+export type ServiceHero = {
+  eyebrow: string;
+  headline: Headline;
+  paragraph: string;
+  /** Three items; labels and values are content, not computed */
+  stats: { value: string; label: string }[];
+};
+export type ServiceCta = { tag: string; title: string; button: string };
+export type Faq = { items: { question: string; answer: string }[]; verified: boolean };
+export type ServiceSeo = { title: string; description: string };
+
+// ---- Hardware & Infrastructure ("engineering spec sheet") ----
+/** A section head written in data: small label, title and an optional lead paragraph */
+export type SectionHead = { label: string; title: string; paragraph?: string };
+export type HardwarePillarBlocks = {
+  kind: "hardware";
+  /** "Rack elevation index": exactly 6 bays, each linking to one service of this pillar */
+  rackIndex: SectionHead & { bays: { serviceSlug: string; bay: string }[] };
+  /** "Specify, source, supply": 3 framed columns */
+  specify: SectionHead & { columns: { title: string; text: string }[] };
+  /** "From requirement to rack": 4 steps shown as rack-unit slots */
+  path: SectionHead & { steps: { title: string; text: string }[] };
+  /** "Technology we work with": logos come from `ServicePillar.relatedVendors` */
+  technology: SectionHead;
+};
+export type HardwareServiceBlocks = {
+  kind: "hardware";
+  /** e.g. "HW-01" */
+  code: string;
+  appliesTo: string[];
+  /** 5 to 6 rows */
+  specs: { item: string; look: string; options: string[] }[];
+  /** 5 to 6 plain questions */
+  sizingQuestions: string[];
+  /** 3 tiles, descriptive only */
+  environments: { title: string; text: string }[];
+  deliveryPath: { title: string; text: string }[];
+};
+
+// ---- Professional Services ("consulting playbook") ----
+export type ProfessionalPillarBlocks = {
+  kind: "professional";
+  lineup: { label: string; title: string; paragraph: string };
+  /** Four phases; each lists what the client does and what OVEEQ does, as short sentences */
+  engagement: { label: string; title: string; paragraph: string; phases: { title: string; you: string[]; oveeq: string[] }[] };
+  /** "Ways to work with us": 3 cards, no prices, durations or SLAs */
+  engagementModels: { label: string; title: string; paragraph: string; models: { title: string; text: string }[] };
+  faq: Faq;
+};
+export type ProfessionalServiceBlocks = {
+  kind: "professional";
+  /** 2 short paragraphs */
+  challenge: string[];
+  approach: string;
+  /** 4 phases, no durations */
+  phases: { title: string; activities: string[]; output: string }[];
+  deliverables: string[];
+  needFromYou: string[];
+  /** Qualitative only */
+  outcomes: string[];
+  /** Exactly 2 sibling service slugs */
+  relatedServices: string[];
+};
+
+// ---- Digital Solutions ("connected platform") ----
+export type DigitalPillarBlocks = {
+  kind: "digital";
+  /** Section heads of the pillar page */
+  heads: { bento: SectionHead; map: SectionHead; value: SectionHead; platforms: SectionHead };
+  /** Bento mosaic: one entry per service; size picks the tile */
+  bento: { serviceSlug: string; size: "wide" | "tall" | "square" }[];
+  /** Integration map: hub label plus one node per service, positions as 0 to 100 */
+  map: { hubLabel: string; nodes: { serviceSlug: string; x: number; y: number }[] };
+  /** "What changes for you": 3 qualitative cards */
+  valueCards: { icon: IconKey; title: string; text: string }[];
+};
+export type DigitalServiceBlocks = {
+  kind: "digital";
+  /** 3 to 4 scenarios */
+  useCases: { title: string; story: string; chips: string[] }[];
+  architecture: { inputs: string[]; platform: string; outputs: string[] };
+  /** 4 to 6 items */
+  capabilities: { title: string; text: string }[];
+  integrations: string[];
+  adoptionPath: { title: string; text: string }[];
+};
+
+export type ServicePillar = {
+  slug: PillarSlug;
+  order: number;
+  /** Exactly as in the menu */
+  name: string;
+  template: ServiceTemplate;
+  /** Id of the teaser card on the /services hub (old anchor) */
+  hubId: PillarHubId;
+  theme: ThemeInput;
+  colors: PillarColors;
+  icon: IconKey;
+  /** Hero illustration (ServiceArt key) */
+  art: ServiceArtKey;
+  /** Pillar photo (hero and hub teaser) */
+  image: Media;
+  /** The existing pillar text; shown on the hub teaser */
+  summary: string;
+  /** Label of the pillar's call-to-action button (hub teaser and hero) */
+  hubCta: string;
+  hero: ServiceHero;
+  cta: ServiceCta;
+  /** Technology vendor slugs shown on the pillar page (TODO(client): confirm) */
+  relatedVendors: string[];
+  /** Template blocks: present once the template for this pillar is built */
+  blocks?: HardwarePillarBlocks | ProfessionalPillarBlocks | DigitalPillarBlocks;
+  seo: ServiceSeo;
+  /** TODO(i18n): Arabic text overrides. Not translated yet. */
+  ar?: DeepPartial<Omit<ServicePillar, "slug" | "order" | "template" | "hubId" | "theme" | "colors" | "icon" | "art" | "ar">>;
+};
+
+export type Service = {
+  slug: string;
+  pillarSlug: PillarSlug;
+  order: number;
+  /** Exactly as in the menu */
+  name: string;
+  /** The old anchor id on /services (e.g. "svc-networking"); the hub maps it to this service's page */
+  legacyId: string;
+  icon: IconKey;
+  art: ServiceArtKey;
+  /** The existing card text: the base copy for this service */
+  summary: string;
+  hero: ServiceHero;
+  /** Technology vendor slugs (TODO(client): confirm) */
+  relatedVendors: string[];
+  blocks?: HardwareServiceBlocks | ProfessionalServiceBlocks | DigitalServiceBlocks;
+  /** 3 to 4 items. JSON-LD (FAQPage) is only written when `verified` is true. */
+  faq?: Faq;
+  cta: ServiceCta;
+  seo: ServiceSeo;
+  /** TODO(i18n): Arabic text overrides. Not translated yet. */
+  ar?: DeepPartial<Omit<Service, "slug" | "pillarSlug" | "order" | "legacyId" | "icon" | "art" | "ar">>;
+};
+
+/** What menus, pagers and the sitemap need */
+export type ServiceSummary = Pick<Service, "slug" | "pillarSlug" | "order" | "name" | "icon" | "art" | "summary" | "legacyId">;

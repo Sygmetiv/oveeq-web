@@ -102,25 +102,6 @@
   :root:has(.pg-services) .nav-dd{display:none}
 }
 /* MOBILE NAV */
-:root:has(.pg-services) .nav-burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:34px;height:34px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0}
-:root:has(.pg-services) .nav-burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:transform .3s ease,opacity .3s ease}
-:root:has(.pg-services) nav.nav-light .nav-burger span{background:#04060f}
-:root:has(.pg-services) .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-:root:has(.pg-services) .nav-burger.open span:nth-child(2){opacity:0}
-:root:has(.pg-services) .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-:root:has(.pg-services) .nav-mobile{position:fixed;inset:0;background:rgba(4,6,15,0.97);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);z-index:150;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease;display:flex;align-items:center;justify-content:center}
-:root:has(.pg-services) .nav-mobile.open{opacity:1;visibility:visible}
-:root:has(.pg-services) .nav-mobile-inner{display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;padding:32px}
-:root:has(.pg-services) .nav-mobile-link{font-size:26px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-0.01em}
-:root:has(.pg-services) .nav-mobile-link.active{color:var(--purple3)}
-:root:has(.pg-services) .nav-mobile-cta{margin-top:14px;padding:16px 44px;background:linear-gradient(135deg,#0066ff,#003fcc);color:#fff!important;font-weight:700;border-radius:50px;text-decoration:none;font-size:16px;box-shadow:0 8px 24px rgba(0,102,255,0.4)}
-@media(max-width:860px){
-  :root:has(.pg-services) .nav-links{display:none}
-  :root:has(.pg-services) .nav-burger{display:flex}
-}
-@media(min-width:861px){
-  :root:has(.pg-services) .nav-mobile{display:none!important}
-}
 :root:has(.pg-services) .nav-cta{padding:9px 22px;background:linear-gradient(135deg,#0066ff,#003fcc);color:#fff!important;font-weight:700!important;border-radius:50px;font-size:12.5px!important;letter-spacing:0.08em;box-shadow:0 4px 16px rgba(0,102,255,0.4);transition:all 0.25s!important;border:1px solid rgba(51,133,255,0.3)}
 :root:has(.pg-services) .nav-cta::after{display:none!important}
 :root:has(.pg-services) .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,102,255,0.55)!important;background:linear-gradient(135deg,#3385ff,#0055ee)!important}
@@ -175,9 +156,9 @@
 :root:has(.pg-services) .pillar{padding:100px 72px;border-bottom:1px solid var(--bdr);position:relative}
 :root:has(.pg-services) .pillar:nth-child(odd){background:#fff}
 :root:has(.pg-services) .pillar:nth-child(even){background:var(--off)}
-:root:has(.pg-services) #digital{background:linear-gradient(150deg,#f2f7ff 0%,var(--blue-pale) 55%,#c3daff 100%)!important}
+:root:has(.pg-services) #digital.pillar{background:linear-gradient(150deg,#f2f7ff 0%,var(--blue-pale) 55%,#c3daff 100%)!important}
 :root:has(.pg-services) .pillar-inner{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:stretch}
-:root:has(.pg-services) .pillar-left{position:sticky;top:100px;height:640px;border-radius:40px;overflow:hidden;align-self:start}
+:root:has(.pg-services) .pillar-left{position:sticky;top:calc(var(--nav-h) + 12px);height:640px;border-radius:40px;overflow:hidden;align-self:start}
 :root:has(.pg-services) .pillar-left-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.02);transition:transform 0.6s ease}
 :root:has(.pg-services) .pillar-left:hover .pillar-left-img{transform:scale(1.05)}
 :root:has(.pg-services) .pillar-left-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,15,0.94) 0%,rgba(4,6,15,0.62) 36%,rgba(4,6,15,0.18) 62%,rgba(4,6,15,0.1) 100%)}
@@ -365,11 +346,97 @@
   :root:has(.pg-services) footer{padding:44px 20px 20px}
   :root:has(.pg-services) .f-social a{width:34px;height:34px}
   :root:has(.pg-services) .footer-inner{gap:32px;padding-bottom:32px}
-  :root:has(.pg-services) .nav-mobile-link{font-size:22px}
 }
 @media(max-width:400px){
   :root:has(.pg-services) .pillar-nav{flex-direction:column;border-radius:22px;-webkit-mask-image:none;mask-image:none}
   :root:has(.pg-services) .pnav-item{border-right:none;border-bottom:1px solid rgba(4,6,15,0.1);padding:14px 16px}
   :root:has(.pg-services) .pnav-item:last-child{border-bottom:none}
   :root:has(.pg-services) .pnav-label{font-size:13px}
+}
+
+/* ================= /services hub: pillar teaser cards (each in its pillar's own visual identity) ================= */
+/* Hardware = spec sheet (paper, blueprint grid, square frames, mono labels); Professional = playbook (ivory, gold rule, soft cards);
+   Digital = connected platform (dark aurora, frosted glass, large radii). Colours come from the pillar data via --sv-* variables. */
+:root:has(.pg-services) .pt{position:relative;overflow:hidden;padding:clamp(48px,7vw,88px) 0;scroll-margin-top:var(--nav-h)}
+:root:has(.pg-services) .pt-inner{width:calc(100% - 80px);max-width:1280px;margin:0 auto;padding-inline:24px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:clamp(24px,5vw,72px);align-items:center;position:relative;z-index:1}
+:root:has(.pg-services) .pt-copy{min-width:0}
+:root:has(.pg-services) .pt-kicker{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase}
+:root:has(.pg-services) .pt-title{font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.08;letter-spacing:-0.02em;margin:0 0 16px;text-wrap:balance}
+:root:has(.pg-services) .pt-text{font-size:17px;line-height:1.65;max-width:56ch;margin:0 0 26px}
+:root:has(.pg-services) .pt-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+:root:has(.pg-services) .pt-link{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 24px;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .2s,box-shadow .2s,transform .2s}
+:root:has(.pg-services) .pt-count{font-size:14px;font-weight:700;letter-spacing:0.04em}
+:root:has(.pg-services) .pt-media{position:relative;aspect-ratio:4/3;min-width:0;overflow:hidden}
+:root:has(.pg-services) .pt-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+:root:has(.pg-services) .pt-link:focus-visible{outline:3px solid #0055ee;outline-offset:3px}
+:root:has(.pg-services) .pt-digital .pt-link:focus-visible{outline-color:#80b3ff}
+
+/* A. Hardware & Infrastructure: spec sheet */
+:root:has(.pg-services) .pt-hardware{background-color:var(--sv-surface);background-image:linear-gradient(rgba(0,85,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,85,238,.07) 1px,transparent 1px);background-size:32px 32px;color:#2a3550;border-bottom:1.5px solid var(--sv-deep)}
+:root:has(.pg-services) .pt-hardware .pt-kicker{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#04060f}
+:root:has(.pg-services) .pt-hardware .pt-num{background:var(--sv-deep);color:#fff;padding:8px 10px}
+:root:has(.pg-services) .pt-hardware .pt-name{border:1.5px solid var(--sv-deep);background:#fff;padding:7px 12px}
+:root:has(.pg-services) .pt-hardware .pt-title{color:#04060f}
+:root:has(.pg-services) .pt-hardware .pt-hl{color:var(--sv-accent)}
+:root:has(.pg-services) .pt-hardware .pt-link{background:var(--sv-accent);color:#fff;border:1.5px solid var(--sv-accent);border-radius:6px}
+:root:has(.pg-services) .pt-hardware .pt-count{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#4a5a78}
+:root:has(.pg-services) .pt-hardware .pt-media{border:1.5px solid var(--sv-deep);border-radius:4px;background:var(--sv-deep)}
+:root:has(.pg-services) .pt-hardware .pt-media img{opacity:.78;mix-blend-mode:luminosity}
+:root:has(.pg-services) .pt-hardware .pt-media::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(34,184,230,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(34,184,230,.18) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+
+/* B. Professional Services: playbook */
+:root:has(.pg-services) .pt-professional{background:linear-gradient(180deg,var(--sv-surface) 0%,#fff 100%);color:#2a3550;border-bottom:1px solid var(--sv-line)}
+:root:has(.pg-services) .pt-professional .pt-kicker{color:var(--sv-decor-text)}
+:root:has(.pg-services) .pt-professional .pt-num{order:2;display:none}
+:root:has(.pg-services) .pt-professional .pt-name::before{content:'';display:inline-block;width:44px;height:2px;background:var(--sv-decor);vertical-align:middle;margin-inline-end:14px}
+:root:has(.pg-services) .pt-professional .pt-title{color:var(--sv-deep)}
+:root:has(.pg-services) .pt-professional .pt-hl{color:var(--sv-decor-text)}
+:root:has(.pg-services) .pt-professional .pt-link{background:var(--sv-deep);color:#fff;border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 10px 24px -14px rgba(23,20,71,.6)}
+:root:has(.pg-services) .pt-professional .pt-arrow{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sv-decor);color:var(--sv-deep)}
+:root:has(.pg-services) .pt-professional .pt-count{color:#4a5a78}
+:root:has(.pg-services) .pt-professional .pt-media{border-radius:14px;box-shadow:0 24px 50px -28px rgba(23,20,71,.4)}
+:root:has(.pg-services) .pt-professional .pt-media::after{content:'';position:absolute;inset-inline:0;inset-block-start:0;height:3px;background:var(--sv-decor)}
+
+/* C. Digital Solutions: connected platform */
+:root:has(.pg-services) .pt-digital{background:radial-gradient(60% 50% at 12% 0%,rgba(0,102,255,.28),transparent 70%),radial-gradient(50% 50% at 92% 80%,rgba(140,53,214,.28),transparent 70%),linear-gradient(180deg,#070418 0%,#171447 100%);color:#d5e6ff}
+:root:has(.pg-services) .pt-digital .pt-inner{border-radius:32px;border:1px solid rgba(255,255,255,.24);background:#1d1850;padding:clamp(24px,4vw,56px)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){:root:has(.pg-services) .pt-digital .pt-inner{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+:root:has(.pg-services) .pt-digital .pt-kicker{color:#b9a3ff}
+:root:has(.pg-services) .pt-digital .pt-num{display:none}
+:root:has(.pg-services) .pt-digital .pt-name::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#0066ff,#8c35d6);box-shadow:0 0 14px rgba(140,53,214,.9);margin-inline-end:10px}
+:root:has(.pg-services) .pt-digital .pt-title{color:#fff}
+:root:has(.pg-services) .pt-digital .pt-hl{background:linear-gradient(100deg,#80b3ff 0%,#b9a3ff 60%,#e0c8ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#b9a3ff}
+:root:has(.pg-services) .pt-digital .pt-link{background:linear-gradient(135deg,#0066ff,#8c35d6);color:#fff;border-radius:999px;box-shadow:0 10px 30px -8px rgba(140,53,214,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+:root:has(.pg-services) .pt-digital .pt-count{color:#b3c4ea}
+:root:has(.pg-services) .pt-digital .pt-media{border-radius:28px;border:1px solid rgba(255,255,255,.24)}
+:root:has(.pg-services) .pt-digital .pt-media::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,102,255,.35),rgba(140,53,214,.35));mix-blend-mode:soft-light;pointer-events:none}
+
+@media(hover:hover){
+  :root:has(.pg-services) .pt-link:hover{transform:translateY(-2px)}
+  :root:has(.pg-services) .pt-hardware .pt-link:hover{background:#0046c4;border-color:#0046c4}
+  :root:has(.pg-services) .pt-digital .pt-link:hover{box-shadow:0 16px 36px -8px rgba(140,53,214,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+}
+@media(max-width:1024px){:root:has(.pg-services) .pt-inner{width:calc(100% - 32px);padding-inline:16px}}
+@media(max-width:860px){
+  :root:has(.pg-services) .pt-inner{grid-template-columns:minmax(0,1fr)}
+  :root:has(.pg-services) .pt-media{aspect-ratio:16/9;order:-1}
+  :root:has(.pg-services) .pt-digital .pt-inner{padding:20px}
+}
+@media(max-width:560px){:root:has(.pg-services) .pt-link{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){:root:has(.pg-services) .pt-link{transition:none}}
+
+/* ── HUB QUALITY BAR (tap targets 44 px, text 13 px): overrides the older hub sizes above ── */
+:root:has(.pg-services) .ph-tag,
+:root:has(.pg-services) .cta-strip-tag{font-size:13px}
+:root:has(.pg-services) .btn-white,
+:root:has(.pg-services) .btn-ghost-blue{font-size:13px;min-height:44px}
+@media(max-width:640px){
+  :root:has(.pg-services) .pnav-num,
+  :root:has(.pg-services) .pnav-label{font-size:13px}
+}
+:root:has(.pg-services) .f-logo img{aspect-ratio:694/229;width:auto}
+@media(min-width:1000px){
+  :root:has(.pg-services) .nav-links a{font-size:13px;display:inline-flex;align-items:center;min-height:44px}
+  :root:has(.pg-services) .nav-links a::after{bottom:8px}
+  :root:has(.pg-services) .nav-cta{font-size:13px!important}
 }

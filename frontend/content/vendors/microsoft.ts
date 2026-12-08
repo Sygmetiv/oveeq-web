@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the Microsoft 365 and Azure plan names you want shown; the official plan pages could not be read during research, so no plan names are used.
  * TODO(client): Windows Server 2025 and SQL Server 2025 were current on microsoft.com on 2026-12-07; Windows Server 2028 is only a preview. Confirm which versions to mention.
  * TODO(client): the old names Azure AD and Endpoint Manager are no longer used; Entra ID and Intune are the current names.
+ * TODO(client): re-checked against microsoft.com and azure.microsoft.com on 2026-12-08: current names confirmed (Microsoft 365, Teams, Exchange, SharePoint, OneDrive, Defender, Intune, Entra ID, Azure Virtual Desktop, Azure Backup and Site Recovery). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const microsoft: Vendor = {
@@ -286,6 +287,10 @@ export const microsoft: Vendor = {
       {
         question: "Can you help us move to Microsoft 365 or Azure?",
         answer: "Yes. We plan the move, test it with a small group first and document the steps before cut-over, so your users know what to expect."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed Microsoft stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

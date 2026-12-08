@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the product families and platform names (checked against Progress Kemp documentation: LoadMaster, Web Application Firewall, GEO, hardware / virtual / cloud deployment). No model names are listed.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): progress.com/kemp could not be fetched on 2026-12-08, so the names (LoadMaster, Web Application Firewall, GEO) are unchanged from the earlier check. Re-check against the Progress Kemp site and confirm the current product names (LoadMaster, Flowmon).
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const kemp: Vendor = {

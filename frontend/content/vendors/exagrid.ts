@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the backup applications named on the "Backup software integration" family (Veeam, Commvault, Rubrik are named on exagrid.com) and which ones OVEEQ supports.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): re-checked against exagrid.com on 2026-12-08: Tiered Backup Storage, Landing Zone, Retention Time-Lock for Ransomware Recovery, tiered air gap and the backup applications listed on the site (Veeam, Commvault, Rubrik, Cohesity and others). 'Auto Detect & Guard' was not on the page and was removed. Appliance models are not named on the site and none are listed.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const exagrid: Vendor = {
@@ -107,7 +108,7 @@ export const exagrid: Vendor = {
       title: "Ransomware recovery",
       text: "A repository kept off the network, with delayed deletes, so backup data can be recovered after an attack.",
       icon: "security-appliances",
-      tags: ["Retention Time-Lock", "Delayed deletes", "Auto Detect & Guard"],
+      tags: ["Retention Time-Lock", "Delayed deletes", "Tiered air gap"],
       image: {
         src: "/vendors/exagrid/families/ransomware-recovery.webp",
         alt: "Padlock over a backup storage appliance",
@@ -120,7 +121,7 @@ export const exagrid: Vendor = {
       title: "Backup software integration",
       text: "Works alongside the backup software you already run, so you can keep your processes and change the storage underneath.",
       icon: "system-integration",
-      tags: ["Veeam", "Commvault", "Rubrik", "Many more"],
+      tags: ["Veeam", "Commvault", "Rubrik", "Cohesity"],
       image: {
         src: "/vendors/exagrid/families/backup-software-integration.webp",
         alt: "Backup software connecting to a storage appliance",

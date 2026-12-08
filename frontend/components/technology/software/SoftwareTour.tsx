@@ -30,7 +30,7 @@ function fitOf(img?: TourItem["image"]): "cover" | "white" | "logo" | undefined 
   return r >= 1.2 && r <= 1.6 ? "cover" : r > 1.6 ? "white" : "logo";
 }
 
-export default function SoftwareTour({ items, label, windowTitle, cta }: { items: TourItem[]; label: string; windowTitle: string; cta: string }) {
+export default function SoftwareTour({ items, label, cta }: { items: TourItem[]; label: string; cta: string }) {
   const [mode, setMode] = useState<"tabs" | "accordion">("tabs");
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<number[]>([0]);
@@ -130,10 +130,6 @@ export default function SoftwareTour({ items, label, windowTitle, cta }: { items
       <noscript>
         <style>{`.sw-panel[hidden]{display:block!important}.sw-tab{display:none!important}.sw-tour-body{grid-template-columns:minmax(0,1fr)!important}.sw-panel{grid-column:1!important;grid-row:auto!important}`}</style>
       </noscript>
-      <div className="sw-chrome" aria-hidden="true">
-        <i /> <i /> <i />
-        <span className="sw-chrome-title">{windowTitle}</span>
-      </div>
       {/* Wide screens: the tab list holds only the tabs and the panels sit beside it (valid tabs markup; display: contents keeps one grid).
           Phones: the same elements interleaved as an accordion. CSS `order` gives both the same look before JavaScript runs. */}
       <div className="sw-tour-body">

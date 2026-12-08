@@ -9,6 +9,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm how OVEEQ describes the brand. Broadcom's own pages say "VMware by Broadcom"; no ownership wording beyond that is used.
  * TODO(client): product names come from Broadcom's offer-lineup article (VMware Cloud Foundation, VMware vSphere Foundation, vSphere Standard, vSphere Essentials Plus, vSAN). "Enterprise Plus" could not be confirmed as a current edition and is not used.
  * TODO(client): licensing is described only as subscription or term, counted by cores (per Broadcom's licensing pages); confirm before adding more detail. No prices or minimums are quoted.
+ * TODO(client): re-checked against vmware.com on 2026-12-08: VMware Cloud Foundation is shown as vSphere, vSAN, NSX, VCF Operations and VCF Automation, with vSphere Kubernetes Service, VCF Private AI Services and vSphere Foundation alongside. The VMware pages read do not state the Broadcom relationship or the licensing model in their text; the Broadcom and subscription wording comes from earlier research and must be confirmed by the client.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const vmware: Vendor = {
@@ -89,11 +90,7 @@ export const vmware: Vendor = {
       title: "VMware Cloud Foundation",
       text: "A private cloud platform that brings compute, storage, networking and management together.",
       icon: "cloud-services",
-      tags: [
-        "Private cloud design",
-        "Management and operations",
-        "Phased adoption"
-      ],
+      tags: ["vSphere, vSAN and NSX", "VCF Operations and Automation", "Phased adoption"],
       image: {
         src: "/vendors/vmware/vmware-cloud-foundation.png",
         alt: "",
@@ -280,6 +277,10 @@ export const vmware: Vendor = {
       {
         question: "Can you help if we want to move away from VMware?",
         answer: "Yes. We assess the workloads, compare platforms honestly and plan any migration in stages, with testing and a rollback plan."
+      },
+      {
+        question: "Who supports it after it goes live?",
+        answer: "The same Riyadh team that designed and deployed VMware stays on to support it, so you deal with one accountable team."
       }
     ],
     verified: false

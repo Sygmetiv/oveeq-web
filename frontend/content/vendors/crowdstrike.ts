@@ -3,10 +3,11 @@ import type { Vendor } from "../../lib/content/types";
 /**
  * CrowdStrike. All copy is original OVEEQ wording; no external assets.
  * TODO(client): confirm the exact CrowdStrike relationship and wording before launch. No partner tier, specialisation, award or certification is claimed anywhere.
- * TODO(client): check CrowdStrike's brand and logo usage guidelines. The light-on-dark logo file is a recoloured redraw (see the note in the old data); replace it with the official light logo.
+ * TODO(client): check CrowdStrike's brand and logo usage guidelines. The logo is the red wordmark supplied by the client, used on light and dark backgrounds.
  * TODO(client): product names were read from crowdstrike.com on 2026-12-05 (Falcon Insight XDR, Falcon Prevent, Falcon Complete, Falcon Cloud Security, Falcon Next-Gen Identity Security, Falcon Next-Gen SIEM). "Falcon Identity Protection" is no longer the current name and is not used. CrowdStrike sells no network firewall, so "Network" is shown as not offered.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only).
  * TODO(client): confirm that OVEEQ offers all five families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against crowdstrike.com on 2026-12-08: current names confirmed (Falcon Endpoint Security, Cloud Security, Next-Gen Identity Security, Next-Gen SIEM, Exposure Management and Falcon Complete (listed as a service)). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const crowdstrike: Vendor = {
@@ -14,7 +15,7 @@ export const crowdstrike: Vendor = {
   category: "cybersecurity",
   order: 2,
   name: "CrowdStrike",
-  logo: { src: "/assets/logos/partners/crowdstrike.png", darkSrc: "/assets/logos/partners/crowdstrike-on-dark.png", alt: "CrowdStrike", treatment: "original" },
+  logo: { src: "/assets/logos/partners/crowdstrike-red.png", darkSrc: "/assets/logos/partners/crowdstrike-red.png", alt: "CrowdStrike", treatment: "original" },
   theme: { accent: "#ee1212", accentLight: "#fe7363", deep: "#240f0d", glow: "#fd4639", tint: "#fff4f2", ink: "#dd0309", inkOnDark: "#fd3b30", btnFrom: "#bc0206", btnTo: "#e61f1a", onAccent: "#ffffff", glowStrength: 11 },
   hero: {
     eyebrow: "Cybersecurity",

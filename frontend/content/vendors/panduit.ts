@@ -8,6 +8,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): the "Installation and testing" family has no Panduit product name, so its tags are descriptive; confirm what OVEEQ actually offers.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): re-checked against panduit.com on 2026-12-08: the site shows Data Center and Enterprise Networks solutions, a Base-16 fibre cabling system, intelligent PDUs and fault managed power. The navigation could not be read, so FiberRunner and PatchRunner 2 are kept from the earlier check; confirm them against the Panduit catalogue.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const panduit: Vendor = {
@@ -94,7 +95,7 @@ export const panduit: Vendor = {
       title: "Copper and fibre cabling",
       text: "Structured cabling for offices and data centres, with copper and fibre chosen for the speeds you need today and later.",
       icon: "networking",
-      tags: ["Cat 6A copper", "Fibre optic", "Patch panels"],
+      tags: ["Cat 6A copper", "Fibre optic", "Base-16 fibre system"],
       image: {
         src: "/vendors/panduit/families/copper-fibre-cabling.webp",
         alt: "Patch panel with neatly arranged copper and fibre cables",

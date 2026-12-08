@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): product names were read from gfi.ai (the site gfi.com redirects to) on 2026-12-05: KerioControl, LanGuard AI, MailEssentials AI, Archiver AI. Several names now carry an "AI" suffix; whether the older names are retired could not be confirmed. kerio.com was not read.
  * TODO(client): confirm each coverage level and each threat-to-control sentence ("helps address" wording only). Archiver AI is an email archiving product, so no data-loss-prevention or compliance claim is made.
  * TODO(client): confirm that OVEEQ offers all four families, the Riyadh team and vendor-independence statements, and the NCA wording ("designed with ... in mind"; no compliance claim is made).
+ * TODO(client): re-checked against gfi.ai on 2026-12-08: current names confirmed (KerioControl, LanGuard AI, MailEssentials AI, Archiver AI, KerioConnect, Exinda AI, ClearView AI and FaxMaker). No change was needed to the product names on this page.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const gfiSoftware: Vendor = {

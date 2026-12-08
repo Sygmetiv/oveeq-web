@@ -28,10 +28,6 @@ export default function SwOverview({ id, intro, vendor, dict }: { id: string; in
           </ul>
         </div>
         <div className="sw-window sw-glance" role="group" aria-label={format(g.aria, { vendor: vendor.name })}>
-          <div className="sw-chrome" aria-hidden="true">
-            <i /> <i /> <i />
-            <span className="sw-chrome-title">{format(g.title, { vendor: vendor.name })}</span>
-          </div>
           {intro.image ? (
             <div className="sw-glance-img">
               <Image src={intro.image.src} alt={intro.image.alt} width={intro.image.width ?? 1200} height={intro.image.height ?? 800} sizes="(max-width: 900px) 90vw, 560px" loading="lazy" />

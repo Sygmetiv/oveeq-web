@@ -14,10 +14,6 @@ export default function SwPlatforms({ id, platforms, locale, dict }: { id: strin
       <ul className="sw-apps">
         {platforms.items.map((p) => (
           <li className="sw-window sw-app" key={p.topic}>
-            <div className="sw-chrome">
-              <i aria-hidden="true" /> <i aria-hidden="true" /> <i aria-hidden="true" />
-              <span className="sw-chrome-title">{p.kind}</span>
-            </div>
             <div className="sw-app-media" aria-hidden="true">
               {p.image && "art" in p.image ? (
                 <VendorArt name={p.image.art} />

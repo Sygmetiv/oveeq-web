@@ -7,6 +7,7 @@ import type { Vendor } from "../../lib/content/types";
  * TODO(client): confirm the product families and platform names (checked against synology.com: DiskStation, Active Backup for Business, Surveillance Station, C2). No model numbers are listed; BeeStation could not be confirmed and is omitted.
  * TODO(client): confirm that OVEEQ offers all four families, the NCA wording and the vendor-independence claim.
  * TODO(client): supply the images listed in docs/vendor-assets-checklist.md and confirm the licence. Until then placeholder panels are shown.
+ * TODO(client): re-checked against synology.com on 2026-12-08: the site lists NAS series (PAS, FS, HD, SA, XS+/XS, Plus, Value, J, UC), DVA Series NVRs, ActiveProtect appliances, BeeStation and DSM 7.4. Active Backup for Business, C2 and Surveillance Station were not on the pages read and are kept from the earlier check. Confirm which series OVEEQ supplies.
  */
 // TODO(i18n): Arabic text. Add an `ar` block here (same shape as the English text). Not translated yet.
 export const synology: Vendor = {
@@ -89,10 +90,10 @@ export const synology: Vendor = {
   productFamilies: [
     {
       slug: "nas-storage",
-      title: "NAS storage",
-      text: "Shared file storage for teams and branches, sized to your data and growth, with simple expansion.",
+      title: "NAS and enterprise storage",
+      text: "Shared file storage for teams and branches, from entry-level to all-flash enterprise systems, sized to your data and growth.",
       icon: "servers-storage",
-      tags: ["DiskStation", "Shared folders", "Expansion units"],
+      tags: ["Plus, Value and J Series", "XS+, SA and FS Series", "DSM"],
       image: {
         src: "/vendors/synology/families/nas-storage.webp",
         alt: "Desktop NAS with several drive bays",
@@ -105,7 +106,7 @@ export const synology: Vendor = {
       title: "Backup",
       text: "Protect PCs, servers and virtual machines on one system, with copies kept off-site where needed.",
       icon: "disaster-recovery",
-      tags: ["Active Backup for Business", "Microsoft 365 and Google Workspace", "C2 cloud backup"],
+      tags: ["ActiveProtect appliances", "Active Backup for Business", "C2 cloud backup"],
       image: {
         src: "/vendors/synology/families/backup.webp",
         alt: "Servers and laptops backing up to a NAS",
@@ -116,9 +117,9 @@ export const synology: Vendor = {
     {
       slug: "surveillance",
       title: "Surveillance",
-      text: "Record and review IP camera footage on storage you already manage.",
+      text: "Record and review IP camera footage on storage you already manage, or on an AI-powered network video recorder.",
       icon: "communication",
-      tags: ["Surveillance Station", "IP cameras", "Centralised viewing"],
+      tags: ["Surveillance Station", "DVA Series NVR", "IP cameras"],
       image: {
         src: "/vendors/synology/families/surveillance.webp",
         alt: "IP camera and a monitor showing several video feeds",

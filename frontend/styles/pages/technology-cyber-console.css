@@ -179,7 +179,7 @@
   }
   .cv-sec {
     position: relative;
-    scroll-margin-top: 96px;
+    scroll-margin-top: calc(var(--nav-h) + 8px);
     padding: clamp(44px, 6vw, 84px) 0;
     color: var(--cv-text);
     min-width: 0;
@@ -213,7 +213,7 @@
     .cv-rail {
       display: block;
       position: sticky;
-      top: 112px;
+      top: calc(var(--nav-h) + 24px);
       align-self: start;
       margin-top: clamp(44px, 6vw, 84px);
     }

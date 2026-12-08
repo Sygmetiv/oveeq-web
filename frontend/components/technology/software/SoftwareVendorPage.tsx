@@ -22,13 +22,13 @@ import SwWhy from "./SwWhy";
 /**
  * Software & Platforms vendor page: renders one Vendor object (lib/content/types.ts), nothing else. Fixed section order:
  * hero (light) → overview → areas (tabbed tour) → roadmap → why us → featured platforms → FAQ → cta → previous / next.
- * A sticky tab bar lists the sections that render. A section renders only if its data exists. No page text lives here:
+ * A section renders only if its data exists. No page text lives here:
  * it comes from the vendor file and the dictionary.
  */
 export default function SoftwareVendorPage({ locale, vendor, category, prev, next }: { locale: Locale; vendor: Vendor; category: Category; prev: VendorSummary; next: VendorSummary }) {
   const dict = getDictionary(locale);
   const h = vendor.hero;
-  const tabs = dict.software.tabs;
+  const tabs = dict.software.tabs; // section labels
   const parts: { id: string; label: string; node: ReactNode }[] = [];
   if (vendor.intro) parts.push({ id: "sw-overview", label: tabs.overview, node: <SwOverview key="o" id="sw-overview" intro={vendor.intro} vendor={vendor} dict={dict} /> });
   if (vendor.productFamilies) parts.push({ id: "sw-areas", label: tabs.areas, node: <SwAreas key="a" id="sw-areas" families={vendor.productFamilies} vendorName={vendor.name} locale={locale} dict={dict} /> });
@@ -57,7 +57,7 @@ export default function SoftwareVendorPage({ locale, vendor, category, prev, nex
           </>
         }
         stats={h.stats}
-        media={<SwHeroTile logo={vendor.logo} name={vendor.name} dict={dict} />}
+        media={<SwHeroTile logo={vendor.logo} />}
         calm
       />
       <div className="sw-main">{parts.map((p) => p.node)}</div>

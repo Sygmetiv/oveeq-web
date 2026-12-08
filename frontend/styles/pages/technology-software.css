@@ -45,39 +45,6 @@
     overflow: hidden;
     min-width: 0;
   }
-  .sw-chrome {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    height: 44px;
-    padding: 0 16px;
-    background: linear-gradient(#f9fbff, #f0f4fc);
-    border-bottom: 1px solid var(--sw-line);
-    > i {
-      flex: none;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--vendor-accent) 55%, #fff);
-      &:nth-child(2) {
-        opacity: 0.65;
-      }
-      &:nth-child(3) {
-        opacity: 0.35;
-      }
-    }
-  }
-  .sw-chrome-title {
-    margin-left: 8px;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--sw-mute);
-  }
   .sw-chip {
     flex: none;
     display: inline-grid;
@@ -144,7 +111,7 @@
   }
   .sw-sec {
     position: relative;
-    scroll-margin-top: 152px;
+    scroll-margin-top: calc(var(--nav-h) + 64px);
     padding: clamp(48px, 6.5vw, 92px) var(--sw-gutter);
     min-width: 0;
     background: #fff;
@@ -343,86 +310,6 @@
     }
     .sw-tile {
       border-radius: 18px;
-    }
-    .sw-chrome {
-      height: 38px;
-      padding: 0 12px;
-    }
-  }
-
-  /* ---------- sticky tab bar ---------- */
-  .sw-tabs {
-    position: sticky;
-    top: 88px;
-    z-index: 50;
-    background: rgba(255, 255, 255, 0.9);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--sw-line);
-    box-shadow: 0 8px 24px -20px rgba(11, 21, 48, 0.4);
-  }
-  .sw-tabs-scroll {
-    margin-inline: var(--sw-gutter);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-  .sw-tabs-list {
-    list-style: none;
-    margin: 0;
-    display: flex;
-    gap: 4px;
-    width: max-content;
-    min-width: 100%;
-    > li {
-      scroll-snap-align: center;
-    }
-  }
-  .sw-tab-link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 52px;
-    padding: 0 16px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--sw-mute);
-    text-decoration: none;
-    white-space: nowrap;
-    &::after {
-      content: "";
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 0;
-      height: 3px;
-      border-radius: 3px 3px 0 0;
-      background: var(--sw-acc);
-      transform: scaleX(0);
-      transition: transform 0.25s ease;
-    }
-    &[aria-current="location"] {
-      color: var(--sw-ink);
-      &::after {
-        transform: scaleX(1);
-      }
-    }
-  }
-  @media (hover: hover) {
-    .sw-tab-link:hover {
-      color: var(--sw-ink);
-    }
-  }
-  @media (max-width: 899px) {
-    .sw-tabs {
-      top: 76px;
-    }
-    .sw-sec {
-      scroll-margin-top: 140px;
     }
   }
 
@@ -1309,7 +1196,6 @@
   @media (prefers-reduced-motion: reduce) {
     .sw-tab,
     .sw-tab-chev,
-    .sw-tab-link::after,
     .sw-app,
     .sw-pg,
     .sw-q-icon::before,
@@ -1332,32 +1218,6 @@
       height: 100%;
       max-width: 100%;
       overflow: visible;
-    }
-  }
-  .sw-filter {
-    display: none;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 22px;
-    &.sw-js {
-      display: flex;
-    }
-  }
-  .sw-fbtn {
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 12px;
-    border: 1.5px solid var(--sw-line-strong);
-    background: #fff;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--sw-mute);
-    cursor: pointer;
-    &[aria-pressed="true"] {
-      background: var(--sw-ink);
-      border-color: var(--sw-ink);
-      color: #fff;
     }
   }
   .sw-vgrid {
@@ -1427,5 +1287,14 @@
 @media (prefers-reduced-motion: reduce) {
   :root:has(.sw-page) {
     scroll-behavior: auto;
+  }
+}
+
+/* ======= PHASE 1: the platform-stack illustration stays inside its box (it used to spill over the stat tiles on phones) ======= */
+:root:has(.pg-technology) .sw-page .sw-stack {
+  overflow: clip;
+  padding: 6px;
+  svg {
+    overflow: hidden;
   }
 }

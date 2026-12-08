@@ -37,19 +37,32 @@ export default async function PageShell({
       content.getVendors(c, locale),
     ),
   );
-  const menu = { infrastructure, cybersecurity, software };
+  const pillars = await content.getPillars(locale);
+  const services = await Promise.all(pillars.map(async (p) => ({ slug: p.slug, name: p.name, services: (await content.getServices(p.slug, locale)).map(({ slug, name }) => ({ slug, name })) })));
+  const withLogo = (vs: typeof infrastructure) => vs.map(({ slug, name, logo }) => ({ slug, name, logo: logo.src }));
+  const menu = {
+    infrastructure: withLogo(infrastructure),
+    cybersecurity: withLogo(cybersecurity),
+    software: withLogo(software),
+    services,
+  };
   return (
     <div className={`pg-${page}`} style={{ display: "contents" }}>
       <JsonLd
         data={jsonLd ?? (page === "technology" ? [] : PAGE_JSON_LD[page])}
       />
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <ScrollProgress />
       <Header
         locale={locale}
         active={active ?? (page === "technology" ? "partners" : page)}
         menu={menu}
       />
-      {children}
+      <main id="main" tabIndex={-1} style={{ outline: "none" }}>
+        {children}
+      </main>
       <Footer locale={locale} />
       <PageEffects {...effects} />
     </div>
