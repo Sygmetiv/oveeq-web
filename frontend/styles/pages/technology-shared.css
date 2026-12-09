@@ -34,7 +34,17 @@
   --vendor-btn-to:#003fcc;
   --vendor-on-accent:#fff;
   --tx-ease:cubic-bezier(0.22,1,0.36,1);
+  /* one shape language for every Technology page: pills for controls, oval cards, big panels, round icon holders */
+  --shape-pill:999px;
+  --shape-card:48px;
+  --shape-card-lg:56px;
+  --shape-icon:50%;
+  --ease-out:var(--tx-ease);
+  --dur-hover:.45s;
+  --hover-lift:-6px;
 }
+@media(max-width:1023px){:root:has(.pg-technology){--shape-card:40px;--shape-card-lg:48px}}
+@media(max-width:560px){:root:has(.pg-technology){--shape-card:32px;--shape-card-lg:36px}}
 :root:has(.pg-technology) .tx-theme.tx-vendor-themed{--tx-hl-end:color-mix(in srgb,var(--vendor-glow) 50%,#fff)}
 
 /* ================= hero ================= */
@@ -101,8 +111,9 @@
 /* ================= vendor logo (vendor hero): the logo only, over a soft static glow ================= */
 :root:has(.pg-technology) .tx-vlogo{position:relative;width:100%;max-width:520px;height:240px;margin-inline:auto}
 :root:has(.pg-technology) .tx-vlogo-glow{position:absolute;inset:-34% -16%;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--vendor-glow) 30%,transparent) 0%,color-mix(in srgb,var(--vendor-accent) 10%,transparent) 42%,transparent 70%);pointer-events:none}
-:root:has(.pg-technology) .tx-vlogo-img{position:absolute;inset:0}
+:root:has(.pg-technology) .tx-vendor-themed .tx-vlogo-glow{background:radial-gradient(ellipse at center,color-mix(in oklch,var(--vendor-glow) 16%,transparent) 0%,color-mix(in oklch,var(--vendor-glow) 5%,transparent) 45%,transparent 70%)}
 :root:has(.pg-technology) .tx-logo-white{filter:brightness(0) invert(1)}
+:root:has(.pg-technology) .tx-vlogo-img{position:absolute;inset:0}
 
 /* ================= vendor pages: calm hero + theme applied across the page ================= */
 :root:has(.pg-technology) .tx-hero-calm .tx-orb{animation:none}
@@ -111,7 +122,7 @@
 :root:has(.pg-technology) .tx-vendor-themed .tx-stat-num{color:var(--vendor-ink-dark)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-btn-primary{box-shadow:0 8px 28px color-mix(in oklch,var(--vendor-accent) 34%,transparent)}
 @media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .tx-btn-primary:hover{box-shadow:0 14px 36px color-mix(in oklch,var(--vendor-accent) 48%,transparent),0 0 0 1px var(--vendor-accent-light)}}
-@media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .tx-btn-ghost:hover{border-color:var(--vendor-glow);background:color-mix(in srgb,var(--vendor-glow) 12%,transparent)}}
+@media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .tx-btn-ghost:hover{background:color-mix(in srgb,var(--vendor-glow) 12%,transparent)}}
 :root:has(.pg-technology) .tx-vendor-themed .tx-pill{background:var(--vendor-tint)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-offer-card,:root:has(.pg-technology) .tx-vendor-themed .tx-step{background:linear-gradient(180deg,#fff 0%,var(--vendor-tint) 100%);border-color:color-mix(in srgb,var(--vendor-accent) 18%,rgba(4,6,15,0.08))}
 :root:has(.pg-technology) .tx-vendor-themed .tx-pager-back{background:linear-gradient(135deg,var(--vendor-tint),color-mix(in srgb,var(--vendor-accent) 16%,#fff));border-color:color-mix(in srgb,var(--vendor-accent) 35%,transparent)}
@@ -124,7 +135,6 @@
     linear-gradient(135deg,#04060f 0%,#04060f 22%,var(--vendor-deep) 100%)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-hero::before{background-image:radial-gradient(circle,color-mix(in oklch,var(--vendor-glow) 22%,transparent) 1px,transparent 1px)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-orb{display:none}
-:root:has(.pg-technology) .tx-vendor-themed .tx-vlogo-glow{background:radial-gradient(ellipse at center,color-mix(in oklch,var(--vendor-glow) 16%,transparent) 0%,color-mix(in oklch,var(--vendor-glow) 5%,transparent) 45%,transparent 70%)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-highlight{background:linear-gradient(100deg,var(--vendor-ink-dark) 0%,var(--vendor-accent-light) 100%);-webkit-background-clip:text;background-clip:text}
 :root:has(.pg-technology) .tx-vendor-themed .tx-chip-eyebrow-dot{background:linear-gradient(135deg,var(--vendor-accent),var(--vendor-accent-light))}
 :root:has(.pg-technology) .tx-vendor-themed .tx-offer-icon,:root:has(.pg-technology) .tx-vendor-themed .tx-step-icon{background:linear-gradient(135deg,var(--vendor-ink),color-mix(in oklch,var(--vendor-ink) 72%,black))}
@@ -133,23 +143,21 @@
 :root:has(.pg-technology) .tx-vendor-themed .tx-cta{background:linear-gradient(115deg,var(--vendor-deep) 0%,color-mix(in oklch,var(--vendor-deep) 62%,var(--vendor-accent)) 100%);box-shadow:0 26px 64px color-mix(in oklch,var(--vendor-accent) 22%,transparent),0 0 0 1px color-mix(in oklch,var(--vendor-accent) 40%,transparent)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-btn-on-cta{background:linear-gradient(135deg,var(--vendor-btn-from),var(--vendor-btn-to));color:var(--vendor-on-accent);border-color:transparent}
 @media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .tx-btn-on-cta:hover{background:linear-gradient(135deg,var(--vendor-btn-to),var(--vendor-btn-to));color:var(--vendor-on-accent)}}
-@media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .tx-pager-link:hover{border-color:var(--vendor-accent)}}
 :root:has(.pg-technology) .tx-vendor-themed .tx-pager-back,:root:has(.pg-technology) .tx-vendor-themed .tx-pager-kicker{color:var(--vendor-ink)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-step:not(:last-child)::before{background:var(--vendor-accent-light);box-shadow:0 0 10px color-mix(in oklch,var(--vendor-accent) 60%,transparent)}
-:root:has(.pg-technology) .tx-vendor-themed .tx-btn:focus-visible,:root:has(.pg-technology) .tx-vendor-themed .tx-pager-link:focus-visible{box-shadow:0 0 0 6px var(--vendor-accent)}
-:root:has(.pg-technology) .tx-vendor-themed .tx-logo-card::before{background:linear-gradient(135deg,var(--vendor-accent),var(--vendor-accent-light))}
+:root:has(.pg-technology) .tx-vendor-themed .tx-btn:focus-visible,:root:has(.pg-technology) .tx-vendor-themed .tx-pager-link:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 5px color-mix(in srgb,var(--vendor-accent) 65%,transparent)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-logo-card-go{background:linear-gradient(135deg,var(--vendor-btn-from),var(--vendor-btn-to));color:var(--vendor-on-accent)}
 @media(max-width:900px){:root:has(.pg-technology) .tx-vendor-themed .tx-step:not(:last-child)::after{background:linear-gradient(180deg,var(--vendor-accent),var(--vendor-accent-light))}}
 
 /* ================= buttons ================= */
-:root:has(.pg-technology) .tx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 34px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;line-height:1.2;text-align:center;transition:transform .3s ease,box-shadow .3s ease,background .3s ease,border-color .3s ease,color .3s ease}
-:root:has(.pg-technology) .tx-btn:focus-visible,:root:has(.pg-technology) .tx-logo-card:focus-visible,:root:has(.pg-technology) .tx-pager-link:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--oveeq-blue)}
+:root:has(.pg-technology) .tx-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 34px;border-radius:var(--shape-pill);font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;line-height:1.2;text-align:center;transition:transform .3s ease,box-shadow .3s ease,background .3s ease,border-color .3s ease,color .3s ease}
+:root:has(.pg-technology) .tx-btn:focus-visible,:root:has(.pg-technology) .tx-pager-link:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 5px color-mix(in srgb,var(--oveeq-blue) 70%,transparent)}
 :root:has(.pg-technology) .tx-btn-primary{background:linear-gradient(135deg,var(--vendor-btn-from),var(--vendor-btn-to));color:var(--vendor-on-accent);box-shadow:0 8px 28px rgba(0,102,255,0.45)}
-@media(hover:hover){:root:has(.pg-technology) .tx-btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,102,255,0.55),0 0 0 1px color-mix(in srgb,var(--vendor-glow) 60%,transparent)}}
+@media(hover:hover){:root:has(.pg-technology) .tx-btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(0,102,255,0.55)}}
 :root:has(.pg-technology) .tx-btn-ghost{color:rgba(255,255,255,0.85);border:1px solid rgba(255,255,255,0.28);background:transparent}
-@media(hover:hover){:root:has(.pg-technology) .tx-btn-ghost:hover{border-color:rgba(255,255,255,0.7);color:#fff;background:rgba(255,255,255,0.06);transform:translateY(-2px)}}
+@media(hover:hover){:root:has(.pg-technology) .tx-btn-ghost:hover{color:#fff;background:rgba(255,255,255,0.06);transform:translateY(-2px)}}
 :root:has(.pg-technology) .tx-btn-outline{color:var(--oveeq-blue-deep);border:1.5px solid rgba(0,28,102,0.3)}
-@media(hover:hover){:root:has(.pg-technology) .tx-btn-outline:hover{border-color:var(--oveeq-blue);background:rgba(0,102,255,0.06)}}
+@media(hover:hover){:root:has(.pg-technology) .tx-btn-outline:hover{background:rgba(0,102,255,0.06)}}
 
 /* ================= section scaffolding ================= */
 :root:has(.pg-technology) .tx-grid-sec,:root:has(.pg-technology) .tx-section,:root:has(.pg-technology) .tx-deliver{position:relative;overflow:hidden;padding:104px 72px}
@@ -172,29 +180,23 @@
 
 /* ================= logo grid ================= */
 :root:has(.pg-technology) .tx-grid{position:relative;z-index:1;max-width:1280px;margin:0 auto;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-:root:has(.pg-technology) .tx-logo-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;min-height:196px;padding:30px 22px 20px;border-radius:48px;background:#fff;border:1px solid rgba(4,6,15,0.1);text-decoration:none;color:#04060f;transition:transform .45s var(--tx-ease),box-shadow .45s ease}
-:root:has(.pg-technology) .tx-logo-card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--vendor-accent),var(--oveeq-blue) 60%,var(--oveeq-blue-mid));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease;pointer-events:none}
-:root:has(.pg-technology) .tx-logo-card:focus-visible{transform:translateY(-6px);box-shadow:0 22px 50px color-mix(in srgb,var(--vendor-accent) 30%,transparent),0 8px 24px rgba(0,60,200,0.12)}
-@media(hover:hover){:root:has(.pg-technology) .tx-logo-card:hover{transform:translateY(-6px);box-shadow:0 22px 50px color-mix(in srgb,var(--vendor-accent) 30%,transparent),0 8px 24px rgba(0,60,200,0.12)}}
-:root:has(.pg-technology) .tx-logo-card:focus-visible::before{opacity:1}
-@media(hover:hover){:root:has(.pg-technology) .tx-logo-card:hover::before{opacity:1}}
+:root:has(.pg-technology) .tx-logo-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;min-height:196px;padding:30px 22px 20px;border-radius:var(--shape-card);background:#fff;border:1px solid rgba(4,6,15,0.1);text-decoration:none;color:#04060f;transition:transform var(--dur-hover) var(--ease-out),box-shadow var(--dur-hover) var(--ease-out)}
 :root:has(.pg-technology) .tx-logo-card-logo{position:relative;flex:1;min-height:80px;display:block}
-:root:has(.pg-technology) .tx-logo-card-logo img{filter:grayscale(1);opacity:.78;transition:filter .35s ease,opacity .35s ease,transform .45s var(--tx-ease)}
-:root:has(.pg-technology) .tx-logo-card:focus-visible img{filter:none;opacity:1;transform:scale(1.06)}
-@media(hover:hover){:root:has(.pg-technology) .tx-logo-card:hover img{filter:none;opacity:1;transform:scale(1.06)}}
+:root:has(.pg-technology) .tx-logo-card-logo img{transition:transform var(--dur-hover) var(--ease-out)}
+:root:has(.pg-technology) .tx-logo-card:focus-visible{outline:0;box-shadow:0 0 0 2px #fff,0 0 0 5px color-mix(in srgb,var(--vendor-accent) 55%,transparent),0 18px 40px -12px color-mix(in srgb,var(--vendor-accent) 45%,transparent)}
+@media(hover:hover){:root:has(.pg-technology) .tx-logo-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -12px color-mix(in srgb,var(--vendor-accent) 45%,transparent),0 8px 22px -10px color-mix(in srgb,var(--vendor-accent) 30%,transparent)}:root:has(.pg-technology) .tx-logo-card:hover img{transform:scale(1.05)}:root:has(.pg-technology) .tx-logo-card:hover .tx-logo-card-go{transform:translateX(4px)}}
+:root:has(.pg-technology) .tx-logo-card:focus-visible img{transform:scale(1.05)}
 :root:has(.pg-technology) .tx-logo-card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;min-height:32px}
 :root:has(.pg-technology) .tx-logo-card-name{font-size:13px;font-weight:700;letter-spacing:0.02em;color:rgba(4,6,15,0.7)}
-:root:has(.pg-technology) .tx-logo-card-go{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#0055cc,#003fcc);opacity:0;transform:translateX(-8px);transition:opacity .3s ease,transform .4s var(--tx-ease)}
-:root:has(.pg-technology) .tx-logo-card:focus-visible .tx-logo-card-go{opacity:1;transform:none}
-@media(hover:hover){:root:has(.pg-technology) .tx-logo-card:hover .tx-logo-card-go{opacity:1;transform:none}}
+:root:has(.pg-technology) .tx-logo-card-go{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--shape-pill);font-size:11.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,#0055cc,#003fcc);transition:transform var(--dur-hover) var(--ease-out)}
 
 /* ================= vendor sections ================= */
 :root:has(.pg-technology) .tx-pills{position:relative;z-index:1;max-width:1280px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:12px}
-:root:has(.pg-technology) .tx-pill{padding:14px 26px;border-radius:999px;font-size:14px;font-weight:700;color:var(--vendor-ink);background:#fff;border:1.5px solid color-mix(in srgb,var(--vendor-accent) 42%,transparent);box-shadow:0 8px 22px color-mix(in srgb,var(--vendor-accent) 10%,transparent)}
+:root:has(.pg-technology) .tx-pill{padding:14px 26px;border-radius:var(--shape-pill);font-size:14px;font-weight:700;color:var(--vendor-ink);background:#fff;border:1.5px solid color-mix(in srgb,var(--vendor-accent) 42%,transparent);box-shadow:0 8px 22px color-mix(in srgb,var(--vendor-accent) 10%,transparent)}
 :root:has(.pg-technology) .tx-offer-grid{position:relative;z-index:1;max-width:1280px;margin:0 auto;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-:root:has(.pg-technology) .tx-offer-card{display:flex;align-items:flex-start;gap:22px;padding:36px 38px;border-radius:56px;background:#fff;border:1px solid rgba(4,6,15,0.1);transition:transform .45s var(--tx-ease),box-shadow .45s ease,border-color .3s ease}
-@media(hover:hover){:root:has(.pg-technology) .tx-offer-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--vendor-accent) 45%,transparent);box-shadow:0 20px 44px color-mix(in srgb,var(--vendor-accent) 20%,transparent)}}
-:root:has(.pg-technology) .tx-offer-icon{width:56px;height:56px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--vendor-ink),color-mix(in srgb,var(--vendor-ink) 55%,var(--oveeq-blue-deep)));color:#fff}
+:root:has(.pg-technology) .tx-offer-card{display:flex;align-items:flex-start;gap:22px;padding:36px 38px;border-radius:var(--shape-card-lg);background:#fff;border:1px solid rgba(4,6,15,0.1);transition:transform .45s var(--tx-ease),box-shadow .45s ease,border-color .3s ease}
+@media(hover:hover){:root:has(.pg-technology) .tx-offer-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px color-mix(in srgb,var(--vendor-accent) 20%,transparent)}}
+:root:has(.pg-technology) .tx-offer-icon{width:56px;height:56px;border-radius:var(--shape-icon);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--vendor-ink),color-mix(in srgb,var(--vendor-ink) 55%,var(--oveeq-blue-deep)));color:#fff}
 :root:has(.pg-technology) .tx-offer-icon svg{width:26px;height:26px;display:block}
 :root:has(.pg-technology) .tx-offer-name{font-size:19px;font-weight:900;letter-spacing:-0.01em;margin-bottom:8px;color:#04060f}
 :root:has(.pg-technology) .tx-offer-desc{font-size:15px;line-height:1.7;font-weight:300;color:rgba(4,6,15,0.68)}
@@ -203,7 +205,7 @@
 :root:has(.pg-technology) .tx-why::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--vendor-glow) 16%,transparent) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
 :root:has(.pg-technology) .tx-why-grid{position:relative;z-index:1;max-width:1280px;margin:0 auto;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 :root:has(.pg-technology) .tx-why-card{padding:38px 34px;border-radius:44px;background:rgba(255,255,255,0.06);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid color-mix(in srgb,var(--vendor-glow) 34%,transparent);transition:transform .4s var(--tx-ease),border-color .3s ease,box-shadow .4s ease}
-@media(hover:hover){:root:has(.pg-technology) .tx-why-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--vendor-glow) 70%,transparent);box-shadow:0 18px 44px color-mix(in srgb,var(--vendor-glow) 22%,transparent)}}
+@media(hover:hover){:root:has(.pg-technology) .tx-why-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px color-mix(in srgb,var(--vendor-glow) 22%,transparent)}}
 :root:has(.pg-technology) .tx-why-num{display:block;font-size:34px;font-weight:900;letter-spacing:-0.03em;line-height:1;margin-bottom:18px;color:var(--vendor-ink-dark)}
 :root:has(.pg-technology) .tx-why-title{font-size:20px;font-weight:900;letter-spacing:-0.01em;color:#fff;margin-bottom:10px}
 :root:has(.pg-technology) .tx-why-desc{font-size:15px;line-height:1.75;font-weight:300;color:rgba(255,255,255,0.74)}
@@ -211,11 +213,11 @@
 /* "how we deliver": process steps as connected pills */
 :root:has(.pg-technology) .tx-steps{position:relative;z-index:1;max-width:1280px;margin:0 auto;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 :root:has(.pg-technology) .tx-step{position:relative;padding:34px 28px 32px;border-radius:44px;background:#fff;border:1px solid rgba(4,6,15,0.1);transition:transform .4s var(--tx-ease),box-shadow .4s ease,border-color .3s ease}
-@media(hover:hover){:root:has(.pg-technology) .tx-step:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--vendor-accent) 45%,transparent);box-shadow:0 18px 40px color-mix(in srgb,var(--vendor-accent) 18%,transparent)}}
+@media(hover:hover){:root:has(.pg-technology) .tx-step:hover{transform:translateY(-4px);box-shadow:0 18px 40px color-mix(in srgb,var(--vendor-accent) 18%,transparent)}}
 :root:has(.pg-technology) .tx-step:not(:last-child)::after{content:'';position:absolute;top:62px;right:-33px;width:34px;height:2px;background:linear-gradient(90deg,var(--vendor-accent),var(--oveeq-blue))}
 :root:has(.pg-technology) .tx-step:not(:last-child)::before{content:'';position:absolute;top:58px;right:-35px;width:10px;height:10px;border-radius:50%;background:var(--oveeq-blue);box-shadow:0 0 10px color-mix(in srgb,var(--oveeq-blue) 60%,transparent)}
 :root:has(.pg-technology) .tx-step-num{position:absolute;top:26px;right:28px;font-size:13px;font-weight:700;letter-spacing:0.14em;color:var(--vendor-ink)}
-:root:has(.pg-technology) .tx-step-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:linear-gradient(135deg,var(--vendor-ink),color-mix(in srgb,var(--vendor-ink) 55%,var(--oveeq-blue-deep)));color:#fff}
+:root:has(.pg-technology) .tx-step-icon{width:52px;height:52px;border-radius:var(--shape-icon);display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:linear-gradient(135deg,var(--vendor-ink),color-mix(in srgb,var(--vendor-ink) 55%,var(--oveeq-blue-deep)));color:#fff}
 :root:has(.pg-technology) .tx-step-icon svg{width:24px;height:24px;display:block}
 :root:has(.pg-technology) .tx-step-name{font-size:20px;font-weight:900;letter-spacing:-0.01em;margin-bottom:8px;color:#04060f}
 :root:has(.pg-technology) .tx-step-desc{font-size:14.5px;line-height:1.7;font-weight:300;color:rgba(4,6,15,0.68)}
@@ -223,16 +225,16 @@
 
 /* ================= CTA + pager ================= */
 :root:has(.pg-technology) .tx-cta-wrap{background:linear-gradient(180deg,#04060f 0%,var(--vendor-deep) 100%);padding:72px 72px 72px}
-:root:has(.pg-technology) .tx-cta{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:56px 72px;border-radius:999px;background:linear-gradient(115deg,var(--oveeq-blue-deep) 0%,color-mix(in srgb,var(--vendor-accent) 30%,#0055ee) 100%);box-shadow:0 26px 64px rgba(0,40,160,0.4),0 0 0 1px rgba(255,255,255,0.12)}
+:root:has(.pg-technology) .tx-cta{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:56px 72px;border-radius:var(--shape-card-lg);background:linear-gradient(115deg,var(--oveeq-blue-deep) 0%,color-mix(in srgb,var(--vendor-accent) 30%,#0055ee) 100%);box-shadow:0 26px 64px rgba(0,40,160,0.4),0 0 0 1px rgba(255,255,255,0.12)}
 :root:has(.pg-technology) .tx-cta-tag{font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.78);margin-bottom:12px;font-weight:700}
 :root:has(.pg-technology) .tx-cta-title{font-size:clamp(22px,2.5vw,34px);font-weight:900;color:#fff;line-height:1.18;letter-spacing:-0.02em;max-width:640px;text-wrap:balance}
 :root:has(.pg-technology) .tx-btn-on-cta{background:#fff;color:var(--oveeq-blue-deep);border-color:#fff;flex-shrink:0}
 @media(hover:hover){:root:has(.pg-technology) .tx-btn-on-cta:hover{background:#f2f7ff;color:var(--oveeq-blue-deep)}}
 :root:has(.pg-technology) .tx-pager{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;padding:56px 72px 80px;max-width:1424px;margin:0 auto;background:#fff}
-:root:has(.pg-technology) .tx-pager-link{display:flex;flex-direction:column;gap:4px;padding:22px 34px;border-radius:999px;border:1px solid rgba(4,6,15,0.12);background:#fff;text-decoration:none;color:#04060f;transition:transform .35s var(--tx-ease),box-shadow .35s ease,border-color .3s ease}
+:root:has(.pg-technology) .tx-pager-link{display:flex;flex-direction:column;gap:4px;padding:22px 34px;border-radius:var(--shape-pill);border:1px solid rgba(4,6,15,0.12);background:#fff;text-decoration:none;color:#04060f;transition:transform var(--dur-hover) var(--ease-out),box-shadow var(--dur-hover) var(--ease-out)}
 :root:has(.pg-technology) .tx-pager-next{text-align:right;align-items:flex-end}
 :root:has(.pg-technology) .tx-pager-back{text-align:center;align-items:center;background:linear-gradient(135deg,#f2f7ff,#d5e6ff)}
-@media(hover:hover){:root:has(.pg-technology) .tx-pager-link:hover{transform:translateY(-3px);border-color:var(--vendor-accent,var(--oveeq-blue));box-shadow:0 16px 36px color-mix(in srgb,var(--vendor-accent,var(--oveeq-blue)) 22%,transparent)}}
+@media(hover:hover){:root:has(.pg-technology) .tx-pager-link:hover{transform:translateY(-4px);box-shadow:0 18px 40px -12px color-mix(in srgb,var(--vendor-accent,var(--oveeq-blue)) 45%,transparent)}}
 :root:has(.pg-technology) .tx-pager-kicker{font-size:13px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(4,6,15,0.62)}
 :root:has(.pg-technology) .tx-pager-name{font-size:18px;font-weight:900;letter-spacing:-0.01em}
 
@@ -254,8 +256,7 @@
 @media(max-width:860px){
   :root:has(.pg-technology) .tx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   :root:has(.pg-technology) .tx-offer-grid{grid-template-columns:1fr}
-  :root:has(.pg-technology) .tx-logo-card{min-height:176px;border-radius:40px}
-  :root:has(.pg-technology) .tx-logo-card-go{opacity:1;transform:none}
+  :root:has(.pg-technology) .tx-logo-card{min-height:176px}
   :root:has(.pg-technology) .tx-cta{flex-direction:column;align-items:flex-start;border-radius:48px;padding:40px 32px;gap:28px}
   :root:has(.pg-technology) .tx-pager{grid-template-columns:1fr}
   :root:has(.pg-technology) .tx-pager-next,:root:has(.pg-technology) .tx-pager-back{text-align:left;align-items:flex-start}
@@ -280,7 +281,7 @@
   :root:has(.pg-technology) .tx-hero-actions .tx-btn{width:100%}
   :root:has(.pg-technology) .tx-eyebrow{letter-spacing:0.14em;margin-bottom:22px}
   :root:has(.pg-technology) .tx-grid-sec,:root:has(.pg-technology) .tx-section,:root:has(.pg-technology) .tx-deliver{padding:64px 16px}
-  :root:has(.pg-technology) .tx-logo-card{padding:22px 14px 14px;min-height:156px;border-radius:32px}
+  :root:has(.pg-technology) .tx-logo-card{padding:22px 14px 14px;min-height:156px}
   :root:has(.pg-technology) .tx-logo-card-logo{min-height:60px}
   :root:has(.pg-technology) .tx-logo-card-go{padding:5px 9px;font-size:10.5px}
   :root:has(.pg-technology) .tx-offer-card{padding:26px 24px;border-radius:36px;gap:16px}
@@ -427,3 +428,10 @@
   :root:has(.pg-technology) .pg-hero-media-box:has(>.tx-vlogo){height:auto}
   :root:has(.pg-technology) .pg-hero-media-box>.tx-vlogo{height:clamp(140px,40vw,170px)}
 }
+
+
+/* ================= F5 hero: same design as every vendor hero (dots, glows, vendor-coloured text); only the background gradient and the real-colour logo differ ================= */
+:root:has(.pg-technology) .tx-hero-brand .pg-hero{background:linear-gradient(100deg,#04060f 0%,#0a050d 24%,#6b0a1a 38%,var(--vendor-accent) 47%,color-mix(in srgb,var(--vendor-accent-light) 40%,#fff) 55%,#fff 64%,#fff 100%)}
+:root:has(.pg-technology) .tx-hero-brand .tx-vlogo-glow{display:none}
+/* stacked layout: copy first, then the logo, then the stats */
+@media(max-width:1100px){:root:has(.pg-technology) .tx-hero-brand .pg-hero{background:linear-gradient(180deg,#04060f 0%,#0a050d 50%,var(--vendor-accent) 56%,#fff 61%,#fff 82%,var(--vendor-accent) 89%,#3e0007 100%)}}

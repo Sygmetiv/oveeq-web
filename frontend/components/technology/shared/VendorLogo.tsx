@@ -2,17 +2,17 @@ import Image from "next/image";
 
 /**
  * Vendor hero visual: just the logo, large and clean, over a very soft static glow in the vendor
- * colour. No pill, rings, cards or motion. `treatment` "white" shows a monochrome white version for
- * logos that would vanish on the dark hero (see Vendor.logoTreatment in lib/technology.ts).
+ * colour. `treatment` "white" shows a monochrome white version for logos that would vanish on the dark hero
+ * (see Vendor.logoTreatment in lib/technology.ts).
  */
 export default function VendorLogo({
   logo,
   alt,
-  treatment,
+  treatment = "original",
 }: {
   logo: string;
   alt: string;
-  treatment: "original" | "white";
+  treatment?: "original" | "white";
 }) {
   return (
     <div className="tx-vlogo">

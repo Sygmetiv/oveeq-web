@@ -48,7 +48,7 @@ export default function VendorPage({
     after: h.headline.after ? noBreak(h.headline.after) : undefined,
   };
   return (
-    <VendorThemeProvider theme={vendor.theme ? deriveTheme(vendor.theme) : undefined} className={category.slug === "cybersecurity" ? "tx-cy" : undefined}>
+    <VendorThemeProvider theme={vendor.theme ? deriveTheme(vendor.theme) : undefined} className={category.slug === "cybersecurity" ? "tx-cy" : vendor.slug === "f5" ? "tx-hero-brand" : undefined}>
       <PageHero
         eyebrow={h.eyebrow}
         eyebrowTone="vendor"
@@ -67,7 +67,7 @@ export default function VendorPage({
           </>
         }
         stats={h.stats}
-        media={<VendorLogo logo={vendor.logo.darkSrc ?? vendor.logo.src} alt={`${vendor.logo.alt} logo`} treatment={vendor.logo.treatment} />}
+        media={<VendorLogo logo={vendor.slug === "f5" ? vendor.logo.src : (vendor.logo.darkSrc ?? vendor.logo.src)} alt={`${vendor.logo.alt} logo`} treatment={vendor.slug === "f5" ? "original" : vendor.logo.treatment} />}
         calm
       />
       {vendor.intro ? <VendorIntro intro={vendor.intro} /> : g && <VendorOverview name={vendor.name} overview={g.overview} capabilities={g.capabilities} dict={dict} />}

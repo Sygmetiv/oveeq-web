@@ -108,18 +108,18 @@
     left: 50%;
     top: 50%;
     width: 22%;
-    aspect-ratio: 1 / 1.12;
+    aspect-ratio: 1;
     transform: translate(-50%, -50%);
     display: grid;
     place-items: center;
-    clip-path: var(--cv-hexclip);
+    border-radius: var(--shape-icon);
     background: var(--cv-edge-hi);
     color: var(--cv-ink);
     &::before {
       content: "";
       position: absolute;
       inset: 2px;
-      clip-path: var(--cv-hexclip);
+      border-radius: var(--shape-icon);
       background: radial-gradient(circle, color-mix(in srgb, var(--vendor-glow) 34%, #0a1330), #08122e 70%);
     }
     svg {
@@ -134,8 +134,6 @@
   }
   /* node: small chamfered label with a hex icon; outline style + word state the level, never colour alone */
   .cv-node {
-    --cv-cut: 8px;
-    --cv-cut-in: 7.58px;
     position: absolute;
     left: var(--x);
     top: var(--y);
@@ -148,14 +146,14 @@
     padding: 8px 14px 8px 8px;
     min-width: 0;
     isolation: isolate;
-    clip-path: var(--cv-poly);
+    border-radius: var(--shape-pill);
     background: var(--cv-edge);
     &::before {
       content: "";
       position: absolute;
       inset: 1px;
       z-index: -1;
-      clip-path: var(--cv-poly-in);
+      border-radius: inherit;
       background: var(--cv-node);
     }
   }
@@ -163,16 +161,16 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     position: relative;
-    clip-path: var(--cv-hexclip);
+    border-radius: var(--shape-icon);
     background: var(--cv-edge);
     &::before {
       content: "";
       position: absolute;
       inset: 1px;
-      clip-path: var(--cv-hexclip);
+      border-radius: var(--shape-icon);
       background: var(--cv-node);
     }
     svg {
@@ -425,8 +423,6 @@
     gap: 10px;
   }
   .cv-threat-btn {
-    --cv-cut: 10px;
-    --cv-cut-in: 9.58px;
     position: relative;
     isolation: isolate;
     display: flex;
@@ -436,8 +432,7 @@
     min-height: 56px;
     padding: 12px 20px;
     border: 0;
-    border-radius: 0;
-    clip-path: var(--cv-poly);
+    border-radius: var(--shape-pill);
     background: var(--cv-edge);
     color: #fff;
     font: inherit;
@@ -451,7 +446,7 @@
       position: absolute;
       inset: 1px;
       z-index: -1;
-      clip-path: var(--cv-poly-in);
+      border-radius: inherit;
       background: rgba(10, 20, 48, 0.96);
       transition: background 0.25s ease;
     }
@@ -501,8 +496,6 @@
     gap: 12px;
   }
   .cv-flow-chip {
-    --cv-cut: 8px;
-    --cv-cut-in: 7.58px;
     position: relative;
     isolation: isolate;
     display: flex;
@@ -510,7 +503,7 @@
     gap: 2px;
     min-width: 0;
     padding: 10px 18px;
-    clip-path: var(--cv-poly);
+    border-radius: var(--shape-pill);
     background: var(--cv-edge);
     color: #fff;
     font-size: 16px;
@@ -521,7 +514,7 @@
       position: absolute;
       inset: 1px;
       z-index: -1;
-      clip-path: var(--cv-poly-in);
+      border-radius: inherit;
       background: var(--cv-node);
     }
   }
@@ -651,15 +644,15 @@
   .cv-check {
     position: relative;
     flex: none;
-    width: 22px;
-    height: 25px;
-    clip-path: var(--cv-hexclip);
+    width: 24px;
+    height: 24px;
+    border-radius: var(--shape-icon);
     background: var(--cv-sig);
     &::after {
       content: "";
       position: absolute;
       left: 7px;
-      top: 6px;
+      top: 7px;
       width: 8px;
       height: 5px;
       border-left: 2.5px solid #04060f;
@@ -716,8 +709,6 @@
     filter: drop-shadow(0 0 1.6px var(--cv-sig));
   }
   .cv-loop-node {
-    --cv-cut: 8px;
-    --cv-cut-in: 7.58px;
     position: absolute;
     transform: translate(-50%, -50%);
     isolation: isolate;
@@ -727,7 +718,7 @@
     width: max-content;
     max-width: 36%;
     padding: 7px 14px 7px 7px;
-    clip-path: var(--cv-poly);
+    border-radius: var(--shape-pill);
     background: var(--cv-sig);
     color: #fff;
     font-size: 14px;
@@ -738,7 +729,7 @@
       position: absolute;
       inset: 1px;
       z-index: -1;
-      clip-path: var(--cv-poly-in);
+      border-radius: inherit;
       background: var(--cv-node);
     }
   }
@@ -746,9 +737,9 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 32px;
-    clip-path: var(--cv-hexclip);
+    width: 30px;
+    height: 30px;
+    border-radius: var(--shape-icon);
     background: var(--cv-sig);
     color: #04060f;
     font: 900 13px/1 var(--cv-mono);
@@ -780,8 +771,6 @@
     align-items: start;
   }
   .cv-step-dot {
-    --cv-cut: 8px;
-    --cv-cut-in: 7.58px;
     position: relative;
     z-index: 1;
     isolation: isolate;
@@ -789,7 +778,7 @@
     place-items: center;
     width: 54px;
     height: 36px;
-    clip-path: var(--cv-poly);
+    border-radius: var(--shape-pill);
     background: var(--cv-sig);
     color: var(--cv-ink);
     font: 900 14px/1 var(--cv-mono);
@@ -799,7 +788,7 @@
       position: absolute;
       inset: 1px;
       z-index: -1;
-      clip-path: var(--cv-poly-in);
+      border-radius: inherit;
       background: var(--cv-node);
     }
   }
@@ -861,7 +850,7 @@
     max-height: 190px;
     padding: 12px;
     background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, rgba(228, 240, 255, 0.84) 62%, rgba(200, 224, 255, 0.72) 100%);
-    clip-path: var(--cv-poly-s);
+    border-radius: var(--shape-card);
     svg,
     img {
       height: 100%;
@@ -872,8 +861,8 @@
   }
   .cv-ctl-ph {
     width: 56%;
-    aspect-ratio: 1 / 1.12;
-    clip-path: var(--cv-hexclip);
+    aspect-ratio: 1;
+    border-radius: var(--shape-icon);
     background: linear-gradient(160deg, color-mix(in srgb, var(--vendor-glow) 38%, #fff), color-mix(in srgb, var(--vendor-accent) 24%, #cfe3ff));
   }
   .cv-ctl-body {
@@ -924,8 +913,8 @@
         left: 0;
         top: 0.42em;
         width: 11px;
-        height: 12px;
-        clip-path: var(--cv-hexclip);
+        height: 11px;
+        border-radius: var(--shape-icon);
         background: var(--cv-sig);
       }
     }
@@ -945,16 +934,32 @@
     }
   }
 
-  /* ---------- hover only where hover exists ---------- */
+  /* ---------- hover only where hover exists: lift + soft vendor glow, never a border line ---------- */
+  .cv-tile,
+  .cv-ctl-row,
+  .cv-dstep,
+  .cv-threat-btn {
+    transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), background var(--dur-hover) var(--ease-out);
+  }
   @media (hover: hover) {
-    .cv-tile:hover {
-      --cv-edge: var(--cv-edge-hi);
+    .cv-tile:hover,
+    .cv-ctl-row:hover,
+    .cv-dstep:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 0 0 1px var(--cv-edge), 0 18px 40px -12px color-mix(in srgb, var(--vendor-glow) 45%, transparent);
     }
     .cv-threat-btn:hover:not([aria-expanded="true"]) {
-      background: var(--cv-edge-hi);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--vendor-glow) 45%, transparent);
     }
-    .cv-ctl-row:hover {
-      --cv-edge: var(--cv-edge-hi);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cv-tile,
+    .cv-ctl-row,
+    .cv-dstep,
+    .cv-threat-btn {
+      transition: none;
+      transform: none !important;
     }
   }
 

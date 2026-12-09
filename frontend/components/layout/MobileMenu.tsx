@@ -246,41 +246,44 @@ function Sheet({
               const pid = `${uid}-${s.key}`;
               return (
                 <div className="mm-sec" key={s.key}>
-                  <h2 className="mm-h">
+                  <h2 className="mm-h mm-split">
+                    <Link href={s.allHref} className="mm-trigger mm-split-link" onClick={onClose} aria-current={cur(s.allHref)}>
+                      {s.title}
+                    </Link>
                     <button
                       type="button"
-                      className="mm-trigger"
+                      className="mm-split-btn"
                       id={`${pid}-btn`}
                       aria-expanded={isOpen}
                       aria-controls={pid}
+                      aria-label={`${isOpen ? "Collapse" : "Expand"} ${s.title}`}
                       onClick={() => {
                         setSection(isOpen ? null : s.key);
                         if (!isOpen) setGroup(null);
                       }}
                     >
-                      {s.title}
                       <Chevron />
                     </button>
                   </h2>
                   <div className="mm-panel" id={pid} role="region" aria-labelledby={`${pid}-btn`} hidden={!isOpen}>
-                    <Link href={s.allHref} className="mm-all" onClick={onClose} aria-current={cur(s.allHref)}>
-                      {s.allLabel}
-                    </Link>
                     {s.groups.map((g) => {
                       const gOpen = group === g.slug;
                       const gid = `${pid}-${g.slug}`;
                       return (
                         <div className="mm-grp" key={g.slug}>
-                          <h3 className="mm-h2">
+                          <h3 className="mm-h2 mm-split">
+                            <Link href={g.href} className="mm-trigger mm-trigger-sub mm-split-link" onClick={onClose} aria-current={cur(g.href)}>
+                              {g.name}
+                            </Link>
                             <button
                               type="button"
-                              className="mm-trigger mm-trigger-sub"
+                              className="mm-split-btn"
                               id={`${gid}-btn`}
                               aria-expanded={gOpen}
                               aria-controls={gid}
+                              aria-label={`${gOpen ? "Collapse" : "Expand"} ${g.name}`}
                               onClick={() => setGroup(gOpen ? null : g.slug)}
                             >
-                              {g.name}
                               <Chevron />
                             </button>
                           </h3>
@@ -302,10 +305,6 @@ function Sheet({
                                 );
                               })}
                             </ul>
-                            <Link href={g.href} className="mm-viewall" onClick={onClose} aria-current={cur(g.href)}>
-                              {g.allLabel}
-                              <span aria-hidden="true"> →</span>
-                            </Link>
                           </div>
                         </div>
                       );

@@ -1,24 +1,17 @@
 /*
  * Cybersecurity "security console" design language, shared by the Cyber category page and the 10 Cyber vendor pages.
- * Always dark. Shapes: chamfered rectangles (two opposite corners cut), hex badges and thin HUD corner brackets; no ovals.
+ * Always dark. Shapes follow the site-wide language (technology-shared.css tokens): pills, oval cards, round icon holders.
  * The vendor accent (--vendor-glow) is the signal colour: LEDs, thin lines, active states and highlights only.
  * Text accents use --vendor-ink-dark (checked for contrast by the content validator). Mono labels use the system mono stack.
  *
  * Everything is scoped under `.tx-theme.tx-cy` (the Cyber wrapper) or uses a `.cv-*` class that only Cyber components render,
  * so nothing here can reach the Infrastructure or Software pages. Section styles are in technology-cyber-vendor.css.
- *
- * Focus: clipped shapes cannot show a normal outline (clip-path cuts it off), so every focusable chamfered element draws
- * its outline INSIDE the box (negative offset, clear of the cut corners).
  */
 :root:has(.pg-technology) {
   .tx-theme.tx-cy {
     --cv-bg: #04060f;
     --cv-bg2: #050a22;
     --cv-node: #08122e;
-    --cv-cut: clamp(10px, 1.4vw, 18px);
-    --cv-cut-in: calc(var(--cv-cut) - 0.42px);
-    --cv-cut-s: 8px;
-    --cv-cut-s-in: calc(var(--cv-cut-s) - 0.42px);
     --cv-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     --cv-sig: var(--vendor-glow);
     --cv-ink: var(--vendor-ink-dark);
@@ -27,11 +20,6 @@
     --cv-fill: linear-gradient(160deg, rgba(14, 28, 62, 0.94), rgba(6, 12, 34, 0.96));
     --cv-text: rgba(255, 255, 255, 0.88);
     --cv-mute: rgba(255, 255, 255, 0.74);
-    --cv-poly: polygon(0 0, calc(100% - var(--cv-cut)) 0, 100% var(--cv-cut), 100% 100%, var(--cv-cut) 100%, 0 calc(100% - var(--cv-cut)));
-    --cv-poly-in: polygon(0 0, calc(100% - var(--cv-cut-in)) 0, 100% var(--cv-cut-in), 100% 100%, var(--cv-cut-in) 100%, 0 calc(100% - var(--cv-cut-in)));
-    --cv-poly-s: polygon(0 0, calc(100% - var(--cv-cut-s)) 0, 100% var(--cv-cut-s), 100% 100%, var(--cv-cut-s) 100%, 0 calc(100% - var(--cv-cut-s)));
-    --cv-poly-s-in: polygon(0 0, calc(100% - var(--cv-cut-s-in)) 0, 100% var(--cv-cut-s-in), 100% 100%, var(--cv-cut-s-in) 100%, 0 calc(100% - var(--cv-cut-s-in)));
-    --cv-hexclip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     --cv-hexbg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%238fb4e8' stroke-opacity='.09'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%238fb4e8' stroke-opacity='.09'/%3E%3C/svg%3E");
     counter-reset: cvsec;
   }
@@ -70,33 +58,12 @@
     align-self: flex-start;
   }
 
-  /* ---------- the chamfered panel: outer shape = the line colour, inner ::before = the fill, ::after = HUD brackets ---------- */
+  /* ---------- the panel: oval card, dark fill, hairline edge drawn as an inset shadow (no clip, no brackets) ---------- */
   .cv-panel {
     position: relative;
-    isolation: isolate;
-    background: var(--cv-edge);
-    clip-path: var(--cv-poly);
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 1px;
-      z-index: -1;
-      clip-path: var(--cv-poly-in);
-      background: var(--cv-fill-l, var(--cv-fill));
-    }
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.9;
-      background:
-        linear-gradient(var(--cv-sig), var(--cv-sig)) 0 0 / 14px 2px no-repeat,
-        linear-gradient(var(--cv-sig), var(--cv-sig)) 0 0 / 2px 14px no-repeat,
-        linear-gradient(var(--cv-sig), var(--cv-sig)) 100% 100% / 14px 2px no-repeat,
-        linear-gradient(var(--cv-sig), var(--cv-sig)) 100% 100% / 2px 14px no-repeat;
-    }
+    border-radius: var(--shape-card);
+    background: var(--cv-fill-l, var(--cv-fill));
+    box-shadow: inset 0 0 0 1px var(--cv-edge);
   }
 
   /* ---------- section head: "01 / LABEL ————" index line, title, narrow paragraph ---------- */
@@ -270,59 +237,20 @@
     }
   }
 
-  /* ---------- focus: outlines drawn inside clipped shapes ---------- */
+  /* ---------- focus: a soft shadow ring (shapes are no longer clipped) ---------- */
   .tx-theme.tx-cy :is(a, button):focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-    box-shadow: none;
-  }
-  .tx-theme.tx-cy :is(.tx-btn, .cv-vcard, .cv-threat-btn, .tx-pager-link):focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: calc(var(--cv-cut) * -0.62);
-    box-shadow: none;
-    transform: none;
+    outline: 0;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 5px color-mix(in srgb, var(--vendor-glow) 60%, transparent);
   }
 
-  /* ---------- buttons: chamfered rectangles, same sizes and labels ---------- */
+  /* ---------- buttons: the shared pill (PillButton). Only the colours are Cyber's: the ghost sits on a dark fill ---------- */
   .tx-theme.tx-cy .tx-btn {
-    --cv-cut: clamp(8px, 1vw, 12px);
-    position: relative;
-    isolation: isolate;
-    border: 0;
-    border-radius: 0;
-    clip-path: var(--cv-poly);
     min-height: 48px;
-    box-shadow: none;
-    transform: none;
   }
   .tx-theme.tx-cy .tx-btn-ghost,
   .tx-theme.tx-cy .tx-btn-outline {
-    background: rgba(255, 255, 255, 0.34);
+    background: #07102a;
     color: #fff;
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 1px;
-      z-index: -1;
-      clip-path: var(--cv-poly-in);
-      background: #07102a;
-    }
-  }
-  @media (hover: hover) {
-    .tx-theme.tx-cy .tx-btn {
-      &:hover {
-        transform: none;
-        box-shadow: none;
-      }
-    }
-    .tx-theme.tx-cy .tx-btn-primary:hover {
-      filter: brightness(1.1);
-    }
-    .tx-theme.tx-cy .tx-btn-ghost:hover,
-    .tx-theme.tx-cy .tx-btn-outline:hover {
-      background: var(--cv-sig);
-      border: 0;
-    }
   }
 
   /* ---------- hero: same height and layout as Infrastructure; the differences are inside ---------- */
@@ -408,13 +336,13 @@
     overflow: clip;
   }
   .cv-hud {
-    --cv-cut: clamp(14px, 2vw, 22px);
     position: absolute;
     inset: 0;
   }
   .cv-hud > .cv-hud-frame {
     position: absolute;
     inset: 0;
+    border-radius: var(--shape-card-lg);
     --cv-fill-l: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--vendor-glow) 14%, transparent), transparent 70%), var(--cv-fill);
   }
   .cv-hud-ring {
@@ -472,13 +400,9 @@
     justify-content: space-between;
     gap: clamp(20px, 4vw, 48px);
     padding: clamp(26px, 4vw, 44px) clamp(22px, 4vw, 52px);
-    border-left: 4px solid var(--cv-sig);
-    border-top: 1px solid var(--cv-edge);
-    border-bottom: 1px solid var(--cv-edge);
-    background:
-      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 10px, transparent 10px 20px),
-      linear-gradient(90deg, color-mix(in srgb, var(--vendor-accent) 24%, #060c24), #060c24 72%);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+    border-radius: var(--shape-card-lg);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--vendor-accent) 24%, #060c24), #060c24 72%);
+    box-shadow: inset 0 0 0 1px var(--cv-edge), 0 24px 60px -28px color-mix(in srgb, var(--vendor-glow) 55%, transparent);
   }
   .cv-alert-body {
     min-width: 0;
@@ -528,7 +452,7 @@
     }
   }
 
-  /* ---------- pager: chamfered link blocks with a signal line on hover ---------- */
+  /* ---------- pager: pill link blocks (shared .tx-pager-link shape) on a dark band ---------- */
   .tx-theme.tx-cy .tx-pager {
     background: var(--cv-bg);
     /* the pager box stops at 1424px: extend its dark background to both screen edges (no layout change, no scroll width) */
@@ -536,33 +460,16 @@
     clip-path: inset(0 -100vmax 1px);
   }
   .tx-theme.tx-cy .tx-pager-link {
-    --cv-sig: var(--vendor-glow);
-    --cv-ink: var(--vendor-ink-dark);
-    position: relative;
-    isolation: isolate;
     min-height: 72px;
-    padding: 18px 28px;
+    padding: 18px 34px;
     border: 0;
-    border-radius: 0;
-    background: var(--cv-edge);
-    clip-path: var(--cv-poly);
+    background: var(--cv-fill);
+    box-shadow: inset 0 0 0 1px var(--cv-edge);
     color: #fff;
-    box-shadow: none;
     transform: none;
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 1px;
-      z-index: -1;
-      clip-path: var(--cv-poly-in);
-      background: var(--cv-fill);
-    }
   }
   .tx-theme.tx-cy .tx-pager-back {
-    background: color-mix(in srgb, var(--cv-sig) 45%, var(--cv-edge));
-    &::before {
-      background: linear-gradient(135deg, rgba(20, 40, 86, 0.96), rgba(8, 16, 42, 0.96));
-    }
+    background: linear-gradient(135deg, rgba(20, 40, 86, 0.96), rgba(8, 16, 42, 0.96));
   }
   .tx-theme.tx-cy .tx-pager-kicker {
     font: 700 13px/1.3 var(--cv-mono);
@@ -572,14 +479,6 @@
   .tx-theme.tx-cy .tx-pager-name {
     font-size: 18px;
     color: #fff;
-  }
-  @media (hover: hover) {
-    .tx-theme.tx-cy .tx-pager-link:hover {
-      background: var(--cv-sig);
-      transform: none;
-      box-shadow: none;
-      border: 0;
-    }
   }
 
   /* ================= category page: vendor grid, pillar, delivery ================= */
@@ -597,36 +496,50 @@
   .cv-vcard {
     --cv-sig: var(--vendor-glow);
     --cv-ink: var(--vendor-ink-dark);
-    --cv-edge-hi: color-mix(in srgb, var(--vendor-glow) 72%, transparent);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
     width: 100%;
     min-height: 190px;
-    padding: 24px 20px 18px;
+    padding: 28px 22px 20px;
     color: #fff;
     text-decoration: none;
+    transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
   }
+  /* real brand colours: the logo sits on a light inner tile so dark and coloured marks stay readable on the navy card */
   .cv-vcard-logo {
     position: relative;
     flex: 1 1 auto;
-    min-height: 72px;
+    min-height: 84px;
     display: block;
-    border-radius: 2px;
-    transition: background 0.25s ease;
-    img {
-      padding: 6px 4%;
-      filter: brightness(0) invert(1);
-      opacity: 0.82;
-      transition: filter 0.25s ease, opacity 0.25s ease;
-    }
-  }
-  .cv-vcard:focus-visible .cv-vcard-logo {
+    border-radius: var(--shape-pill);
     background: #eef4ff;
     img {
-      filter: none;
-      opacity: 1;
+      padding: 10px 8%;
+      transition: transform var(--dur-hover) var(--ease-out);
+    }
+  }
+  .cv-vcard:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--cv-edge), 0 0 0 2px #fff, 0 0 0 5px color-mix(in srgb, var(--vendor-glow) 60%, transparent);
+  }
+  @media (max-width: 560px) {
+    .cv-vgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cv-vcard {
+      min-height: 160px;
+      padding: 20px 12px 16px;
+      gap: 12px;
+    }
+    .cv-vcard-name {
+      font-size: 12px;
+      gap: 6px;
+    }
+    .cv-vcard-go {
+      font-size: 11px;
+      letter-spacing: 0.04em;
     }
   }
   .cv-vcard-foot {
@@ -652,16 +565,19 @@
     text-transform: uppercase;
     color: var(--cv-ink);
   }
+  .cv-vcard-go {
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
   @media (hover: hover) {
     .cv-vcard:hover {
-      background: var(--cv-sig);
+      transform: translateY(-6px);
+      box-shadow: inset 0 0 0 1px var(--cv-edge), 0 18px 40px -12px color-mix(in srgb, var(--vendor-glow) 50%, transparent);
     }
-    .cv-vcard:hover .cv-vcard-logo {
-      background: #eef4ff;
-      img {
-        filter: none;
-        opacity: 1;
-      }
+    .cv-vcard:hover .cv-vcard-logo img {
+      transform: scale(1.05);
+    }
+    .cv-vcard:hover .cv-vcard-go {
+      transform: translateX(4px);
     }
   }
 
@@ -677,6 +593,7 @@
   .cv-pillar-media {
     min-height: clamp(320px, 40cqw, 520px);
     overflow: hidden;
+    border-radius: var(--shape-card-lg);
     img {
       position: absolute;
     }
@@ -762,7 +679,7 @@
   }
   .cv-dstep {
     min-width: 0;
-    padding: clamp(22px, 2.6vw, 30px);
+    padding: clamp(26px, 3vw, 36px);
   }
   .cv-dstep-top {
     display: flex;
@@ -791,22 +708,22 @@
     color: var(--cv-mute);
   }
 
-  /* hexagon badge: a signal hex outline with a navy hex inside it */
+  /* icon badge: a round signal ring with a navy disc inside (same circle as every other icon holder on the site) */
   .cv-hex {
     position: relative;
     flex: none;
     display: grid;
     place-items: center;
-    width: 46px;
-    height: 52px;
-    clip-path: var(--cv-hexclip);
+    width: 48px;
+    height: 48px;
+    border-radius: var(--shape-icon);
     background: var(--cv-edge-hi);
     color: var(--cv-ink);
     &::before {
       content: "";
       position: absolute;
       inset: 1.5px;
-      clip-path: var(--cv-hexclip);
+      border-radius: inherit;
       background: linear-gradient(160deg, color-mix(in srgb, var(--vendor-glow) 26%, #0a1330), #08122e);
     }
     svg {
@@ -816,8 +733,8 @@
     }
   }
   .cv-hex-lg {
-    width: 58px;
-    height: 66px;
+    width: 60px;
+    height: 60px;
     svg {
       width: 28px;
       height: 28px;
@@ -827,11 +744,9 @@
   /* ---------- phones: smaller cuts, still hero-safe ---------- */
   @media (max-width: 560px) {
     .tx-theme.tx-cy {
-      --cv-cut: 10px;
-    }
+      }
     .cv-hud {
-      --cv-cut: 12px;
-    }
+      }
     .cv-hud-cap-tl {
       top: 12px;
       left: 14px;
