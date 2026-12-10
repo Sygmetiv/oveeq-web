@@ -90,6 +90,7 @@
 :root:has(.pg-technology) .tx-how-band::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--vendor-glow) 18%,transparent) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
 :root:has(.pg-technology) .tx-how-head{position:relative;z-index:1;max-width:760px;margin:0 auto;text-align:center}
 :root:has(.pg-technology) .tx-how-head .tx-chip-eyebrow{margin-bottom:20px}
+:root:has(.pg-technology) .tx-how-head .tx-chip-eyebrow::after{content:'';flex:none;width:32px;height:2px;border-radius:2px;background:linear-gradient(270deg,var(--vendor-accent),var(--vendor-accent-light))}
 :root:has(.pg-technology) .tx-how-title{text-wrap:balance}
 :root:has(.pg-technology) .tx-how-lead{max-width:60ch;margin:clamp(14px,1.8vw,20px) auto 0;font-size:clamp(16px,1.3vw,18px);line-height:1.7;color:rgba(255,255,255,0.86);text-wrap:pretty}
 :root:has(.pg-technology) .tx-how-wrap{position:relative;z-index:2;max-width:1280px;margin:calc(var(--how-overlap) * -1) auto 0;padding-inline:var(--how-pad)}

@@ -15,7 +15,6 @@ export default function VendorIntro({ intro }: { intro: NonNullable<Vendor["intr
       <div className="tx-intro-grid">
         <div className="tx-intro-left reveal hidden">
           <div className="tx-chip-eyebrow">
-            <span className="tx-chip-eyebrow-dot" aria-hidden="true" />
             {eyebrow}
           </div>
           <h2 className="tx-title tx-intro-title">

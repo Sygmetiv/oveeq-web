@@ -21,7 +21,6 @@ export default function SectionHead({
     <div className={`tx-head reveal hidden${dark ? " tx-head-dark" : ""}${top ? " tx-head-top" : ""}`}>
       <div>
         <div className="tx-chip-eyebrow">
-          <span className="tx-chip-eyebrow-dot" aria-hidden="true" />
           {eyebrow}
         </div>
         <h2 className="tx-title">

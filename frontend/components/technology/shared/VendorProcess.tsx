@@ -14,7 +14,6 @@ export default function VendorProcess({ process }: { process: Process }) {
       <div className="tx-how-band">
         <div className="tx-how-head tx-head-dark reveal hidden">
           <div className="tx-chip-eyebrow">
-            <span className="tx-chip-eyebrow-dot" aria-hidden="true" />
             {process.eyebrow}
           </div>
           <h2 className="tx-title tx-how-title">

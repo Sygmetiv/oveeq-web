@@ -60,7 +60,7 @@ export default async function CategoryTemplate({ locale }: { locale: Locale }) {
           </>
         }
       />
-      <VendorGrid locale={locale} category={category} vendors={vendors} dict={getDictionary(locale)} />
+      <VendorGrid locale={locale} category={category} vendors={vendors} />
       <PillarBlock locale={locale} variant={category.variant} image={category.image} {...category.pillar} />
       <HowWeDeliver
         eyebrow="How we deliver"
