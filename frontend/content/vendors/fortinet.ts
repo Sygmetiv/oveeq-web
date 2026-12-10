@@ -132,6 +132,36 @@ export const fortinet: Vendor = {
     ],
     note: "Whatever is specified, Fortinet follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Fortinet.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Fortinet projects?",
+        answer: "We size the firewall and connectivity design, compare options across brands, then install, configure and migrate with minimal disruption. We test and document it, and support it afterwards.",
+      },
+      {
+        question: "Which FortiGate form do we need?",
+        answer: "FortiGate firewalls come in hardware, virtual and cloud forms with consistent policy. We choose by where your traffic flows: your sites, your data centre or your cloud.",
+      },
+      {
+        question: "Can many Fortinet devices be managed as one?",
+        answer: "FortiManager and FortiAnalyzer provide central policy, logging and reporting, so many devices can be run as one estate. We check whether the size of your estate justifies it.",
+      },
+      {
+        question: "What do you look at before recommending Fortinet?",
+        answer: "We review your sites, traffic and existing controls before recommending anything. We then compare options across brands, so Fortinet is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy tuning, firmware updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering Fortinet?", title: "Talk to our team about Fortinet in Saudi Arabia." },
   seo: {
     title: "Fortinet | Cybersecurity | OVEEQ Saudi Arabia",

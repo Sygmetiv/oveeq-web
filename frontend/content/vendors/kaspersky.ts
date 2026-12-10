@@ -133,6 +133,36 @@ export const kaspersky: Vendor = {
     ],
     note: "Whatever is specified, Kaspersky follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Kaspersky.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Kaspersky projects?",
+        answer: "We choose the right tier, compare options across brands and document the design. We then roll it out in stages with minimal disruption, test it and support it afterwards.",
+      },
+      {
+        question: "How do we choose between the Kaspersky EDR tiers?",
+        answer: "Kaspersky Next comes in tiers called EDR Foundations, EDR Optimum and EDR Expert that grow with your team. We choose the tier from your team's skills and needs, and document why.",
+      },
+      {
+        question: "When do we need MDR or XDR instead of endpoint tools?",
+        answer: "XDR looks beyond the endpoint, for teams with their own analysts. MDR is monitoring and response delivered as a service, for teams that want expert help watching alerts. We match it to the people you have.",
+      },
+      {
+        question: "What do you look at before recommending Kaspersky?",
+        answer: "We review your devices, risks and existing controls before recommending anything. We then compare options across brands, so Kaspersky is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy tuning, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering Kaspersky?", title: "Talk to our team about Kaspersky in Saudi Arabia." },
   seo: {
     title: "Kaspersky | Cybersecurity | OVEEQ Saudi Arabia",

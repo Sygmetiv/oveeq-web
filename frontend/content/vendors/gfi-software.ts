@@ -124,6 +124,36 @@ export const gfiSoftware: Vendor = {
     ],
     note: "Whatever is specified, GFI follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about GFI Software.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for GFI Software projects?",
+        answer: "We map tools to your risks, compare options across brands and document the design. We then install, configure and migrate with minimal disruption, and support it afterwards.",
+      },
+      {
+        question: "Which GFI products do we need?",
+        answer: "GFI covers a firewall (KerioControl), patching and vulnerability scanning (LanGuard AI), email security (MailEssentials AI) and email archiving (Archiver AI). We map them to your risks and propose only what you need.",
+      },
+      {
+        question: "How is patching handled with LanGuard AI?",
+        answer: "LanGuard AI finds unpatched systems and known weaknesses across your network and applies updates in a controlled way. We set it up and document how updates are rolled out.",
+      },
+      {
+        question: "What do you look at before recommending GFI Software?",
+        answer: "We review your network, patch state and mail flow before recommending anything. We then compare options across brands, so GFI Software is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers patch cycles, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering GFI Software?", title: "Talk to our team about GFI in Saudi Arabia." },
   seo: {
     title: "GFI Software | Cybersecurity | OVEEQ Saudi Arabia",

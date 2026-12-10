@@ -124,6 +124,36 @@ export const beyondtrust: Vendor = {
     ],
     note: "Whatever is specified, BeyondTrust follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about BeyondTrust.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for BeyondTrust projects?",
+        answer: "We plan vaulting, access and privilege rules, compare options across brands and document the design. We roll it out in stages with minimal disruption to administrators, and support it afterwards.",
+      },
+      {
+        question: "Where do we start with privileged access?",
+        answer: "Common starting points are a vault for privileged credentials (Password Safe), recorded remote access for administrators and vendors (Privileged Remote Access), and removing local admin rights (Endpoint Privilege Management). We plan the order around your risks.",
+      },
+      {
+        question: "Will this slow our administrators down?",
+        answer: "We roll out in stages with minimal disruption to administrators, test each stage and document it. Endpoint privilege rules are designed so everyday users can keep doing their work.",
+      },
+      {
+        question: "What do you look at before recommending BeyondTrust?",
+        answer: "We find where privileged accounts and admin rights exist before recommending anything. We then compare options across brands, so BeyondTrust is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy reviews, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering BeyondTrust?", title: "Talk to our team about BeyondTrust in Saudi Arabia." },
   seo: {
     title: "BeyondTrust | Cybersecurity | OVEEQ Saudi Arabia",

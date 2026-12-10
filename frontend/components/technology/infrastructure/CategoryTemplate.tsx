@@ -4,6 +4,7 @@ import HowWeDeliver from "@/components/technology/shared/HowWeDeliver";
 import { noBreak } from "@/components/technology/shared/nobreak";
 import PillButton from "@/components/technology/shared/PillButton";
 import PillCta from "@/components/technology/shared/PillCta";
+import VendorFaq from "@/components/technology/shared/VendorFaq";
 import VendorGrid from "@/components/technology/shared/VendorGrid";
 import PillarBlock from "@/components/technology/shared/PillarBlock";
 import VendorThemeProvider from "@/components/technology/shared/VendorThemeProvider";
@@ -68,6 +69,7 @@ export default async function CategoryTemplate({ locale }: { locale: Locale }) {
         lead={category.process.body}
         steps={category.process.steps}
       />
+      <VendorFaq faq={getDictionary(locale).categoryFaq.infrastructure} aria={getDictionary(locale).faq.aria} />
       <PillCta
         href={`/${locale}/contact`}
         tag="Ready to get started?"

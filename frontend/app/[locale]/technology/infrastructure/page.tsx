@@ -8,6 +8,7 @@ import { categoryPath, getCategory } from "@/lib/technology";
 import "@/styles/pages/technology.css";
 import "@/styles/pages/technology-overrides.css";
 import "@/styles/pages/technology-shared.css";
+import "@/styles/pages/technology-faq.css";
 import "@/styles/pages/technology-infrastructure.css";
 
 const category = getCategory("infrastructure");

@@ -109,14 +109,13 @@ export function validateVendor(v: Vendor): Validation {
   }
   if (v.faq) {
     const n = v.faq.items.length;
-    if (n < 3 || n > 5) errors.push(at(`faq must have 3 to 5 items (has ${n})`));
+    if (n < 5 || n > 6) errors.push(at(`faq must have 5 to 6 items (has ${n})`));
     v.faq.items.forEach((q, i) => {
       req(q.question, `faq.items[${i}].question`);
       req(q.answer, `faq.items[${i}].answer`);
       max(q.question, 90, `faq.items[${i}].question`);
       max(q.answer, 320, `faq.items[${i}].answer`);
     });
-    if (v.faq.verified && v.category !== "software") warnings.push(at("faq.verified is only meaningful for Software"));
   }
   // art used more than once on one page is always a mistake
   const arts = [...(v.productFamilies ?? []).map((f) => f.image), ...(v.featuredPlatforms?.items ?? []).map((p) => p.image)].flatMap((m) => (m && "art" in m ? [m.art] : []));

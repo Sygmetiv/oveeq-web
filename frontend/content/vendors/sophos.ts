@@ -126,6 +126,36 @@ export const sophos: Vendor = {
     ],
     note: "Whatever is specified, Sophos follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Sophos.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Sophos projects?",
+        answer: "We map controls to your risks, compare options across brands and document the design. We then install, configure and migrate with minimal disruption, and support it afterwards.",
+      },
+      {
+        question: "Do we need MDR as well as endpoint protection?",
+        answer: "Sophos MDR has analysts monitor and respond around the clock, so a small IT team is not alone overnight. We help you decide whether your team needs that cover, based on its size and your risks.",
+      },
+      {
+        question: "Do the Sophos products work together?",
+        answer: "Sophos Firewall shares what it sees with the rest of your Sophos protection. We design the products as one set where that helps, and say so if a single product is enough.",
+      },
+      {
+        question: "What do you look at before recommending Sophos?",
+        answer: "We review your devices, sites and existing controls before recommending anything. We then compare options across brands, so Sophos is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy tuning, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering Sophos?", title: "Talk to our team about Sophos in Saudi Arabia." },
   seo: {
     title: "Sophos | Cybersecurity | OVEEQ Saudi Arabia",

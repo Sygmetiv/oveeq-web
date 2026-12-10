@@ -132,6 +132,36 @@ export const paloAltoNetworks: Vendor = {
     ],
     note: "Whatever is specified, Palo Alto Networks follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Palo Alto Networks.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Palo Alto Networks projects?",
+        answer: "We map controls to your risks, compare options across brands, then design, deploy and support the solution. We recommend Palo Alto Networks where it fits and say so when it does not.",
+      },
+      {
+        question: "Which Palo Alto Networks products do we actually need?",
+        answer: "The range covers network security, secure access, cloud security, detection and response, and security operations. We start from your risks and obligations and propose only the parts that address them.",
+      },
+      {
+        question: "How does a firewall or SASE migration work?",
+        answer: "We plan the migration, install and configure the new design, test it and document it before cut-over, aiming for minimal disruption. You see the plan before anything changes.",
+      },
+      {
+        question: "What do you look at before recommending Palo Alto Networks?",
+        answer: "We review your risks, assets and existing controls before recommending anything. We then compare options across brands, so Palo Alto Networks is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy tuning, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering Palo Alto Networks?", title: "Talk to our team about Palo Alto Networks in Saudi Arabia." },
   seo: {
     title: "Palo Alto Networks | Cybersecurity | OVEEQ Saudi Arabia",

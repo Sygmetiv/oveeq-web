@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { getCategory } from "@/lib/technology";
 import CyberCta from "./CyberCta";
 import CyberDeliver from "./CyberDeliver";
+import CyberFaq from "./CyberFaq";
 import CyberPillar from "./CyberPillar";
 import CyberVendorGrid from "./CyberVendorGrid";
 import ShieldScene from "./ShieldScene";
@@ -67,6 +68,7 @@ export default async function CategoryTemplate({ locale }: { locale: Locale }) {
           <CyberVendorGrid index={1} locale={locale} category={category} vendors={vendors} dict={dict} />
           <CyberPillar locale={locale} image={category.image} {...category.pillar} dict={dict} />
           {x && <CyberDeliver index={2} eyebrow={x.deliver.eyebrow} title={x.deliver.title} accent={x.deliver.accent} lead={category.process.body} steps={category.process.steps} />}
+          <CyberFaq index={x ? 3 : 2} faq={dict.categoryFaq.cybersecurity} aria={dict.faq.aria} />
         </div>
       </div>
       {x && <CyberCta href={`/${locale}/contact`} tag={x.cta.tag} title={x.cta.title} button={dict.cta.button} dict={dict} />}

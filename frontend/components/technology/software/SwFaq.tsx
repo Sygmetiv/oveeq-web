@@ -1,5 +1,6 @@
 import type { Dictionary } from "@/lib/content/dictionary";
 import type { Vendor } from "@/lib/content/types";
+import { faqJsonLd } from "../shared/faqJsonLd";
 import SwSectionHead from "./SwSectionHead";
 
 /**
@@ -7,13 +8,7 @@ import SwSectionHead from "./SwSectionHead";
  * FAQPage structured data is written only when the client has approved the answers (`faq.verified`).
  */
 export default function SwFaq({ id, faq, dict }: { id: string; faq: NonNullable<Vendor["faq"]>; dict: Dictionary }) {
-  const ld = faq.verified
-    ? JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faq.items.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.answer } })),
-      }).replace(/</g, "\\u003c")
-    : null;
+  const ld = faqJsonLd(faq);
   return (
     <section className="sw-sec sw-sec-tint" id={id} data-nav="light">
       <SwSectionHead icon="communication" eyebrow={faq.eyebrow} title={faq.headline} accent={faq.highlight} lead={faq.paragraph} />

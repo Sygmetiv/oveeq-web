@@ -283,6 +283,36 @@ export const dell: Vendor = {
     ],
     note: "Whatever is specified, Dell is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Dell.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Dell projects?",
+        answer: "We review your environment, workloads and growth plans, size and specify the right platform, then install, configure, migrate and test it with minimal disruption. We document it and support it with a local team.",
+      },
+      {
+        question: "How do we choose the right Dell storage?",
+        answer: "Our Dell storage work covers PowerStore and PowerScale for block, file and unstructured data. We size it to the capacity and performance your applications need, plan the migration and document why we recommend it.",
+      },
+      {
+        question: "Can you supply and deploy laptops, desktops and monitors too?",
+        answer: "Yes. We configure and image business laptops, desktops and monitors to your standard and deploy them to your users. We can also plan fleet refreshes with you.",
+      },
+      {
+        question: "Can you help with servers and data protection as well?",
+        answer: "Yes. We specify PowerEdge rack, tower and modular servers for virtualisation, databases and business applications, and backup and recovery appliances with recovery targets agreed up front and tested, documented restores.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, firmware and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering Dell?",
     title: "Talk to our Dell specialists in Saudi Arabia.",

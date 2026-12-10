@@ -1,0 +1,27 @@
+/* ================= FAQ (Infrastructure vendor and category pages): light oval cards, vendor-tinted when open ================= */
+:root:has(.pg-technology) .tx-faq-sec{background:var(--vendor-tint)}
+:root:has(.pg-technology) .tx-faq{position:relative;z-index:1;max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+:root:has(.pg-technology) .tx-faq-q{border-radius:var(--shape-card);background:#fff;box-shadow:0 10px 28px -20px color-mix(in oklch,var(--vendor-accent) 45%,rgba(4,6,15,0.5));transition:background .3s var(--tx-ease),box-shadow .3s var(--tx-ease),transform .3s var(--tx-ease)}
+:root:has(.pg-technology) .tx-faq-q[open]{background:color-mix(in srgb,var(--vendor-accent) 12%,#fff);box-shadow:0 18px 40px -18px color-mix(in oklch,var(--vendor-accent) 50%,transparent)}
+@media(hover:hover){:root:has(.pg-technology) .tx-faq-q:hover{transform:translateY(-2px)}}
+:root:has(.pg-technology) .tx-faq-sum{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-block:14px;padding-inline:28px 16px;border-radius:var(--shape-card);cursor:pointer;list-style:none;font-size:18px;font-weight:800;line-height:1.35;color:#04060f}
+:root:has(.pg-technology) .tx-faq-sum::-webkit-details-marker{display:none}
+:root:has(.pg-technology) .tx-faq-sum:focus-visible{outline:0;box-shadow:0 0 0 3px #fff,0 0 0 6px color-mix(in srgb,var(--vendor-accent) 70%,transparent)}
+:root:has(.pg-technology) .tx-faq-qt{min-width:0;overflow-wrap:anywhere}
+:root:has(.pg-technology) .tx-faq-icon{position:relative;flex:none;width:34px;height:34px;border-radius:var(--shape-icon);background:var(--vendor-tint);transition:background .3s var(--tx-ease)}
+:root:has(.pg-technology) .tx-faq-q[open] .tx-faq-icon{background:#fff}
+:root:has(.pg-technology) .tx-faq-icon::before,:root:has(.pg-technology) .tx-faq-icon::after{content:"";position:absolute;inset-inline:10px;top:16px;height:2px;border-radius:2px;background:var(--vendor-ink);transition:transform .25s var(--tx-ease)}
+:root:has(.pg-technology) .tx-faq-icon::after{transform:rotate(90deg)}
+:root:has(.pg-technology) .tx-faq-q[open] .tx-faq-icon::after{transform:rotate(0deg)}
+:root:has(.pg-technology) .tx-faq-a{margin:0;padding:0 28px 26px;max-width:66ch;font-size:16px;line-height:1.7;color:rgba(4,6,15,0.78);text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){
+  @supports (interpolate-size:allow-keywords){
+    :root:has(.pg-technology){interpolate-size:allow-keywords}
+    :root:has(.pg-technology) .tx-faq-q::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--tx-ease),content-visibility .3s allow-discrete}
+    :root:has(.pg-technology) .tx-faq-q[open]::details-content{block-size:auto}
+  }
+}
+@media(max-width:639px){
+  :root:has(.pg-technology) .tx-faq-sum{padding-inline:20px 12px;font-size:16px}
+  :root:has(.pg-technology) .tx-faq-a{padding:0 20px 22px}
+}

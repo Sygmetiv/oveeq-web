@@ -253,6 +253,36 @@ export const cisco: Vendor = {
     ],
     note: "Whatever is specified, Cisco is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Cisco.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Cisco projects?",
+        answer: "We assess your sites, users and security needs, specify the switching, wireless and security design, install and configure it, and support it afterwards. We recommend Cisco where it fits and tell you when another brand would serve you better.",
+      },
+      {
+        question: "How do we choose between Catalyst and Meraki?",
+        answer: "Both are part of our Cisco work. We compare them against your sites, your team and how you want to run the network, then document why we recommend one over the other.",
+      },
+      {
+        question: "What should we prepare before a network project?",
+        answer: "A list of your sites, user numbers and any equipment you plan to keep helps most. We review traffic and security needs during the assessment, so you do not need a finished design in advance.",
+      },
+      {
+        question: "Can you cover wireless and collaboration as well as switching?",
+        answer: "Yes. Our Cisco work covers switching and routing, wireless, network security, identity and access, and collaboration with Webex. We scope only the parts your environment needs.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, software and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering Cisco?",
     title: "Talk to our Cisco specialists in Saudi Arabia.",

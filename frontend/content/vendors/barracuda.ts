@@ -132,6 +132,36 @@ export const barracuda: Vendor = {
     ],
     note: "Whatever is specified, Barracuda follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Barracuda.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Barracuda projects?",
+        answer: "We map controls to your risks, compare options across brands and document the design. We then install, configure and migrate with minimal disruption, and support it afterwards.",
+      },
+      {
+        question: "Which Barracuda area should we start with?",
+        answer: "We work across email, data, network and application protection, and managed XDR. We map them to your risks and start with the area that closes your biggest gap.",
+      },
+      {
+        question: "Can Barracuda back up cloud mailboxes and files?",
+        answer: "Barracuda Data Protection covers on-site systems as well as cloud mailboxes and files, so a loss or an attack is recoverable. We confirm what you need covered during the assessment.",
+      },
+      {
+        question: "What do you look at before recommending Barracuda?",
+        answer: "We review your mail, edges, applications and data before recommending anything. We then compare options across brands, so Barracuda is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy tuning, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering Barracuda?", title: "Talk to our team about Barracuda in Saudi Arabia." },
   seo: {
     title: "Barracuda | Cybersecurity | OVEEQ Saudi Arabia",

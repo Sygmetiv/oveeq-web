@@ -239,6 +239,36 @@ export const synology: Vendor = {
     ],
     note: "Whatever is specified, Synology is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Synology.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Synology projects?",
+        answer: "We size the storage and backup design to your data and growth, then install, configure and migrate data with minimal disruption. We document the result and support it with a local team.",
+      },
+      {
+        question: "How do we choose between Synology NAS series?",
+        answer: "Synology covers entry-level to all-flash enterprise systems. We size against your data, your growth and the workloads you run, then recommend the series that fits rather than the biggest one.",
+      },
+      {
+        question: "Can one Synology system handle backup and camera recording?",
+        answer: "Synology offers Active Backup for Business for PCs, servers and virtual machines, and Surveillance Station for IP cameras. We check capacity for each job before we put them on the same system.",
+      },
+      {
+        question: "What do you look at before recommending Synology?",
+        answer: "We review your data, users, backup needs and retention requirements before recommending anything. We then compare options across brands, so Synology is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, updates and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering Synology?",
     title: "Talk to our Synology specialists in Saudi Arabia.",

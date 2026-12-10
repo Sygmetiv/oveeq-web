@@ -16,13 +16,14 @@ import VendorIntro from "./VendorIntro";
 import VendorLogo from "./VendorLogo";
 import VendorPager from "./VendorPager";
 import VendorProcess from "./VendorProcess";
+import VendorFaq from "./VendorFaq";
 import VendorProducts from "./VendorProducts";
 import { VendorFamilies, VendorOverview, VendorWhy } from "./VendorSections";
 import VendorThemeProvider from "./VendorThemeProvider";
 
 /**
  * Vendor page: renders one Vendor object (lib/content/types.ts), nothing else. Fixed section order:
- * hero → intro → product families → why us → how we work → featured platforms → cta → previous / next.
+ * hero → intro → product families → why us → how we work → featured platforms → FAQ → cta → previous / next.
  * A section renders only if its data exists. Sections a vendor has no data for fall back to the generic versions
  * (temporary, until every vendor has full content).
  */
@@ -90,6 +91,7 @@ export default function VendorPage({
         />
       )}
       {vendor.featuredPlatforms && <VendorProducts platforms={vendor.featuredPlatforms} locale={locale} dict={dict} />}
+      {vendor.faq && <VendorFaq faq={{ eyebrow: vendor.faq.eyebrow, title: vendor.faq.headline, accent: vendor.faq.highlight, lead: vendor.faq.paragraph, items: vendor.faq.items, verified: vendor.faq.verified }} aria={dict.faq.aria} />}
       <PillCta
         href={`/${locale}/contact`}
         tag={vendor.cta?.tag ?? format(dict.cta.defaultTag, { vendor: vendor.name })}

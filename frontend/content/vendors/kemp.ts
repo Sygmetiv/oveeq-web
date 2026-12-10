@@ -240,6 +240,36 @@ export const kemp: Vendor = {
     ],
     note: "Whatever is specified, KEMP is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about KEMP.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for KEMP projects?",
+        answer: "We size the load balancing design to your applications, install and configure LoadMaster, and manage the cut-over with minimal disruption. We document it and support it afterwards.",
+      },
+      {
+        question: "Do we need the firewall or global load balancing too?",
+        answer: "Only if your design calls for it. The web application firewall adds OWASP-based protection per service, and GEO sends users to the best site and keeps services running if one location fails. We check which applications need either.",
+      },
+      {
+        question: "Can KEMP run as hardware, virtual or in the cloud?",
+        answer: "Yes. KEMP can run as hardware, as a virtual machine or in the cloud. We match the option to your environment and explain the trade-offs in plain language.",
+      },
+      {
+        question: "What do you look at before recommending KEMP?",
+        answer: "We review your applications, traffic, availability needs and security requirements before recommending anything. We then compare options across brands, so KEMP is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, software and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering KEMP?",
     title: "Talk to our KEMP specialists in Saudi Arabia.",

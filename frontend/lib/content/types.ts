@@ -169,7 +169,7 @@ export type Vendor = VendorSummary & {
   /** Cybersecurity only: 3 to 4 common threats, the control that helps address each, and one plain sentence */
   threatMap?: SectionText & { items: { threat: string; control: string; text: string }[] };
   /**
-   * Software only: 3 to 4 general questions. Answers stay plain (what we help with, how a review or migration works):
+   * All categories (optional outside Software): 5 to 6 general questions. Answers stay plain (what we help with, how a review or migration works):
    * no promises, prices or timelines. JSON-LD (FAQPage) is only written when `verified` is true, i.e. the client approved every answer.
    */
   faq?: SectionText & { items: { question: string; answer: string }[]; verified: boolean };

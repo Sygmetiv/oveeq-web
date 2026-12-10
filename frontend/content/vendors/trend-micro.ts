@@ -132,6 +132,36 @@ export const trendMicro: Vendor = {
     ],
     note: "Whatever is specified, Trend Micro follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Trend Micro.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Trend Micro projects?",
+        answer: "We choose which layers to cover first, compare options across brands and document the design. We then roll it out in stages with minimal disruption, test it and support it afterwards.",
+      },
+      {
+        question: "Which Trend Micro layers should we cover first?",
+        answer: "The range covers endpoints and workloads, email and collaboration, cloud, network and security operations. We start from your risks and cover the layers that close your biggest gaps first.",
+      },
+      {
+        question: "Does Trend Micro protect Microsoft 365 or Google Workspace?",
+        answer: "Email and Collaboration Security protects mailboxes and shared workspaces against phishing, impersonation and malware, and covers Microsoft 365 and Google Workspace. We confirm your setup during the assessment.",
+      },
+      {
+        question: "What do you look at before recommending Trend Micro?",
+        answer: "We review your devices, servers, mail and cloud use before recommending anything. We then compare options across brands, so Trend Micro is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy tuning, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering Trend Micro?", title: "Talk to our team about Trend Micro in Saudi Arabia." },
   seo: {
     title: "Trend Micro | Cybersecurity | OVEEQ Saudi Arabia",

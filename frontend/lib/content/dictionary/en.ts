@@ -28,7 +28,7 @@ export const en = {
     lifecycle: { aria: "Security lifecycle: assess, design, deploy, monitor and support" },
     platforms: { placeholder: "Placeholder" },
     /** Console chrome: short section names for the side rail, status captions, closing alert strip */
-    rail: { aria: "Page sections", coverage: "Coverage", capabilities: "Capabilities", threats: "Threat map", why: "Why OVEEQ", lifecycle: "Lifecycle", platforms: "Platforms", vendors: "Vendors", overview: "Overview", deliver: "Delivery" },
+    rail: { aria: "Page sections", coverage: "Coverage", capabilities: "Capabilities", threats: "Threat map", why: "Why OVEEQ", lifecycle: "Lifecycle", platforms: "Platforms", faq: "FAQ", vendors: "Vendors", overview: "Overview", deliver: "Delivery" },
     hud: { status: "System status" },
     status: { active: "Active" },
     alert: { status: "Ready to assess your environment" },
@@ -139,6 +139,52 @@ export const en = {
   },
   pager: { previous: "← Previous", all: "All vendors", next: "Next →", aria: "More {category} vendors" },
   card: { explore: "Explore" },
+  faq: { aria: "Frequently asked questions" },
+  /** Short general FAQ at the foot of each category page. The Arabic dictionary reuses these until it is translated; a category with no items shows no FAQ. */
+  categoryFaq: {
+    infrastructure: {
+      eyebrow: "Questions",
+      title: "Common questions",
+      accent: "about infrastructure.",
+      lead: "Short answers to what people usually ask first.",
+      items: [
+        { question: "How do you stay vendor-independent?", answer: "We are not tied to one brand. We start from your requirement, compare the options that fit and recommend one, including keeping what you already run when that is the better choice." },
+        { question: "How do you choose a vendor for a requirement?", answer: "We look at the workload, the size, how it fits your current environment and who will support it. We explain the trade-offs in plain language so the decision stays yours." },
+        { question: "Can you work with equipment we already have?", answer: "Yes. We review what is installed, what is still supported and what it connects to, then plan around it. Replacing everything is never the starting assumption." },
+        // TODO(client): confirm support scope and hours before this goes live
+        { question: "What does support cover after go-live?", answer: "We document and hand over what we deploy, and stay available for monitoring, firmware and lifecycle questions. The exact scope is agreed with you before the project starts." },
+        { question: "Can one team look after the whole project?", answer: "Yes. Specification, deployment and ongoing support come from one team, so nothing falls between suppliers. Where several brands are involved, we document how they fit together." },
+      ],
+    },
+    cybersecurity: {
+      eyebrow: "Questions",
+      title: "Common questions",
+      accent: "about security.",
+      lead: "Short answers to what people usually ask first.",
+      items: [
+        { question: "How do you stay vendor-independent?", answer: "We are not tied to one security brand. We recommend what fits your environment and your team, and we say so when a tool you already own does the job." },
+        { question: "How do you decide which controls we need?", answer: "We start from your risks and obligations, then choose the controls that address them, rather than selling a fixed stack. You see the reasoning for each recommendation." },
+        { question: "Can you work with security tools we already own?", answer: "Yes. We review what is deployed and how well it is used, then build on it. We only propose a replacement where there is a clear gap." },
+        // TODO(client): confirm support scope and hours before this goes live
+        { question: "What does support cover after go-live?", answer: "We document and hand over what we deploy and stay available for tuning, updates and questions. The exact scope is agreed with you before the project starts." },
+        { question: "Can one team look after the whole project?", answer: "Yes. Assessment, deployment and ongoing support come from one team, so nothing falls between suppliers. Where several security tools are involved, we document how they fit together." },
+      ],
+    },
+    software: {
+      eyebrow: "Questions",
+      title: "Common questions",
+      accent: "about software.",
+      lead: "Short answers to what people usually ask first.",
+      items: [
+        { question: "How do you stay vendor-independent?", answer: "We are not tied to one software brand. We recommend the platform that fits how your people work, and we say so when what you already use is the right answer." },
+        { question: "Can you review what we already license?", answer: "Yes. We look at what you own, how it is used and what you plan next, then explain the options in plain language. A review does not commit you to anything." },
+        { question: "Can you help us move from one platform to another?", answer: "Yes. We plan the move, test it with a small group first and document the steps before cut-over. Where staying put is better, we tell you." },
+        // TODO(client): confirm support scope and hours before this goes live
+        { question: "What happens after the move or purchase?", answer: "We hand over documentation and stay available for renewals, adoption and questions. The exact scope is agreed with you before the project starts." },
+        { question: "Can one team look after licensing, migration and support?", answer: "Yes. Licensing review, migration and ongoing support come from one team, so nothing falls between suppliers. Where several platforms are involved, we document how they fit together." },
+      ],
+    },
+  },
   cta: { button: "Talk to us", defaultTag: "Considering {vendor}?", defaultTitle: "Tell us about your environment and we will tell you honestly if it fits." },
 };
 

@@ -241,6 +241,36 @@ export const panduit: Vendor = {
     ],
     note: "Whatever is specified, Panduit is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Panduit.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Panduit projects?",
+        answer: "We specify the cabling, cabinet and pathway design, install and label it, test every link and document it at handover. The work is planned with your racks and equipment, not in isolation.",
+      },
+      {
+        question: "How do we choose between copper and fibre?",
+        answer: "We choose by the speeds you need today and later. Panduit offers Cat 6A copper and fibre systems, including a Base-16 fibre system. We specify the right mix for your building or data centre and document it.",
+      },
+      {
+        question: "Do you test the cabling after installation?",
+        answer: "Yes. Every link is tested and documented at handover, so you receive a record of what was installed and how it performed.",
+      },
+      {
+        question: "What do you look at before recommending Panduit?",
+        answer: "We survey your rooms, cabinets, existing cabling and growth plans before recommending anything. We then compare options across brands, so Panduit is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers handover, change support and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering Panduit?",
     title: "Talk to our Panduit specialists in Saudi Arabia.",

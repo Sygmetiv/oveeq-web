@@ -131,6 +131,36 @@ export const linkshadow: Vendor = {
     ],
     note: "Whatever is specified, LinkShadow follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about LinkShadow.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for LinkShadow projects?",
+        answer: "We plan where to place sensors, compare options across brands and document the design. We then install and tune with minimal disruption, test it and support it afterwards.",
+      },
+      {
+        question: "What does LinkShadow help us detect?",
+        answer: "It analyses network traffic for suspicious behaviour and movement between systems, detects attacks that use legitimate accounts, and builds baselines of normal activity so unusual behaviour stands out.",
+      },
+      {
+        question: "Where do the sensors go, and does it disrupt the network?",
+        answer: "We plan sensor placement during the design, then install and tune them with minimal disruption. The result is tested and documented before handover.",
+      },
+      {
+        question: "What do you look at before recommending LinkShadow?",
+        answer: "We review your network, identities and existing controls before recommending anything. We then compare options across brands, so LinkShadow is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers detection tuning, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering LinkShadow?", title: "Talk to our team about LinkShadow in Saudi Arabia." },
   seo: {
     title: "LinkShadow | Cybersecurity | OVEEQ Saudi Arabia",

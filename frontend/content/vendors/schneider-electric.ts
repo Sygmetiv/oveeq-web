@@ -242,6 +242,36 @@ export const schneiderElectric: Vendor = {
     ],
     note: "Whatever is specified, Schneider Electric is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Schneider Electric.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Schneider Electric projects?",
+        answer: "We size the power and rack design, install and configure it, and manage the cut-over with minimal disruption. We document it and, where it is part of the agreed service, support it afterwards.",
+      },
+      {
+        question: "How do we size a UPS?",
+        answer: "We size it to your load and the runtime you need, from a single rack with Smart-UPS to a full data centre with Galaxy UPS. We confirm both figures during the assessment before recommending a model.",
+      },
+      {
+        question: "Can we monitor power and rack equipment from one place?",
+        answer: "EcoStruxure IT shows the state of your power and rack equipment in one place and gives alerts before small problems become outages. We set it up and document how your team uses it.",
+      },
+      {
+        question: "What do you look at before recommending Schneider Electric?",
+        answer: "We review your equipment, load, runtime needs and room conditions before recommending anything. We then compare options across brands, so Schneider Electric is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, maintenance and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering Schneider Electric?",
     title: "Talk to our Schneider Electric specialists in Saudi Arabia.",

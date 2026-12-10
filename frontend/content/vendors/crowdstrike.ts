@@ -132,6 +132,36 @@ export const crowdstrike: Vendor = {
     ],
     note: "Whatever is specified, CrowdStrike follows the same lifecycle we apply to every security platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about CrowdStrike.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for CrowdStrike projects?",
+        answer: "We plan policies and rollout waves, roll out the agent in stages, test each stage and document the design. We recommend CrowdStrike where it fits your team and risks.",
+      },
+      {
+        question: "Do we need Falcon Complete, or can we run Falcon ourselves?",
+        answer: "Falcon Complete is round-the-clock monitoring and response delivered as a service, for teams that cannot staff a full security operations room. If you have analysts, Falcon Insight XDR gives them detection and response tools. We help you choose.",
+      },
+      {
+        question: "How is the agent rolled out without disrupting users?",
+        answer: "We roll the agent out in stages after planning policies and rollout waves, so disruption stays minimal. Each stage is tested and documented before the next one starts.",
+      },
+      {
+        question: "What do you look at before recommending CrowdStrike?",
+        answer: "We review your devices, risks and existing controls before recommending anything. We then compare options across brands, so CrowdStrike is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers policy tuning, updates and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: { tag: "Considering CrowdStrike?", title: "Talk to our team about CrowdStrike in Saudi Arabia." },
   seo: {
     title: "CrowdStrike | Cybersecurity | OVEEQ Saudi Arabia",

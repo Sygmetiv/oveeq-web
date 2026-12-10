@@ -10,6 +10,7 @@ import type { VendorArtKey } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import { getCategory } from "@/lib/technology";
 import SoftwareTour from "./SoftwareTour";
+import SwFaq from "./SwFaq";
 import SwCta from "./SwCta";
 import SwRoadmap from "./SwRoadmap";
 import SwSectionHead from "./SwSectionHead";
@@ -97,6 +98,11 @@ export default async function CategoryTemplate({ locale }: { locale: Locale }) {
             paragraph: category.process.body,
             steps: category.process.steps.map((s, i) => ({ number: i + 1, title: s.name, text: s.desc })),
           }}
+        />
+        <SwFaq
+          id="sw-faq"
+          dict={dict}
+          faq={{ eyebrow: dict.categoryFaq.software.eyebrow, headline: dict.categoryFaq.software.title, highlight: dict.categoryFaq.software.accent, paragraph: dict.categoryFaq.software.lead, items: dict.categoryFaq.software.items, verified: false }}
         />
       </div>
       <SwCta href={`/${locale}/contact`} tag={sw.category.ctaTag} title={sw.category.ctaTitle} button={dict.cta.button} dict={dict} />

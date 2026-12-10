@@ -241,6 +241,36 @@ export const radware: Vendor = {
     ],
     note: "Whatever is specified, Radware is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about Radware.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for Radware projects?",
+        answer: "We size the delivery and protection design, install and configure it, and manage the cut-over with minimal disruption. We document it and support it afterwards.",
+      },
+      {
+        question: "What is the difference between delivery and DDoS protection?",
+        answer: "Application delivery, with Alteon, spreads traffic across your servers so services stay fast and available. DDoS protection defends against attacks that try to knock services offline. Some designs need both, and we size each part.",
+      },
+      {
+        question: "Can you protect our web applications and APIs too?",
+        answer: "Radware's Cloud WAF and API Security protect web applications and APIs from common attacks. We tune the web application firewall to your services as part of the project.",
+      },
+      {
+        question: "What do you look at before recommending Radware?",
+        answer: "We review your applications, traffic, availability needs and attack exposure before recommending anything. We then compare options across brands, so Radware is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, software and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering Radware?",
     title: "Talk to our Radware specialists in Saudi Arabia.",

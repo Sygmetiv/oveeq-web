@@ -243,6 +243,36 @@ export const hpeAruba: Vendor = {
     ],
     note: "Whatever is specified, HPE / Aruba is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about HPE / Aruba.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for HPE / Aruba projects?",
+        answer: "We review your sites, users and traffic, size the switching, wireless and access design, deploy it and support it. We propose HPE / Aruba where it fits and compare it with other brands first.",
+      },
+      {
+        question: "Do we need ClearPass as well as switches and Wi-Fi?",
+        answer: "Not always. Network access control decides which users and devices get on the network, for staff, guests and IoT. We check whether you need that policy layer or whether switching and Wi-Fi alone cover your design.",
+      },
+      {
+        question: "Can wired and wireless be managed from one place?",
+        answer: "HPE Aruba Central is the management option in our HPE / Aruba work, covering wired and wireless networks across every site. We confirm during the assessment whether central management suits your team.",
+      },
+      {
+        question: "What do you look at before recommending HPE / Aruba?",
+        answer: "We review your sites, users, devices and security needs before recommending anything. We then compare options across brands, so HPE / Aruba is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, software and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering HPE / Aruba?",
     title: "Talk to our HPE / Aruba specialists in Saudi Arabia.",

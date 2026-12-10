@@ -241,6 +241,36 @@ export const f5: Vendor = {
     ],
     note: "Whatever is specified, F5 is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about F5.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for F5 projects?",
+        answer: "We size the delivery and security design, install and configure it, and manage the cut-over with minimal disruption. We document it and support it afterwards.",
+      },
+      {
+        question: "When do we choose BIG-IP and when NGINX?",
+        answer: "BIG-IP manages and balances application traffic in the data centre or the cloud. NGINX is lightweight load balancing, reverse proxy and API gateway for modern and containerised applications. We choose against how your applications are built.",
+      },
+      {
+        question: "Can F5 cover applications across data centres and clouds?",
+        answer: "F5 Distributed Cloud Services delivers and secures applications across data centres and public clouds with one consistent approach. We check whether you need it or whether a single site is enough.",
+      },
+      {
+        question: "What do you look at before recommending F5?",
+        answer: "We review your applications, traffic, hosting model and security needs before recommending anything. We then compare options across brands, so F5 is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, software and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering F5?",
     title: "Talk to our F5 specialists in Saudi Arabia.",

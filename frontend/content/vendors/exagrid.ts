@@ -241,6 +241,36 @@ export const exagrid: Vendor = {
     ],
     note: "Whatever is specified, ExaGrid is documented, tested and handed over with the same process we apply to every platform.",
   },
+  // TODO(client): confirm the OVEEQ service terms assumed in these answers (assessment, rollout, support after go-live) and approve the copy
+  faq: {
+    eyebrow: "Questions",
+    headline: "Common questions",
+    highlight: "about ExaGrid.",
+    paragraph: "Plain answers to what customers usually ask first. Ask us if yours is not here.",
+    items: [
+      {
+        question: "What does OVEEQ do for ExaGrid projects?",
+        answer: "We size the backup storage design to your backup data, install and configure it, and change backup jobs where needed with minimal disruption. We document it and support it afterwards.",
+      },
+      {
+        question: "Do we have to change our backup software?",
+        answer: "No. ExaGrid works alongside backup applications such as Veeam, Commvault, Rubrik and Cohesity, so you can keep your processes and change the storage underneath. We confirm your exact software during the assessment.",
+      },
+      {
+        question: "How does ExaGrid help after a ransomware attack?",
+        answer: "It keeps a repository off the network with delayed deletes, so backup data can be recovered after an attack. Retention Time-Lock is the feature behind this, and we build it into your backup plan.",
+      },
+      {
+        question: "What do you look at before recommending ExaGrid?",
+        answer: "We review your data, backup windows, retention rules and recovery targets before recommending anything. We then compare options across brands, so ExaGrid is recommended only where it fits.",
+      },
+      {
+        question: "What does support look like after go-live?",
+        answer: "Support covers monitoring, software and lifecycle management, and a local team that answers when you call. The exact scope is agreed with you before the project starts.",
+      },
+    ],
+    verified: false,
+  },
   cta: {
     tag: "Considering ExaGrid?",
     title: "Talk to our ExaGrid specialists in Saudi Arabia.",
