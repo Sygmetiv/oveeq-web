@@ -849,7 +849,7 @@
     aspect-ratio: 4 / 3;
     max-height: 190px;
     padding: 12px;
-    background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, rgba(228, 240, 255, 0.84) 62%, rgba(200, 224, 255, 0.72) 100%);
+    background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.92) 0%, color-mix(in srgb, var(--art-tint, #e4f0ff) 84%, transparent) 62%, color-mix(in srgb, var(--art-soft, #c8e0ff) 72%, transparent) 100%);
     border-radius: var(--shape-card);
     svg,
     img {
@@ -863,7 +863,7 @@
     width: 56%;
     aspect-ratio: 1;
     border-radius: var(--shape-icon);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--vendor-glow) 38%, #fff), color-mix(in srgb, var(--vendor-accent) 24%, #cfe3ff));
+    background: linear-gradient(160deg, color-mix(in srgb, var(--vendor-glow) 38%, #fff), color-mix(in srgb, var(--vendor-accent) 24%, var(--art-soft, #cfe3ff)));
   }
   .cv-ctl-body {
     min-width: 0;

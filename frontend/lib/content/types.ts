@@ -66,6 +66,8 @@ export type ThemeInput = {
   btnFrom?: string;
   btnTo?: string;
   onAccent?: string;
+  /** Optional: colour of the small accent dots in the illustrations. Derived (hue-rotated) when absent; set only if the derived one looks wrong. */
+  artAccent?: string;
   /** Hero glow opacity in % */
   glowStrength?: number;
 };
@@ -82,7 +84,22 @@ export type VendorTheme = {
   btnFrom: string;
   btnTo: string;
   onAccent: string;
+  /** Illustration palette derived from the brand colour (see deriveTheme) */
+  art?: ArtPalette;
   glowStrength?: number;
+};
+
+export type ArtPalette = {
+  main: string;
+  mainHi: string;
+  deep: string;
+  soft: string;
+  tint: string;
+  accent: string;
+  /** Lighter variants for art on dark backgrounds */
+  mainDark: string;
+  deepDark: string;
+  accentDark: string;
 };
 
 export type VendorLogo = {

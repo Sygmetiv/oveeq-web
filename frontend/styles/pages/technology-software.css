@@ -1022,13 +1022,13 @@
     align-items: center;
     justify-content: space-between;
     gap: clamp(20px, 4vw, 48px);
-    padding: clamp(28px, 4.5vw, 56px);
-    border-radius: var(--shape-card-lg);
+    padding: clamp(28px, 4.5vw, 56px) clamp(36px, 6vw, 88px);
+    border-radius: var(--shape-pill);
     border: 1px solid color-mix(in srgb, var(--vendor-accent) 22%, #fff);
     background:
       radial-gradient(ellipse 50% 90% at 100% 0%, color-mix(in srgb, var(--vendor-accent) 24%, transparent), transparent 70%),
       radial-gradient(ellipse 40% 80% at 0% 100%, color-mix(in srgb, var(--vendor-accent-light) 20%, transparent), transparent 70%),
-      var(--sw-grid), #f4f8ff;
+      var(--sw-grid), color-mix(in srgb, var(--vendor-accent) 5%, #fff);
     box-shadow: var(--sw-shadow);
     .tx-btn {
       flex: none;

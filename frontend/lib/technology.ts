@@ -16,6 +16,7 @@ import { categoryPath, quoteHref, vendorPath } from "@/lib/content/links";
 export { categoryPath, quoteHref, vendorPath };
 import { CATEGORY_LIST } from "@/content/categories";
 export type { Category, CategorySlug, Item, Step };
+import type { ArtPalette } from "@/lib/content/types";
 
 /**
  * Per-vendor colour tokens. Blended with the OVEEQ gradient by CSS variables
@@ -42,6 +43,8 @@ export type VendorTheme = {
   btnTo: string;
   /** Button label colour chosen by contrast */
   onAccent: string;
+  /** Illustration palette derived from the brand colour (lib/content/theme.ts deriveArt) */
+  art?: ArtPalette;
   /** Hero glow opacity in % (default 20). Lower for red/orange brands so the page never reads as an alert screen */
   glowStrength?: number;
 };

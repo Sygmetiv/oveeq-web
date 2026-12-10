@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { VendorTheme } from "@/lib/technology";
+import { deriveArt } from "@/lib/content/theme";
 
 /**
  * Exposes a vendor's colour tokens as CSS variables for everything inside it.
@@ -7,6 +8,7 @@ import type { VendorTheme } from "@/lib/technology";
  * OVEEQ defaults defined in styles/pages/technology-shared.css.
  */
 export function themeStyle(theme: VendorTheme): CSSProperties {
+  const art = theme.art ?? deriveArt(theme.accent);
   return {
     "--vendor-accent": theme.accent,
     "--vendor-accent-light": theme.accentLight,
@@ -19,6 +21,15 @@ export function themeStyle(theme: VendorTheme): CSSProperties {
     "--vendor-glow": theme.glow,
     "--vendor-ink": theme.ink,
     "--vendor-ink-dark": theme.inkOnDark,
+    "--art-main": art.main,
+    "--art-main-hi": art.mainHi,
+    "--art-deep": art.deep,
+    "--art-soft": art.soft,
+    "--art-tint": art.tint,
+    "--art-accent": art.accent,
+    "--art-main-dark": art.mainDark,
+    "--art-deep-dark": art.deepDark,
+    "--art-accent-dark": art.accentDark,
   } as CSSProperties;
 }
 
