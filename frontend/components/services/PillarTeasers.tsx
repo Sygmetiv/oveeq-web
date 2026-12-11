@@ -7,7 +7,7 @@ import type { Locale } from "@/lib/i18n";
 
 /**
  * The three pillar teaser cards on the /services hub. Each keeps the id the old long sections had (#hardware, #professional, #digital)
- * and is drawn in its pillar's own visual identity (spec sheet, playbook, connected platform). Text comes from the pillar data.
+ * and is drawn in its pillar's own visual identity (showroom, journey, product). Text comes from the pillar data.
  */
 export default function PillarTeasers({ locale, pillars, services }: { locale: Locale; pillars: ServicePillar[]; services: Service[] }) {
   const t = getDictionary(locale).services.hub;

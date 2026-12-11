@@ -1,4 +1,5 @@
 import ContactForm from "@/components/contact/ContactForm";
+import { CONTACT } from "@/lib/site";
 
 export default function ContactMainSection() {
   return (
@@ -84,7 +85,7 @@ export default function ContactMainSection() {
             </div>
             <div className="social-row" style={{ marginTop: "16px" }}>
               <a
-                href="https://wa.me/966533316156"
+                href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener"
                 className="social-pill whatsapp"

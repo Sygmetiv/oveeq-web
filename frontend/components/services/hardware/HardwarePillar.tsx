@@ -1,24 +1,29 @@
-import { quoteHref } from "@/lib/content/links";
+import Link from "next/link";
+import ServiceArt from "@/components/services/ServiceArt";
+import { getDictionary } from "@/lib/content/dictionary";
+import { quoteHref, servicePath } from "@/lib/content/links";
 import type { HardwarePillarBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
-import { getDictionary } from "@/lib/content/dictionary";
 import ServiceHero from "../shared/ServiceHero";
 import { SvCta, SvHead } from "../shared/Shell";
 import VendorTiles from "../shared/VendorTiles";
 import { getVendorTiles } from "../shared/vendors";
-import HwRack from "./HwRack";
-import HwSlots from "./HwSlots";
+import HwSteps from "./HwSteps";
+
+const Arrow = () => (
+  <svg className="sv-btn-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
 
 /**
- * Hardware & Infrastructure pillar page, "engineering spec sheet":
- * hero → rack elevation index → specify, source, supply → from requirement to rack → technology we work with → closing call to action.
- * All text comes from the pillar object (content/services/pillars.ts); the vendor logos come from the content provider.
+ * Hardware & Infrastructure pillar page, "showroom" (light):
+ * hero → the six services as oval cards → what we specify, source and supply (three panels) → delivery path on a navy band →
+ * technology brands as soft tiles → closing banner. All text comes from the pillar object (content/services/pillars.ts).
  */
 export default async function HardwarePillar({ locale, pillar, services }: { locale: Locale; pillar: ServicePillar; services: Service[] }) {
   const b = pillar.blocks as HardwarePillarBlocks;
   const t = getDictionary(locale).services;
   const vendors = await getVendorTiles(pillar.relatedVendors, locale);
-  const total = 4;
+  const items = b.rackIndex.bays.flatMap((x) => services.find((s) => s.slug === x.serviceSlug) ?? []);
   return (
     <>
       <ServiceHero
@@ -26,38 +31,49 @@ export default async function HardwarePillar({ locale, pillar, services }: { loc
         hero={pillar.hero}
         art={pillar.art}
         primary={{ href: quoteHref(locale, pillar.name), label: pillar.hubCta }}
-        secondary={{ href: "#rack", label: t.hero.viewServices }}
+        secondary={{ href: "#services", label: t.hero.viewServices }}
       />
-      <section className="sv-section hw-sec" id="rack" aria-labelledby="hw-rack-title">
+      <section className="sv-section hw-sec hw-sec-tint" id="services" aria-labelledby="hw-rack-title" data-nav="light">
         <div className="sv-wrap">
-          <SvHead template="hardware" locale={locale} label={b.rackIndex.label} title={b.rackIndex.title} paragraph={b.rackIndex.paragraph} index={1} total={total} id="hw-rack-title" />
-          <HwRack locale={locale} bays={b.rackIndex.bays} services={services} />
+          <SvHead label={b.rackIndex.label} title={b.rackIndex.title} paragraph={b.rackIndex.paragraph} id="hw-rack-title" />
+          <ul className="hw-cards" aria-label={t.hw.indexAria}>
+            {items.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/${locale}${servicePath(s)}`} className="hw-card">
+                  <span className="hw-card-art"><ServiceArt name={s.art} /></span>
+                  <span className="hw-card-name">{s.name}</span>
+                  <span className="hw-card-text">{s.summary}</span>
+                  <span className="hw-card-go">{t.hw.viewSpec}<Arrow /></span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-      <section className="sv-section hw-sec hw-sec-alt" id="supply" aria-labelledby="hw-supply-title">
+      <section className="sv-section hw-sec" id="supply" aria-labelledby="hw-supply-title" data-nav="light">
         <div className="sv-wrap">
-          <SvHead template="hardware" locale={locale} label={b.specify.label} title={b.specify.title} paragraph={b.specify.paragraph} index={2} total={total} id="hw-supply-title" />
-          <ol className="hw-cols">
+          <SvHead label={b.specify.label} title={b.specify.title} paragraph={b.specify.paragraph} id="hw-supply-title" />
+          <ol className="hw-panels">
             {b.specify.columns.map((c, i) => (
-              <li className="hw-col" key={c.title}>
-                <span className="hw-col-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="hw-col-title">{c.title}</h3>
-                <p className="hw-col-text">{c.text}</p>
+              <li className="hw-panel" key={c.title}>
+                <span className="hw-panel-no" aria-hidden="true">{i + 1}</span>
+                <h3 className="hw-panel-title">{c.title}</h3>
+                <p className="hw-panel-text">{c.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
-      <section className="sv-section hw-sec" id="path" aria-labelledby="hw-path-title">
+      <section className="sv-section hw-band" id="path" aria-labelledby="hw-path-title" data-nav="dark">
         <div className="sv-wrap">
-          <SvHead template="hardware" locale={locale} label={b.path.label} title={b.path.title} paragraph={b.path.paragraph} index={3} total={total} id="hw-path-title" />
-          <HwSlots steps={b.path.steps} />
+          <SvHead dark center label={b.path.label} title={b.path.title} paragraph={b.path.paragraph} id="hw-path-title" />
+          <HwSteps steps={b.path.steps} />
         </div>
       </section>
       {/* TODO(client): confirm which Infrastructure brands are shown here (see content/services/pillars.ts) */}
-      <section className="sv-section hw-sec hw-sec-alt" id="technology" aria-labelledby="hw-tech-title">
+      <section className="sv-section hw-sec hw-sec-tint" id="technology" aria-labelledby="hw-tech-title" data-nav="light">
         <div className="sv-wrap">
-          <SvHead template="hardware" locale={locale} label={b.technology.label} title={b.technology.title} paragraph={b.technology.paragraph} index={4} total={total} id="hw-tech-title" />
+          <SvHead label={b.technology.label} title={b.technology.title} paragraph={b.technology.paragraph} id="hw-tech-title" />
           <VendorTiles prefix="hw" vendors={vendors} locale={locale} />
         </div>
       </section>

@@ -20,9 +20,9 @@ export const PILLARS: ServicePillar[] = [
     name: "Hardware & Infrastructure",
     template: "hardware",
     hubId: "hardware",
-    // "Engineering spec sheet": drawing paper, navy title blocks, brand blue, a cool cyan for lines
-    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#0b1f4a", glow: "#22b8e6", tint: "#eef3f9", ink: "#0050d8", inkOnDark: "#80b3ff", btnFrom: "#0055ee", btnTo: "#0046c4" },
-    colors: { surface: "#eef3f9", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#22b8e6", decorText: "#0050d8" },
+    // "Showroom": soft blue-tinted surfaces, brand blue with a cyan secondary
+    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#0b1f4a", glow: "#22b8e6", tint: "#eef5ff", ink: "#0050d8", inkOnDark: "#80b3ff", btnFrom: "#0055ee", btnTo: "#0046c4" },
+    colors: { surface: "#f4f8ff", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#22b8e6", decorText: "#0050d8" },
     icon: "servers-storage",
     art: "rack-elevation",
     image: {
@@ -99,8 +99,8 @@ export const PILLARS: ServicePillar[] = [
     name: "Professional Services",
     template: "professional",
     hubId: "professional",
-    // "Consulting playbook": ivory and white, navy ink, the site gold as the signature accent, brand blue for links
-    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#171447", glow: "#d6a374", tint: "#fbf7ef", ink: "#0055ee", inkOnDark: "#d6a374", btnFrom: "#0055ee", btnTo: "#0046c4" },
+    // "Journey": warm cream surfaces, amber accent (the site gold, deepened so text and white-on-button reach 4.5:1), navy bands
+    theme: { accent: "#b45309", accentLight: "#e8a04c", deep: "#171447", glow: "#d6a374", tint: "#fdf6ec", ink: "#9a4a07", inkOnDark: "#f0b67a", btnFrom: "#b45309", btnTo: "#92400e", artAccent: "#0066ff" },
     colors: { surface: "#fbf7ef", surfaceAlt: "#ffffff", line: "#e6dccb", decor: "#d6a374", decorText: "#8a5a1f" },
     icon: "managed-it",
     art: "compass-roadmap",
@@ -175,9 +175,9 @@ export const PILLARS: ServicePillar[] = [
     name: "Digital Solutions",
     template: "digital",
     hubId: "digital",
-    // "Connected platform": deep navy to indigo, the blue-to-violet headline gradient as the aurora
-    theme: { accent: "#0066ff", accentLight: "#80b3ff", deep: "#070418", glow: "#8c35d6", tint: "#f2f7ff", ink: "#0055ee", inkOnDark: "#80b3ff", btnFrom: "#0066ff", btnTo: "#8c35d6", glowStrength: 34 },
-    colors: { surface: "#070418", surfaceAlt: "#171447", line: "#3a3480", decor: "#8c35d6", decorText: "#b9a3ff" },
+    // "Product": dark navy hero with a violet glow, light sections below, violet as the accent
+    theme: { accent: "#7c2fd6", accentLight: "#b07cff", deep: "#0b0524", glow: "#8c35d6", tint: "#f7f1ff", ink: "#6b21c8", inkOnDark: "#c4a3ff", btnFrom: "#7c2fd6", btnTo: "#5b21b6", artAccent: "#0066ff", glowStrength: 34 },
+    colors: { surface: "#f7f1ff", surfaceAlt: "#ffffff", line: "#e2d4f7", decor: "#8c35d6", decorText: "#6b21c8" },
     icon: "cloud-services",
     art: "node-network",
     image: {

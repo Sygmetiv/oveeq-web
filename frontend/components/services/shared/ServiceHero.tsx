@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 
 /**
  * The hero of every Services page: the shared PageHero (same size, container and type scale as the Technology pages).
- * Hardware and Professional use the light tone, Digital the dark tone. Two short buttons that stack full width on phones.
+ * Hardware and Professional use the light tone (pale, tinted), Digital the dark tone. Pill buttons that stack full width on phones.
  */
 export default function ServiceHero({
   template,
@@ -15,12 +15,18 @@ export default function ServiceHero({
   art,
   primary,
   secondary,
+  crumbs,
+  chipsAria,
 }: {
   template: ServiceTemplate;
   hero: HeroData;
   art: ServiceArtKey;
   primary: { href: string; label: ReactNode };
   secondary: { href: string; label: ReactNode };
+  /** Breadcrumb row above the eyebrow (a Breadcrumb element) */
+  crumbs?: ReactNode;
+  /** aria-label of the chip row */
+  chipsAria?: string;
 }) {
   const h = hero.headline;
   return (
@@ -34,12 +40,14 @@ export default function ServiceHero({
       sub={noBreak(hero.paragraph)}
       actions={
         <>
-          <SvButton template={template} href={primary.href}>{primary.label}</SvButton>
-          <SvButton template={template} href={secondary.href} secondary arrow={false}>{secondary.label}</SvButton>
+          <SvButton href={primary.href}>{primary.label}</SvButton>
+          <SvButton href={secondary.href} secondary arrow={false}>{secondary.label}</SvButton>
         </>
       }
+      crumbs={crumbs}
+      below={hero.chips?.length ? <ul className="sv-hero-chips" aria-label={chipsAria}>{hero.chips.map((c) => <li key={c}>{c}</li>)}</ul> : undefined}
       stats={hero.stats}
-      media={<ServiceArt name={art} className="sv-hero-art" />}
+      media={<ServiceArt name={art} className="sv-hero-art" dark={template === "digital"} />}
     />
   );
 }

@@ -226,12 +226,14 @@ export type ServiceHero = {
   paragraph: string;
   /** Three items; labels and values are content, not computed */
   stats: { value: string; label: string }[];
+  /** Optional row of pill chips under the buttons (the topics the page covers) */
+  chips?: string[];
 };
 export type ServiceCta = { tag: string; title: string; button: string };
 export type Faq = { items: { question: string; answer: string }[]; verified: boolean };
 export type ServiceSeo = { title: string; description: string };
 
-// ---- Hardware & Infrastructure ("engineering spec sheet") ----
+// ---- Hardware & Infrastructure ("showroom") ----
 /** A section head written in data: small label, title and an optional lead paragraph */
 export type SectionHead = { label: string; title: string; paragraph?: string };
 export type HardwarePillarBlocks = {
@@ -259,7 +261,7 @@ export type HardwareServiceBlocks = {
   deliveryPath: { title: string; text: string }[];
 };
 
-// ---- Professional Services ("consulting playbook") ----
+// ---- Professional Services ("journey") ----
 export type ProfessionalPillarBlocks = {
   kind: "professional";
   lineup: { label: string; title: string; paragraph: string };
@@ -284,7 +286,7 @@ export type ProfessionalServiceBlocks = {
   relatedServices: string[];
 };
 
-// ---- Digital Solutions ("connected platform") ----
+// ---- Digital Solutions ("product") ----
 export type DigitalPillarBlocks = {
   kind: "digital";
   /** Section heads of the pillar page */
@@ -337,6 +339,43 @@ export type ServicePillar = {
   ar?: DeepPartial<Omit<ServicePillar, "slug" | "order" | "template" | "hubId" | "theme" | "colors" | "icon" | "art" | "ar">>;
 };
 
+// ---- Composed service page (optional): problem, solution, proof, next step ----
+/** Small filled icons for the "challenges" chips */
+export type ChallengeIconKey = "ageing" | "capacity" | "recovery" | "backup" | "cost";
+/** Small filled icons for the capability cards */
+export type CapabilityIconKey = "rack" | "blade" | "virtual" | "shared-storage" | "file-backup" | "recovery";
+export type ContinuityIconKey = "backup" | "continuity" | "disaster";
+export type SupplyIconKey = "servers" | "storage" | "datacentre";
+export type ProcessIconKey = "assess" | "plan" | "procure" | "deploy";
+export type ServicePageHead = { label: string; title: string; paragraph?: string };
+/**
+ * Optional section data for the composed service page (components/services/sections). Every part is optional:
+ * a section renders only when its data exists, so each template can pick the sections it needs.
+ */
+export type ServicePage = {
+  /** Dark tagline card (with a button) beside one to three short paragraphs */
+  overview?: { tagline: string; cta: string; paragraphs: string[] };
+  challenges?: ServicePageHead & { items: { title: string; icon: ChallengeIconKey }[] };
+  approach?: ServicePageHead & { steps: { title: string }[] };
+  /** "Keep running when things fail": three cards (what it protects, what we do, how it is tested). No recovery-time promises. */
+  continuity?: ServicePageHead & { items: { title: string; icon: ContinuityIconKey; protects: string; we: string; tested: string }[] };
+  /** Three tall panels on a dark band, each with 4 to 5 items */
+  supply?: ServicePageHead & { panels: { title: string; icon: SupplyIconKey; items: string[] }[] };
+  capabilities?: ServicePageHead & { items: { title: string; text: string; icon: CapabilityIconKey }[] };
+  benefits?: ServicePageHead & { items: { title: string; text: string }[] };
+  /** Heading of the brand strip (the logos come from `relatedVendors`); `items` gives each brand its one line */
+  brands?: ServicePageHead & { items?: { vendor: string; line: string }[] };
+  /** Heading of the process section. `steps` (with illustrations) wins over `blocks.deliveryPath`. */
+  process?: ServicePageHead & { steps?: { title: string; text: string; icon: ProcessIconKey }[] };
+  related?: ServicePageHead & { slugs: string[] };
+  /** Optional case-study strip: renders only when `items` exist. TODO(client): real project data. */
+  projects?: ServicePageHead & { items: { title: string; text: string }[] };
+  /** Heading of the FAQ section (the questions come from `faq`) */
+  faq?: ServicePageHead;
+  /** Labels of the closing banner's three contact pills */
+  contact?: { call: string; whatsapp: string; quote: string };
+};
+
 export type Service = {
   slug: string;
   pillarSlug: PillarSlug;
@@ -347,18 +386,22 @@ export type Service = {
   legacyId: string;
   icon: IconKey;
   art: ServiceArtKey;
+  /** Optional larger hero scene (a ServiceArt key); `art` stays the small card illustration */
+  heroArt?: ServiceArtKey;
   /** The existing card text: the base copy for this service */
   summary: string;
   hero: ServiceHero;
   /** Technology vendor slugs (TODO(client): confirm) */
   relatedVendors: string[];
   blocks?: HardwareServiceBlocks | ProfessionalServiceBlocks | DigitalServiceBlocks;
+  /** Optional composed-page sections (see ServicePage) */
+  page?: ServicePage;
   /** 3 to 4 items. JSON-LD (FAQPage) is only written when `verified` is true. */
   faq?: Faq;
   cta: ServiceCta;
   seo: ServiceSeo;
   /** TODO(i18n): Arabic text overrides. Not translated yet. */
-  ar?: DeepPartial<Omit<Service, "slug" | "pillarSlug" | "order" | "legacyId" | "icon" | "art" | "ar">>;
+  ar?: DeepPartial<Omit<Service, "slug" | "pillarSlug" | "order" | "legacyId" | "icon" | "art" | "heroArt" | "ar">>;
 };
 
 /** What menus, pagers and the sitemap need */

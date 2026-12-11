@@ -52,7 +52,7 @@ function Wide({ a }: { a: Arch }) {
   const cx = (W - midW) / 2, cy = (H - nodeH(core.length, lh)) / 2, cmid = cy + nodeH(core.length, lh) / 2;
   return (
     <svg className="dg-arch-svg dg-arch-wide" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
-      <defs><linearGradient id="dg-core-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0066ff" stopOpacity="0.55" /><stop offset="1" stopColor="#8c35d6" stopOpacity="0.65" /></linearGradient></defs>
+      <defs><linearGradient id="dg-core-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--art-main-hi, #7c2fd6)" /><stop offset="1" stopColor="var(--art-deep, #5b21b6)" /></linearGradient></defs>
       {pi.map((p, i) => <path key={`a${i}`} className="dg-arch-line" d={`M${colW} ${p.y + p.h / 2}C${colW + 50} ${p.y + p.h / 2} ${cx - 50} ${cmid} ${cx} ${cmid}`} />)}
       {po.map((p, i) => <path key={`b${i}`} className="dg-arch-line" d={`M${cx + midW} ${cmid}C${cx + midW + 50} ${cmid} ${W - colW - 50} ${p.y + p.h / 2} ${W - colW} ${p.y + p.h / 2}`} />)}
       {ins.map((l, i) => <Node key={`i${i}`} x={0} y={pi[i].y} w={colW} lines={l} kind="in" lh={lh} />)}
@@ -83,7 +83,7 @@ function Stack({ a }: { a: Arch }) {
   return (
     <svg className="dg-arch-svg dg-arch-stack" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="dg-core-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#0066ff" stopOpacity="0.55" /><stop offset="1" stopColor="#8c35d6" stopOpacity="0.65" /></linearGradient>
+        <linearGradient id="dg-core-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--art-main-hi, #7c2fd6)" /><stop offset="1" stopColor="var(--art-deep, #5b21b6)" /></linearGradient>
         <marker id="dg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1l8 4-8 4z" className="dg-arch-head" /></marker>
       </defs>
       <path className="dg-arch-line" d={`M${W / 2} ${inEnd}V${coreY - 2}`} markerEnd="url(#dg-arrow)" />

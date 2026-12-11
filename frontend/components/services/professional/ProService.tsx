@@ -5,19 +5,20 @@ import type { ProfessionalServiceBlocks, Service, ServicePillar } from "@/lib/co
 import type { Locale } from "@/lib/i18n";
 import Faq from "../shared/Faq";
 import ServiceHero from "../shared/ServiceHero";
-import { ServicePager, SvCta } from "../shared/Shell";
+import { ServicePager, SvChip, SvCta, splitAccent } from "../shared/Shell";
 import SpyList from "./SpyList";
 
 const Doc = () => (
-  <svg className="pro-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg className="pro-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="currentColor" opacity="0.22" /><path d="M14 3v4h4" fill="currentColor" /><path d="M9 12h6M9 16h6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" /></svg>
 );
 const Tick = () => (
-  <svg className="pro-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M8 12.5l2.7 2.7L16 9.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg className="pro-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="M7.5 12.5l3.2 3.2L16.5 9" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
 /**
- * Professional service page, "consulting playbook": hero → a story layout with a sticky contents list and the right column
- * (challenge, approach, phases, deliverables, what we need from you, outcomes, related services, FAQ) → call to action → previous / next.
+ * Professional service page, "story": hero → a sticky pill contents list beside the story (challenge and approach in one panel,
+ * the phases as a step path, deliverables and what we need as paired cards, outcomes in a results panel,
+ * related services, FAQ) → call to action → previous / next.
  * Service-specific text comes from the service object; section headings come from the dictionary.
  */
 export default function ProService({ locale, pillar, service, siblings }: { locale: Locale; pillar: ServicePillar; service: Service; siblings: Service[] }) {
@@ -35,12 +36,15 @@ export default function ProService({ locale, pillar, service, siblings }: { loca
     { id: "related", label: t.toc.related },
     ...(service.faq ? [{ id: "faq", label: t.toc.faq }] : []),
   ];
-  const head = (key: keyof typeof t.sections, id: string) => (
-    <div className="pro-s-head">
-      <div className="pro-head-label"><span className="pro-rule" aria-hidden="true" />{t.sections[key].label}</div>
-      <h2 className="pro-s-title" id={id}>{t.sections[key].title}</h2>
-    </div>
-  );
+  const head = (key: keyof typeof t.sections, id: string) => {
+    const [before, accent] = splitAccent(t.sections[key].title);
+    return (
+      <div className="pro-s-head">
+        <SvChip>{t.sections[key].label}</SvChip>
+        <h2 className="pro-s-title sv-title" id={id}>{before}<span className="sv-title-accent">{accent}</span></h2>
+      </div>
+    );
+  };
   return (
     <>
       <ServiceHero
@@ -50,26 +54,28 @@ export default function ProService({ locale, pillar, service, siblings }: { loca
         primary={{ href: quoteHref(locale, service.name), label: service.cta.button }}
         secondary={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: format(dict.hero.allOf, { pillar: pillar.name }) }}
       />
-      <div className="sv-section pro-story-wrap">
+      <div className="sv-section pro-story-wrap" data-nav="light">
         <div className="sv-wrap pro-story">
           <aside className="pro-aside">
             <SpyList items={toc} ariaLabel={t.toc.aria} />
           </aside>
           <div className="pro-main">
-            <section className="pro-block" id="challenge" aria-labelledby="pro-challenge-t">
-              {head("challenge", "pro-challenge-t")}
-              {b.challenge.map((p) => <p className="pro-p" key={p}>{p}</p>)}
-            </section>
-            <section className="pro-block" id="approach" aria-labelledby="pro-approach-t">
-              {head("approach", "pro-approach-t")}
-              <p className="pro-p pro-p-lead">{b.approach}</p>
-            </section>
+            <div className="pro-story-panel">
+              <section className="pro-block" id="challenge" aria-labelledby="pro-challenge-t">
+                {head("challenge", "pro-challenge-t")}
+                {b.challenge.map((p) => <p className="pro-p" key={p}>{p}</p>)}
+              </section>
+              <section className="pro-block" id="approach" aria-labelledby="pro-approach-t">
+                {head("approach", "pro-approach-t")}
+                <p className="pro-p pro-p-lead">{b.approach}</p>
+              </section>
+            </div>
             <section className="pro-block" id="phases" aria-labelledby="pro-phases-t">
               {head("phases", "pro-phases-t")}
               <ol className="pro-phases">
                 {b.phases.map((p, i) => (
                   <li className="pro-pcard" key={p.title}>
-                    <span className="pro-pcard-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="pro-pcard-no" aria-hidden="true">{i + 1}</span>
                     <div className="pro-pcard-body">
                       <h3 className="pro-pcard-title"><span className="sv-sr">{t.phase} {i + 1}: </span>{p.title}</h3>
                       <ul className="pro-dash">{p.activities.map((a) => <li key={a}>{a}</li>)}</ul>
@@ -79,17 +85,19 @@ export default function ProService({ locale, pillar, service, siblings }: { loca
                 ))}
               </ol>
             </section>
-            <section className="pro-block" id="deliverables" aria-labelledby="pro-del-t">
-              {head("deliverables", "pro-del-t")}
-              <ul className="pro-checks pro-checks-2">{b.deliverables.map((d) => <li key={d}><Doc /><span>{d}</span></li>)}</ul>
-            </section>
-            <section className="pro-block" id="need" aria-labelledby="pro-need-t">
-              {head("need", "pro-need-t")}
-              <ul className="pro-checks">{b.needFromYou.map((d) => <li key={d}><Tick /><span>{d}</span></li>)}</ul>
-            </section>
-            <section className="pro-block" id="outcomes" aria-labelledby="pro-out-t">
+            <div className="pro-pair">
+              <section className="pro-block pro-card" id="deliverables" aria-labelledby="pro-del-t">
+                {head("deliverables", "pro-del-t")}
+                <ul className="pro-checks">{b.deliverables.map((d) => <li key={d}><Doc /><span>{d}</span></li>)}</ul>
+              </section>
+              <section className="pro-block pro-card" id="need" aria-labelledby="pro-need-t">
+                {head("need", "pro-need-t")}
+                <ul className="pro-checks">{b.needFromYou.map((d) => <li key={d}><Tick /><span>{d}</span></li>)}</ul>
+              </section>
+            </div>
+            <section className="pro-block pro-results" id="outcomes" aria-labelledby="pro-out-t">
               {head("outcomes", "pro-out-t")}
-              <ul className="pro-outcomes">{b.outcomes.map((o) => <li key={o}>{o}</li>)}</ul>
+              <ul className="pro-outcomes">{b.outcomes.map((o) => <li key={o}><Tick />{o}</li>)}</ul>
             </section>
             <section className="pro-block" id="related" aria-labelledby="pro-rel-t">
               {head("related", "pro-rel-t")}
@@ -99,7 +107,7 @@ export default function ProService({ locale, pillar, service, siblings }: { loca
                     <Link href={`/${locale}${servicePath(s)}`} className="pro-rel-card">
                       <span className="pro-rel-name">{s.name}</span>
                       <span className="pro-rel-text">{s.summary}</span>
-                      <span className="pro-rel-go" aria-hidden="true">→</span>
+                      <span className="pro-rel-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
                     </Link>
                   </li>
                 ))}

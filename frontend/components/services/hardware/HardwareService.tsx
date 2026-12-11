@@ -7,23 +7,24 @@ import ServiceHero from "../shared/ServiceHero";
 import { ServicePager, SvCta, SvHead } from "../shared/Shell";
 import VendorTiles from "../shared/VendorTiles";
 import { getVendorTiles } from "../shared/vendors";
-import HwSlots from "./HwSlots";
+import ComposedBody from "../sections/ComposedBody";
+import HwSteps from "./HwSteps";
 
 /**
- * Hardware & Infrastructure service page, "engineering spec sheet":
- * hero → spec sheet (sticky title block + specification table) → sizing questions → typical environments → delivery path →
- * related technology → FAQ → call to action → previous / next.
- * Service-specific text comes from the service object; section headings and table labels come from the dictionary.
+ * Hardware & Infrastructure service page, "detail":
+ * hero → what we specify (rounded feature cards) → sizing questions →
+ * typical environments → delivery path on a navy band → related technology → FAQ → call to action → previous / next.
+ * Service-specific text comes from the service object; section headings and labels come from the dictionary.
  */
 export default async function HardwareService({ locale, pillar, service, siblings }: { locale: Locale; pillar: ServicePillar; service: Service; siblings: Service[] }) {
+  // A service with composed-page data (service.page) renders the shared section list instead of the spec layout.
+  if (service.page) return <ComposedBody locale={locale} pillar={pillar} service={service} siblings={siblings} />;
   const b = service.blocks as HardwareServiceBlocks;
   const dict = getDictionary(locale).services;
   const t = dict.hw;
   const vendors = await getVendorTiles(service.relatedVendors, locale);
-  const total = 6;
-  const code = (n: number) => `${b.code}.${n}`;
-  const head = (n: number, key: "spec" | "sizing" | "env" | "path" | "tech" | "faq", id: string) => (
-    <SvHead template="hardware" locale={locale} label={t[key].label} title={t[key].title} paragraph={t[key].lead} index={n} total={total} code={code(n)} id={id} />
+  const head = (key: "spec" | "sizing" | "env" | "path" | "tech" | "faq", id: string, extra?: { dark?: boolean; center?: boolean }) => (
+    <SvHead label={t[key].label} title={t[key].title} paragraph={t[key].lead} id={id} {...extra} />
   );
   return (
     <>
@@ -34,66 +35,40 @@ export default async function HardwareService({ locale, pillar, service, sibling
         primary={{ href: quoteHref(locale, service.name), label: service.cta.button }}
         secondary={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: format(dict.hero.allOf, { pillar: pillar.name }) }}
       />
-      <section className="sv-section hw-sec" id="spec" aria-labelledby="hw-spec-title">
+      <section className="sv-section hw-sec" id="spec" aria-labelledby="hw-spec-title" data-nav="light">
         <div className="sv-wrap">
-          {head(1, "spec", "hw-spec-title")}
-          <div className="hw-spec-layout">
-            <aside className="hw-titlecard" aria-label={service.name}>
-              <dl>
-                <div><dt>{t.code}</dt><dd className="hw-tc-code">{b.code}</dd></div>
-                <div><dt>{t.category}</dt><dd>{pillar.name}</dd></div>
-                <div>
-                  <dt>{t.appliesTo}</dt>
-                  <dd>
-                    <ul>{b.appliesTo.map((a) => <li key={a}>{a}</li>)}</ul>
-                  </dd>
-                </div>
-              </dl>
-            </aside>
-            <table className="hw-spec">
-              <caption className="sv-sr">{t.spec.tableAria}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t.spec.item}</th>
-                  <th scope="col">{t.spec.look}</th>
-                  <th scope="col">{t.spec.options}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {b.specs.map((r) => (
-                  <tr key={r.item}>
-                    <th scope="row" data-label={t.spec.item}>{r.item}</th>
-                    <td data-label={t.spec.look}>{r.look}</td>
-                    <td data-label={t.spec.options}>
-                      <ul className="hw-chips">{r.options.map((o) => <li key={o}>{o}</li>)}</ul>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          {head("spec", "hw-spec-title")}
+          <ul className="hw-feats" aria-label={t.spec.tableAria}>
+            {b.specs.map((r, i) => (
+              <li className="hw-feat" key={r.item}>
+                <span className="hw-feat-no" aria-hidden="true">{i + 1}</span>
+                <h3 className="hw-feat-title">{r.item}</h3>
+                <p className="hw-feat-text">{r.look}</p>
+                <ul className="hw-chips" aria-label={t.spec.options}>{r.options.map((o) => <li key={o}>{o}</li>)}</ul>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-      <section className="sv-section hw-sec hw-sec-alt" id="sizing" aria-labelledby="hw-sizing-title">
+      <section className="sv-section hw-sec hw-sec-tint" id="sizing" aria-labelledby="hw-sizing-title" data-nav="light">
         <div className="sv-wrap">
-          {head(2, "sizing", "hw-sizing-title")}
+          {head("sizing", "hw-sizing-title")}
           <ol className="hw-checks">
             {b.sizingQuestions.map((q, i) => (
               <li key={q}>
-                <span className="hw-check-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <span className="hw-check-no" aria-hidden="true">{i + 1}</span>
                 <span className="hw-check-q">{q}</span>
               </li>
             ))}
           </ol>
         </div>
       </section>
-      <section className="sv-section hw-sec" id="environments" aria-labelledby="hw-env-title">
+      <section className="sv-section hw-sec" id="environments" aria-labelledby="hw-env-title" data-nav="light">
         <div className="sv-wrap">
-          {head(3, "env", "hw-env-title")}
+          {head("env", "hw-env-title")}
           <ul className="hw-tiles">
-            {b.environments.map((e, i) => (
+            {b.environments.map((e) => (
               <li className="hw-tile" key={e.title}>
-                <span className="hw-tile-tag" aria-hidden="true">{`ENV-${String.fromCharCode(65 + i)}`}</span>
                 <h3 className="hw-tile-title">{e.title}</h3>
                 <p className="hw-tile-text">{e.text}</p>
               </li>
@@ -101,23 +76,23 @@ export default async function HardwareService({ locale, pillar, service, sibling
           </ul>
         </div>
       </section>
-      <section className="sv-section hw-sec hw-sec-alt" id="path" aria-labelledby="hw-path-title">
+      <section className="sv-section hw-band" id="path" aria-labelledby="hw-path-title" data-nav="dark">
         <div className="sv-wrap">
-          {head(4, "path", "hw-path-title")}
-          <HwSlots steps={b.deliveryPath} />
+          {head("path", "hw-path-title", { dark: true, center: true })}
+          <HwSteps steps={b.deliveryPath} />
         </div>
       </section>
-      <section className="sv-section hw-sec" id="technology" aria-labelledby="hw-tech-title">
+      <section className="sv-section hw-sec" id="technology" aria-labelledby="hw-tech-title" data-nav="light">
         <div className="sv-wrap">
-          {head(5, "tech", "hw-tech-title")}
+          {head("tech", "hw-tech-title")}
           {/* TODO(client): confirm the technology brands listed for this service */}
           <VendorTiles prefix="hw" vendors={vendors} locale={locale} />
         </div>
       </section>
       {service.faq && (
-        <section className="sv-section hw-sec hw-sec-alt" id="faq" aria-labelledby="hw-faq-title">
+        <section className="sv-section hw-sec hw-sec-tint" id="faq" aria-labelledby="hw-faq-title" data-nav="light">
           <div className="sv-wrap">
-            {head(6, "faq", "hw-faq-title")}
+            {head("faq", "hw-faq-title")}
             {/* TODO(client): approve every answer, then set faq.verified in the service file */}
             <Faq prefix="hw" id="hw-faq" faq={service.faq} locale={locale} />
           </div>

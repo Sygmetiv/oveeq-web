@@ -11,16 +11,14 @@ import { ServicePager, SvCta, SvHead, TEMPLATE_CLASS } from "./shared/Shell";
 
 /**
  * Service page (sub-category template). Each service uses the template of its pillar.
- * PHASE 1: hero + the original card text + pager + call to action. Phases 2 to 4 replace the body of each template
- * (spec sheet, playbook, use cases and architecture) with the service's own blocks.
+ * Fallback body (hero + the summary + pager + call to action) for a service without template blocks; every current service has them.
  */
 export default async function ServicePage({ locale, pillar, service, siblings }: { locale: Locale; pillar: ServicePillar; service: Service; siblings: Service[] }) {
   const t = getDictionary(locale).services;
   const tpl = pillar.template;
-  const light = tpl !== "digital";
   const built = service.blocks?.kind === tpl;
   return (
-    <div className={`sv ${TEMPLATE_CLASS[tpl]} ${light ? "sv-light" : "sv-dark"} sv-service`} style={pillarStyle(pillar)} data-nav={light ? "light" : "dark"}>
+    <div className={`sv ${TEMPLATE_CLASS[tpl]} sv-light sv-service`} style={pillarStyle(pillar)} data-nav="light">
       {built && tpl === "hardware" ? (
         <HardwareService locale={locale} pillar={pillar} service={service} siblings={siblings} />
       ) : built && tpl === "digital" ? (
@@ -38,7 +36,7 @@ export default async function ServicePage({ locale, pillar, service, siblings }:
       />
       <section className="sv-section">
         <div className="sv-wrap">
-          <SvHead template={tpl} locale={locale} label={pillar.name} title={service.name} paragraph={service.summary} index={1} total={1} />
+          <SvHead label={pillar.name} title={service.name} paragraph={service.summary} />
           <p className="sv-placeholder-note">{t.placeholder}</p>
         </div>
       </section>

@@ -22,6 +22,8 @@ export default function PageHero({
   calm = false,
   strip,
   tone = "dark",
+  crumbs,
+  below,
 }: {
   eyebrow: string;
   eyebrowTone?: "gold" | "vendor";
@@ -44,6 +46,10 @@ export default function PageHero({
   strip?: ReactNode;
   /** "light" gives a pale hero with dark text (Software pages); the default "dark" output is unchanged */
   tone?: "dark" | "light";
+  /** Optional row above the eyebrow (Services breadcrumb) */
+  crumbs?: ReactNode;
+  /** Optional row under the buttons (Services topic chips) */
+  below?: ReactNode;
 }) {
   return (
     <>
@@ -60,6 +66,7 @@ export default function PageHero({
       <div className="pg-hero-container">
         <div className="pg-hero-main">
           <div className="pg-hero-copy">
+            {crumbs}
             <div className="tx-in tx-in-1">
               <Eyebrow tone={eyebrowTone}>{eyebrow}</Eyebrow>
             </div>
@@ -72,6 +79,7 @@ export default function PageHero({
             </h1>
             <p className="pg-hero-sub tx-in tx-in-3">{sub}</p>
             <div className="pg-hero-actions tx-in tx-in-4">{actions}</div>
+            {below}
           </div>
           <div className={calm ? "pg-hero-media" : "pg-hero-media tx-in tx-in-3"}>
             <div className="pg-hero-media-box">

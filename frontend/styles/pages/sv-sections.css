@@ -1,0 +1,150 @@
+/*
+ * Composed service page sections (components/services/sections): overview, challenges, approach, capabilities,
+ * benefits, related services and the three-pill closing banner. Same language as the rest of Services:
+ * pills, oval cards, round icon holders, soft layered shadows, lift on hover. The accent comes from the page's vendor theme variables.
+ * Brands, process steps and FAQ reuse the shared styles (sv-common.css, sv-hw.css).
+ */
+:root:has(.pg-technology) .sv {
+  /* ---------- hero: breadcrumb pills and topic chips ---------- */
+  .sv-crumbs { margin-block-end: 18px; }
+  .sv-crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sv-crumbs li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 400; color: var(--sv-text); }
+  .sv-crumbs li + li::before { content: '›'; color: color-mix(in srgb, var(--vendor-ink) 60%, transparent); font-size: 15px; }
+  [dir='rtl'] .sv-crumbs li + li::before { content: '‹'; }
+  .sv-crumbs a, .sv-crumbs span { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 14px; border-radius: var(--shape-pill); background: color-mix(in srgb, var(--vendor-accent) 9%, #fff); color: var(--vendor-ink); text-decoration: none; font-weight: 700; transition: background .3s ease, color .3s ease; }
+  .sv-crumbs span[aria-current] { background: #fff; color: var(--sv-head); box-shadow: var(--sv-shadow); }
+  .sv-crumbs a:focus-visible { outline: none; box-shadow: var(--sv-ring); }
+  @media (hover: hover) { .sv-crumbs a:hover { background: var(--vendor-accent); color: var(--vendor-on-accent, #fff); } }
+  .sv-hero-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 22px; }
+  .sv-hero-chips li { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 6px 16px; border-radius: var(--shape-pill); background: #fff; box-shadow: var(--sv-shadow); font-size: 14px; font-weight: 700; color: var(--sv-head); }
+  .sv-hero-chips li::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--vendor-accent); }
+
+  /* ---------- overview: dark tagline card + paragraphs ---------- */
+  .sx-ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .sx-tag { position: relative; overflow: hidden; display: grid; gap: 30px; justify-items: start; padding: clamp(36px, 4vw, 52px) clamp(30px, 3.4vw, 46px); border-radius: var(--shape-card-lg); background: linear-gradient(145deg, #04060f 0%, #050a22 45%, var(--vendor-deep) 100%); box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--vendor-deep) 80%, transparent); }
+  .sx-tag::after { content: ''; position: absolute; inset-block-start: -90px; inset-inline-end: -70px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--vendor-glow) 45%, transparent) 0%, transparent 70%); pointer-events: none; }
+  .sx-tag > * { position: relative; z-index: 1; }
+  .sx-tag-text { margin: 0; font-size: clamp(26px, 2.8vw, 38px); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+  .sx-ov-copy { display: grid; gap: 22px; }
+  .sx-ov-p { margin: 0; max-width: 60ch; font-size: 17.5px; line-height: 1.85; font-weight: 300; color: var(--sv-text); }
+  .sx-ov-p:first-child { font-weight: 400; color: var(--sv-head); }
+
+  /* ---------- challenges: oval chips with a round icon holder ---------- */
+  .sx-chal { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; }
+  .sx-chal-item { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 30px 12px 12px; border-radius: var(--shape-pill); background: #fff; box-shadow: var(--sv-shadow); font-size: 16.5px; font-weight: 700; line-height: 1.35; color: var(--sv-head); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-chal-ico { flex: none; width: 52px; height: 52px; padding: 9px; border-radius: 50%; background: color-mix(in srgb, var(--vendor-accent) 11%, #fff); }
+  @media (hover: hover) { .sx-chal-item:hover { transform: translateY(-5px); box-shadow: var(--sv-shadow-hover); } }
+
+  /* ---------- approach: three pill steps ---------- */
+  .sx-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; counter-reset: none; }
+  .sx-step { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 28px 10px 10px; border-radius: var(--shape-pill); background: linear-gradient(160deg, #fff 0%, var(--vendor-tint) 100%); box-shadow: var(--sv-shadow); font-size: 17px; font-weight: 900; letter-spacing: -0.01em; color: var(--sv-head); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-step-no, .sx-cap-no, .sx-ben-no { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--vendor-ink), color-mix(in srgb, var(--vendor-ink) 55%, var(--vendor-deep))); color: #fff; font-size: 17px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  @media (hover: hover) { .sx-step:hover { transform: translateY(-4px); box-shadow: var(--sv-shadow-hover); } }
+
+  /* ---------- capabilities ---------- */
+  .sx-caps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .sx-cap { position: relative; display: grid; align-content: start; justify-items: start; gap: 12px; padding: 34px 32px 32px; border-radius: var(--shape-card); background: #fff; box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-cap-no { position: absolute; inset-block-start: 28px; inset-inline-end: 28px; width: 40px; height: 40px; font-size: 15px; }
+  .sx-cap-ico { width: 150px; height: 122px; margin-block-end: 4px; }
+  .sx-cap-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); }
+  .sx-cap-text { margin: 0; font-size: 15.5px; line-height: 1.7; font-weight: 300; color: var(--sv-text); }
+  .sx-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-block-start: 8px; padding: 10px 24px; border-radius: var(--shape-pill); background: color-mix(in srgb, var(--vendor-accent) 12%, #fff); color: var(--vendor-ink); font-size: 14.5px; font-weight: 700; text-decoration: none; transition: background .3s ease, color .3s ease, transform .3s ease; }
+  .sx-pill:focus-visible, .sx-rel-card:focus-visible, .sx-cta-pill:focus-visible { outline: none; box-shadow: var(--sv-ring); }
+  @media (hover: hover) {
+    .sx-cap:hover { transform: translateY(-6px); box-shadow: var(--sv-shadow-hover); }
+    .sx-pill:hover { background: var(--vendor-accent); color: var(--vendor-on-accent, #fff); }
+  }
+
+  /* ---------- benefits ---------- */
+  .sx-bens { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .sx-ben { display: grid; align-content: start; gap: 12px; padding: 32px 28px 30px; border-radius: var(--shape-card); background: linear-gradient(160deg, #fff 0%, var(--vendor-tint) 100%); box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-ben-no { width: 48px; height: 48px; margin-block-end: 6px; }
+  .sx-ben-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); }
+  .sx-ben-text { margin: 0; font-size: 15.5px; line-height: 1.7; font-weight: 300; color: var(--sv-text); }
+  @media (hover: hover) { .sx-ben:hover { transform: translateY(-6px); box-shadow: var(--sv-shadow-hover); } }
+
+  /* ---------- related services ---------- */
+  .sx-rel { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .sx-rel > li { display: flex; }
+  .sx-rel-card { position: relative; display: grid; align-content: start; gap: 10px; width: 100%; padding: 30px 30px 88px; border-radius: var(--shape-card); background: #fff; box-shadow: var(--sv-shadow); text-decoration: none; transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-rel-art { width: 84px; height: 70px; margin-block-end: 4px; }
+  .sx-rel-art svg { width: 100%; height: 100%; display: block; }
+  .sx-rel-name { font-size: 20px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.25; color: var(--sv-head); }
+  .sx-rel-text { font-size: 15px; line-height: 1.65; font-weight: 300; color: var(--sv-text); }
+  .sx-rel-more { position: absolute; inset-block-end: 24px; inset-inline-start: 30px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 22px; border-radius: var(--shape-pill); background: color-mix(in srgb, var(--vendor-accent) 12%, #fff); color: var(--vendor-ink); font-size: 14.5px; font-weight: 700; transition: background .3s ease, color .3s ease; }
+  .sx-rel-more svg { transition: transform .3s ease; }
+  @media (hover: hover) {
+    .sx-rel-card:hover { transform: translateY(-6px); box-shadow: var(--sv-shadow-hover); }
+    .sx-rel-card:hover .sx-rel-more { background: var(--vendor-accent); color: var(--vendor-on-accent, #fff); }
+    .sx-rel-card:hover .sx-rel-more svg { transform: translateX(3px); }
+  }
+
+  /* ---------- closing banner: three contact pills ---------- */
+  /* ---------- continuity ---------- */
+  .sx-cont { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .sx-cont-card { display: grid; align-content: start; gap: 14px; padding: 34px 32px 34px; border-radius: var(--shape-card); background: #fff; box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-cont-ico { width: 150px; height: 122px; }
+  .sx-cont-title { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); }
+  .sx-cont-facts { display: grid; gap: 14px; margin: 0; }
+  .sx-cont-facts dt { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--vendor-ink); }
+  .sx-cont-facts dd { margin: 0; font-size: 15.5px; line-height: 1.65; font-weight: 300; color: var(--sv-text); }
+  @media (hover: hover) { .sx-cont-card:hover { transform: translateY(-6px); box-shadow: var(--sv-shadow-hover); } }
+
+  /* ---------- supply panels (dark band) ---------- */
+  .sx-sup { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .sx-sup-panel { display: grid; align-content: start; gap: 18px; padding: 30px 30px 36px; border-radius: var(--shape-card-lg); background: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-sup-art { display: grid; place-items: center; height: 190px; border-radius: 44px; background: linear-gradient(180deg, #fff 0%, var(--vendor-tint) 100%); }
+  .sx-sup-ico { width: 78%; max-width: 230px; height: auto; }
+  .sx-sup-title { margin: 6px 0 0; font-size: 26px; font-weight: 900; letter-spacing: -0.015em; line-height: 1.15; color: #fff; }
+  .sx-sup-items { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .sx-sup-items li { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 18px; border-radius: var(--shape-pill); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 15px; font-weight: 400; line-height: 1.3; }
+  .sx-sup-items li::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--vendor-ink-dark); }
+  @media (hover: hover) { .sx-sup-panel:hover { transform: translateY(-6px); box-shadow: 0 34px 64px -26px color-mix(in srgb, var(--vendor-accent) 60%, transparent); } }
+
+  /* ---------- brand tiles with a line and an Explore pill ---------- */
+  .sx-brands { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .sx-brand { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 26px 28px 28px; border-radius: var(--shape-card); background: #fff; box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .sx-brand-logo { position: relative; display: block; width: 150px; height: 56px; margin-block-end: 6px; }
+  .sx-brand-name { font-size: 18px; font-weight: 900; letter-spacing: -0.01em; color: var(--sv-head); }
+  .sx-brand-line { font-size: 15px; line-height: 1.6; font-weight: 300; color: var(--sv-text); }
+  .sx-brand .sx-pill { margin-block-start: 6px; }
+  @media (hover: hover) { .sx-brand:hover { transform: translateY(-6px); box-shadow: var(--sv-shadow-hover); } }
+
+  /* ---------- process illustrations ---------- */
+  .sx-proc-ico { width: 100%; max-width: 150px; height: auto; margin-block-end: 2px; }
+
+  /* ---------- dark closing band ---------- */
+  .sx-cta-sec { padding-block: clamp(56px, 7vw, 96px); }
+  .sx-cta-sec .sv-cta { background: linear-gradient(135deg, color-mix(in srgb, var(--vendor-accent) 62%, #0a1030) 0%, #0a1030 100%); box-shadow: 0 34px 70px -30px color-mix(in srgb, var(--vendor-accent) 55%, transparent); }
+
+  .sx-cta-pills { display: flex; flex-wrap: wrap; gap: 12px; flex-shrink: 0; }
+  .sx-cta-pill { min-height: 48px; }
+  .sx-cta-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); }
+  .sx-cta-ghost:focus-visible { box-shadow: 0 0 0 2px #04060f, 0 0 0 5px #fff; }
+  @media (hover: hover) { .sx-cta-ghost:hover { background: rgba(255, 255, 255, 0.14); color: #fff; } }
+}
+
+@media (max-width: 1100px) {
+  :root:has(.pg-technology) .sv .sx-brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root:has(.pg-technology) .sv .sx-cont, :root:has(.pg-technology) .sv .sx-sup { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
+  :root:has(.pg-technology) .sv .sx-caps, :root:has(.pg-technology) .sv .sx-rel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root:has(.pg-technology) .sv .sx-bens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  :root:has(.pg-technology) .sv .sx-ov { grid-template-columns: minmax(0, 1fr); }
+  :root:has(.pg-technology) .sv .sx-cta-pills { width: 100%; }
+}
+@media (max-width: 640px) {
+  :root:has(.pg-technology) .sv .sx-caps, :root:has(.pg-technology) .sv .sx-rel, :root:has(.pg-technology) .sv .sx-bens, :root:has(.pg-technology) .sv .sx-brands { grid-template-columns: minmax(0, 1fr); }
+  :root:has(.pg-technology) .sv .sx-sup-panel, :root:has(.pg-technology) .sv .sx-cont-card { padding-inline: 24px; }
+  :root:has(.pg-technology) .sv .sx-sup-art { height: 170px; }
+  :root:has(.pg-technology) .sv .sx-chal-item, :root:has(.pg-technology) .sv .sx-step { width: 100%; border-radius: 40px; }
+  :root:has(.pg-technology) .sv .sx-cap, :root:has(.pg-technology) .sv .sx-ben { padding: 28px 24px 26px; }
+  :root:has(.pg-technology) .sv .sx-cta-pill { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.pg-technology) .sv .sx-chal-item, :root:has(.pg-technology) .sv .sx-cap, :root:has(.pg-technology) .sv .sx-ben, :root:has(.pg-technology) .sv .sx-rel-card, :root:has(.pg-technology) .sv .sx-step, :root:has(.pg-technology) .sv .sx-cont-card, :root:has(.pg-technology) .sv .sx-sup-panel, :root:has(.pg-technology) .sv .sx-brand { transition: none; }
+}
+
+/* RTL: the related-card arrow mirrors */
+:root[dir='rtl']:has(.pg-technology) .sv .sx-rel-more svg { transform: scaleX(-1); }
