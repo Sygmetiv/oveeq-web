@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import ServiceArt from "@/components/services/ServiceArt";
+import PillCta from "@/components/technology/shared/PillCta";
 import { format, getDictionary } from "@/lib/content/dictionary";
 import { quoteHref, servicePath } from "@/lib/content/links";
 import type { Service, ServiceCta, ServiceTemplate } from "@/lib/content/types";
@@ -97,22 +97,9 @@ export function SvButton({
   );
 }
 
-/** Closing call to action: a large rounded banner. */
-export function SvCta({ template, cta, locale, topic }: { template: ServiceTemplate; locale: Locale; cta: ServiceCta; topic: string }) {
-  const p = TEMPLATE_PREFIX[template];
-  return (
-    <section className={`sv-section sv-cta-sec ${p}-cta`} data-nav="light" aria-label={cta.tag}>
-      <div className="sv-wrap">
-        <div className="sv-cta">
-          <div className="sv-cta-copy">
-            <span className="sv-cta-tag">{cta.tag}</span>
-            <p className="sv-cta-title">{cta.title}</p>
-          </div>
-          <SvButton href={quoteHref(locale, topic)} onDark>{cta.button}</SvButton>
-        </div>
-      </div>
-    </section>
-  );
+/** Closing call to action: the shared Technology pill strip (PillCta), so every template ends the same way. */
+export function SvCta({ cta, locale, topic }: { template?: ServiceTemplate; locale: Locale; cta: ServiceCta; topic: string }) {
+  return <PillCta href={quoteHref(locale, topic)} tag={cta.tag} title={cta.title} button={cta.button} />;
 }
 
 /** Previous / next service of the same pillar (wraps around), as two rounded cards. */
@@ -125,7 +112,6 @@ export function ServicePager({ template, locale, pillarName, pillarHref, list, c
   const p = TEMPLATE_PREFIX[template];
   const card = (s: Service, dir: "prev" | "next") => (
     <Link href={`/${locale}${servicePath(s)}`} className={`sv-pager-card sv-pager-${dir}`} rel={dir}>
-      <ServiceArt name={s.art} className="sv-pager-art" />
       <span className="sv-pager-text">
         <span className="sv-pager-dir">{dir === "prev" ? t.pager.previous : t.pager.next}</span>
         <span className="sv-pager-name">{s.name}</span>
