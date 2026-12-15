@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { HW_HERO_SCENES } from "./HwSetIcons";
 import { DEEP, DOT, Icon, MAIN } from "./parts";
 
 /**
@@ -157,9 +158,39 @@ export const ServersStorageScene = ({ id }: P) => (
   </Icon>
 );
 
+/** Networking: a switch stack, an access point with signal arcs, a firewall shield and a cable link */
+export const NetworkingScene = ({ id }: P) => (
+  <Icon id={id}>
+    <Backdrop />
+    {/* access point and signal */}
+    <path d="M118 96 a74 64 0 0 1 124 0" fill="none" style={{ stroke: "var(--art-accent, #22b8e6)" }} strokeWidth="9" strokeLinecap="round" opacity="0.3" />
+    <path d="M134 98 a54 46 0 0 1 92 0" fill="none" style={{ stroke: "var(--art-accent, #22b8e6)" }} strokeWidth="9" strokeLinecap="round" opacity="0.6" />
+    <path d="M150 100 a34 30 0 0 1 60 0" fill="none" style={{ stroke: "var(--art-accent, #22b8e6)" }} strokeWidth="9" strokeLinecap="round" />
+    <path d="M142 150 a38 34 0 0 1 76 0 z" fill={B(id)} />
+    <rect x="132" y="148" width="96" height="20" rx="10" fill={W(id)} stroke={DEEP} strokeWidth="4" /><circle cx="180" cy="158" r="4" style={DOT} />
+    <path d="M180 170 V196" fill="none" stroke={DEEP} strokeWidth="4" strokeLinecap="round" strokeDasharray="1 10" />
+    {/* switch stack */}
+    <rect x="40" y="196" width="214" height="52" rx="18" fill={B(id)} />
+    <rect x="40" y="250" width="214" height="52" rx="18" fill={B(id)} opacity="0.86" />
+    {range(8).map((i) => <rect key={i} x={54 + i * 24} y="210" width="16" height="24" rx="6" fill={W(id)} />)}
+    {range(8).map((i) => <rect key={i} x={54 + i * 24} y="264" width="16" height="24" rx="6" fill={W(id)} />)}
+    <circle cx="238" cy="206" r="3.400" style={DOT} /><circle cx="238" cy="260" r="3.400" style={DOT} />
+    {/* firewall shield on a brick wall */}
+    <rect x="284" y="196" width="92" height="106" rx="20" fill={W(id)} stroke={DEEP} strokeWidth="4" />
+    <path d="M284 232 H376 M284 266 H376 M318 196 V232 M348 232 V266 M318 266 V302" stroke={DEEP} strokeWidth="3" opacity="0.25" />
+    <path d="M330 60 l48 17 v40 c0 32 -20 48 -48 62 c-28 -14 -48 -30 -48 -62 V77 z" fill={B(id)} />
+    <path d="M310 112 l15 15 l28 -32" fill="none" stroke="#fff" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M254 224 C272 224 270 236 284 236" fill="none" style={{ stroke: "var(--art-accent, #22b8e6)" }} strokeWidth="5" strokeLinecap="round" />
+    <circle cx="372" cy="170" r="9" style={DOT} opacity="0.9" /><circle cx="26" cy="150" r="9" style={MAIN} opacity="0.55" />
+    <Floor />
+  </Icon>
+);
+
 export const HERO_SCENES: Record<string, (p: P) => ReactElement> = {
   "rack-elevation": HwScene,
   "compass-roadmap": ProScene,
   "node-network": DgScene,
   "scene-servers-storage": ServersStorageScene,
+  "scene-networking": NetworkingScene,
+  ...HW_HERO_SCENES,
 };

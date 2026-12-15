@@ -338,39 +338,47 @@ function checkServicePage(c: Checker, v: Service) {
   const pg = v.page;
   if (!pg) return;
   const head = (h: { label?: string; title?: string } | undefined, p: string) => {
-    c.req(h?.label, `page.${p}.label`);
     c.req(h?.title, `page.${p}.title`);
   };
   if (pg.overview) {
-    c.req(pg.overview.tagline, "page.overview.tagline");
-    c.req(pg.overview.cta, "page.overview.cta");
-    c.count(pg.overview.paragraphs, 1, 3, "page.overview.paragraphs");
+    const o = pg.overview;
+    c.req(o.heading, "page.overview.heading");
+    c.req(o.highlight, "page.overview.highlight");
+    if (o.heading && o.highlight && o.heading.includes(o.highlight)) c.warn("page.overview.highlight repeats words from the heading");
+    c.req(o.intro, "page.overview.intro");
+    c.count(o.points, 4, 4, "page.overview.points");
+    o.points?.forEach((x, i) => { c.req(x.title, `page.overview.points[${i}].title`); c.req(x.text, `page.overview.points[${i}].text`); });
+    c.req(o.illustrationLabel, "page.overview.illustrationLabel");
+    if (o.image) c.req(o.image.alt, "page.overview.image.alt");
+    else c.count(o.pills, 3, 3, "page.overview.pills");
+    if (o.banner) { c.req(o.banner.tagline, "page.overview.banner.tagline"); c.req(o.banner.cta, "page.overview.banner.cta"); }
   }
   if (pg.continuity) {
     head(pg.continuity, "continuity");
-    c.count(pg.continuity.items, 3, 3, "page.continuity.items");
+    c.count(pg.continuity.items, 2, 3, "page.continuity.items");
     pg.continuity.items?.forEach((x, i) => (["title", "protects", "we", "tested"] as const).forEach((k) => c.req(x[k], `page.continuity.items[${i}].${k}`)));
   }
   if (pg.supply) {
     head(pg.supply, "supply");
     c.count(pg.supply.panels, 3, 3, "page.supply.panels");
     pg.supply.panels?.forEach((x, i) => { c.req(x.title, `page.supply.panels[${i}].title`); c.count(x.items, 4, 5, `page.supply.panels[${i}].items`); });
+    if (pg.supply.strip) { c.req(pg.supply.strip.title, "page.supply.strip.title"); c.count(pg.supply.strip.items, 3, 5, "page.supply.strip.items"); }
   }
   if (pg.projects?.items?.length) head(pg.projects, "projects");
   if (pg.challenges) { head(pg.challenges, "challenges"); c.count(pg.challenges.items, 3, 6, "page.challenges.items"); pg.challenges.items?.forEach((x, i) => c.req(x.title, `page.challenges.items[${i}].title`)); }
   if (pg.approach) { head(pg.approach, "approach"); c.count(pg.approach.steps, 3, 3, "page.approach.steps"); }
   if (pg.capabilities) { head(pg.capabilities, "capabilities"); c.count(pg.capabilities.items, 3, 6, "page.capabilities.items"); pg.capabilities.items?.forEach((x, i) => { c.req(x.title, `page.capabilities.items[${i}].title`); c.req(x.text, `page.capabilities.items[${i}].text`); }); }
   if (pg.benefits) { head(pg.benefits, "benefits"); c.count(pg.benefits.items, 3, 4, "page.benefits.items"); }
-  if (pg.brands) { head(pg.brands, "brands"); if (!v.relatedVendors.length) c.err("page.brands needs relatedVendors"); pg.brands.items?.forEach((x, i) => { c.req(x.line, `page.brands.items[${i}].line`); if (!v.relatedVendors.includes(x.vendor)) c.err(`page.brands.items[${i}] "${x.vendor}" is not in relatedVendors`); }); }
+  if (pg.brands) { head(pg.brands, "brands"); if (!v.relatedVendors.length) c.err("page.brands needs relatedVendors"); pg.brands.items?.forEach((x, i) => { c.req(x.line, `page.brands.items[${i}].line`); if (x.mark) { if (!x.linkVendor || !v.relatedVendors.includes(x.linkVendor)) c.err(`page.brands.items[${i}] "${x.vendor}" needs a linkVendor from relatedVendors`); } else if (!v.relatedVendors.includes(x.vendor)) c.err(`page.brands.items[${i}] "${x.vendor}" is not in relatedVendors`); }); }
   if (pg.process) { head(pg.process, "process"); if (pg.process.steps) c.count(pg.process.steps, 3, 4, "page.process.steps"); else if (v.blocks?.kind !== "hardware" || v.blocks.deliveryPath.length < 3) c.err("page.process needs steps or blocks.deliveryPath"); }
-  if (pg.related) { head(pg.related, "related"); c.count(pg.related.slugs, 3, 3, "page.related.slugs"); }
+  if (pg.related) { head(pg.related, "related"); c.count(pg.related.slugs, 3, 4, "page.related.slugs"); }
   if (pg.faq) { head(pg.faq, "faq"); if (!v.faq) c.err("page.faq needs faq"); }
   if (pg.contact) { c.req(pg.contact.call, "page.contact.call"); c.req(pg.contact.whatsapp, "page.contact.whatsapp"); c.req(pg.contact.quote, "page.contact.quote"); }
   // the hero stat that counts capabilities or brands must match the data
   const n = (label: RegExp) => v.hero.stats.find((s) => label.test(s.label))?.value;
   if (pg.supply && n(/supply/i) && n(/supply/i) !== String(pg.supply.panels.length)) c.warn(`hero stat for supply areas (${n(/supply/i)}) does not match page.supply (${pg.supply.panels.length})`);
   if (pg.capabilities && n(/capabilit/i) && n(/capabilit/i) !== String(pg.capabilities.items.length)) c.warn(`hero stat for capabilities (${n(/capabilit/i)}) does not match page.capabilities (${pg.capabilities.items.length})`);
-  if (n(/brand/i) && n(/brand/i) !== String(v.relatedVendors.length)) c.warn(`hero stat for brands (${n(/brand/i)}) does not match relatedVendors (${v.relatedVendors.length})`);
+  if (n(/brand/i) && n(/brand/i) !== String(v.relatedVendors.length + (pg.brands?.items?.filter((x) => x.mark).length ?? 0))) c.warn(`hero stat for brands (${n(/brand/i)}) does not match the brand tiles (${v.relatedVendors.length + (pg.brands?.items?.filter((x) => x.mark).length ?? 0)})`);
 }
 
 export function validateService(v: Service): Validation {

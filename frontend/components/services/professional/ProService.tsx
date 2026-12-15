@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { format, getDictionary } from "@/lib/content/dictionary";
+import { getDictionary } from "@/lib/content/dictionary";
 import { pillarPath, quoteHref, servicePath } from "@/lib/content/links";
 import type { ProfessionalServiceBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import Faq from "../shared/Faq";
 import ServiceHero from "../shared/ServiceHero";
-import { ServicePager, SvChip, SvCta, splitAccent } from "../shared/Shell";
+import { ServicePager, SvCta, splitAccent } from "../shared/Shell";
 import SpyList from "./SpyList";
 
 const Doc = () => (
@@ -40,7 +40,6 @@ export default function ProService({ locale, pillar, service, siblings }: { loca
     const [before, accent] = splitAccent(t.sections[key].title);
     return (
       <div className="pro-s-head">
-        <SvChip>{t.sections[key].label}</SvChip>
         <h2 className="pro-s-title sv-title" id={id}>{before}<span className="sv-title-accent">{accent}</span></h2>
       </div>
     );
@@ -52,7 +51,7 @@ export default function ProService({ locale, pillar, service, siblings }: { loca
         hero={service.hero}
         art={service.art}
         primary={{ href: quoteHref(locale, service.name), label: service.cta.button }}
-        secondary={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: format(dict.hero.allOf, { pillar: pillar.name }) }}
+        back={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: pillar.name }}
       />
       <div className="sv-section pro-story-wrap" data-nav="light">
         <div className="sv-wrap pro-story">

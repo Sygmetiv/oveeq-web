@@ -12,6 +12,7 @@ import "@/styles/pages/technology.css";
 import "@/styles/pages/technology-overrides.css";
 import "@/styles/pages/technology-shared.css";
 import "@/styles/pages/technology-vendor-detail.css";
+import "@/styles/pages/technology-intro.css";
 import "@/styles/pages/technology-cybersecurity.css";
 import "@/styles/pages/technology-cyber-console.css";
 import "@/styles/pages/technology-cyber-vendor.css";

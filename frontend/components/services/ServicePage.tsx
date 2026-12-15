@@ -1,4 +1,4 @@
-import { getDictionary, format } from "@/lib/content/dictionary";
+import { getDictionary } from "@/lib/content/dictionary";
 import { pillarPath, quoteHref } from "@/lib/content/links";
 import type { Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
@@ -32,7 +32,7 @@ export default async function ServicePage({ locale, pillar, service, siblings }:
         hero={service.hero}
         art={service.art}
         primary={{ href: quoteHref(locale, service.name), label: service.cta.button }}
-        secondary={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: format(t.hero.allOf, { pillar: pillar.name }) }}
+        back={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: pillar.name }}
       />
       <section className="sv-section">
         <div className="sv-wrap">

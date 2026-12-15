@@ -1,4 +1,4 @@
-import { format, getDictionary } from "@/lib/content/dictionary";
+import { getDictionary } from "@/lib/content/dictionary";
 import { pillarPath, quoteHref } from "@/lib/content/links";
 import type { HardwareServiceBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
@@ -33,7 +33,7 @@ export default async function HardwareService({ locale, pillar, service, sibling
         hero={service.hero}
         art={service.art}
         primary={{ href: quoteHref(locale, service.name), label: service.cta.button }}
-        secondary={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: format(dict.hero.allOf, { pillar: pillar.name }) }}
+        back={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: pillar.name }}
       />
       <section className="sv-section hw-sec" id="spec" aria-labelledby="hw-spec-title" data-nav="light">
         <div className="sv-wrap">

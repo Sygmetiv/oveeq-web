@@ -6,6 +6,7 @@ import type { Service } from "@/lib/content/types";
  * TODO(client): approve every FAQ answer before `faq.verified` is set to true (FAQ JSON-LD is only written then).
  * TODO(i18n): add the Arabic text under `ar`. Not translated yet.
  * TODO(client): confirm the specification rows, sizing questions, environments and delivery steps match how OVEEQ works.
+ * TODO(client): confirm every statement in `page` that depends on OVEEQ's real services, ranges and terms.
  * `summary` is the original card text from the old Services page: keep it as the base copy.
  */
 export const communication: Service = {
@@ -17,17 +18,50 @@ export const communication: Service = {
   icon: "communication",
   art: "communication",
   summary: "IP telephony, unified communications platforms, video conferencing infrastructure, and intercom systems.",
+  heroArt: "scene-communication",
   hero: {
-    eyebrow: "Hardware & Infrastructure",
-    headline: { before: "Communication systems", highlight: "your teams will use." },
-    paragraph: "IP telephony, unified communications, video conferencing rooms and intercom, specified for how people in your offices and meeting rooms really talk to each other.",
-    stats: [
-      { value: "6", label: "Specification areas" },
-      { value: "4", label: "Delivery steps" },
-      { value: "3", label: "Related brands" },
+    "eyebrow": "Communication Systems",
+    "headline": {
+      "before": "Communication systems",
+      "highlight": "your teams will use."
+    },
+    "paragraph": "Voice, meeting and collaboration equipment, specified, supplied and installed so it works the first time people use it.",
+    "stats": [
+      {
+        "value": "3",
+        "label": "Supply areas"
+      },
+      {
+        "value": "5",
+        "label": "Brands we specify"
+      },
+      {
+        "value": "4",
+        "label": "Delivery steps"
+      }
     ],
+    "chips": [
+      "Voice and telephony",
+      "Meeting rooms and video",
+      "Headsets and devices"
+    ],
+    "chipLinks": [
+      {
+        "icon": "voice",
+        "target": "supply-voice"
+      },
+      {
+        "icon": "meeting",
+        "target": "supply-meeting"
+      },
+      {
+        "icon": "headset",
+        "target": "supply-headset"
+      }
+    ]
   },
-  relatedVendors: ["avaya", "ribbon", "logitech"],
+  // TODO(client): confirm which brands OVEEQ specifies; each is traceable to its own file in content/vendors.
+  relatedVendors: ["avaya", "ribbon", "logitech", "cisco", "microsoft"],
   blocks: {
     kind: "hardware",
     code: "HW-04",
@@ -106,25 +140,301 @@ export const communication: Service = {
     ],
   },
   faq: {
-    items: [
+    "items": [
       {
-        question: "Can we keep our existing phone numbers?",
-        answer: "Usually, yes. Moving numbers depends on your current provider, and we check the details with you before planning the change.",
+        "question": "What is the difference between IP telephony and cloud calling?",
+        "answer": "IP telephony usually runs on a platform you host at your sites. Cloud calling runs it as a service from the provider. The better fit depends on your sites, your network and how much you want to manage yourself."
       },
       {
-        question: "Do we need new equipment in every meeting room?",
-        answer: "Not always. We look at each room's size and use, and recommend only what the room needs.",
+        "question": "How do you equip a meeting room?",
+        "answer": "We start from the size of the room and how it is used, then choose the camera, audio and display to match. We also check the network points and the meeting platform your team uses."
       },
       {
-        question: "Can this work with the collaboration tools we already use?",
-        answer: "Often, yes. We check compatibility with your current tools first. Our Collaboration Platforms service covers the software side.",
+        "question": "Can our network carry voice and video well?",
+        "answer": "Usually, if it is set up for it. We check how busy your links are and whether voice traffic is prioritised, and recommend changes before equipment goes in."
       },
       {
-        question: "Who looks after the system once it is installed?",
-        answer: "Your team can administer it with the notes we hand over, or we can discuss support with you. We agree this for each project.",
-      },
+        "question": "How is a move from an old phone system handled?",
+        "answer": "We run the new platform alongside the old one, test it with a small group, then move users in stages at times we agree with you. The old system stays available until you are comfortable."
+      }
     ],
-    verified: false,
+    "verified": false
+  },
+  // Composed page sections (components/services/sections). Each is optional: a section shows only when its data exists.
+  // TODO(client): confirm the services, the supply descriptions and the brands, and approve every FAQ answer.
+  page: {
+    "overview": {
+      "heading": "Communication systems, specified and supported",
+      "highlight": "in Saudi Arabia.",
+      "intro": "OVEEQ is based in Riyadh. We specify, supply and support voice, meeting-room and collaboration equipment for Saudi organisations, planned around how your people talk to each other.",
+      "points": [
+        {
+          "icon": "communication",
+          "title": "Riyadh-based team",
+          "text": "Local engineers who survey, install and support your equipment."
+        },
+        {
+          "icon": "collaboration",
+          "title": "Fitted to each room",
+          "text": "Equipment chosen for the size and use of every room, office and branch."
+        },
+        {
+          "icon": "managed-it",
+          "title": "One accountable team",
+          "text": "The same people assess, supply, configure and support it."
+        },
+        {
+          "icon": "system-integration",
+          "title": "Vendor independent",
+          "text": "We recommend a brand only where it fits your design."
+        }
+      ],
+      "illustration": "communication",
+      "illustrationLabel": "Illustration of a desk phone, a video display with two people and a speech bubble",
+      "pills": [
+        "Voice",
+        "Meeting rooms",
+        "Devices"
+      ],
+      "callout": "Already have a phone system or meeting rooms? We review them first. Some equipment can stay and be connected to what is new, and we will tell you which is which and why.",
+      "banner": {
+        "tagline": "From the first room visit to the first clear call.",
+        "cta": "Start with a conversation"
+      }
+    },
+    "challenges": {
+      "title": "Communication problems we hear most often",
+      "highlight": "most often",
+      "paragraph": "Most start as small annoyances that people learn to work around.",
+      "items": [
+        {
+          "title": "Poor or inconsistent call quality",
+          "icon": "call"
+        },
+        {
+          "title": "An ageing phone system",
+          "icon": "ageing"
+        },
+        {
+          "title": "Meeting rooms that are hard to use",
+          "icon": "room"
+        },
+        {
+          "title": "Separate tools for voice and video",
+          "icon": "tools"
+        },
+        {
+          "title": "Branches that cannot reach head office easily",
+          "icon": "branch"
+        }
+      ]
+    },
+    "continuity": {
+      "title": "Keep calls and meetings running",
+      "highlight": "running",
+      "paragraph": "Two habits that keep communication dependable, each planned around the calls and rooms your people cannot work without.",
+      "items": [
+        {
+          "title": "Redundancy and failover",
+          "icon": "failover",
+          "protects": "Calls and meetings when a link or a server is unavailable.",
+          "we": "Plan a second route or a fallback for calls, and write down how it switches.",
+          "tested": "We test the fallback in a planned call and confirm it connects."
+        },
+        {
+          "title": "Monitoring",
+          "icon": "monitoring",
+          "protects": "Your view of platforms, links and devices in daily use.",
+          "we": "Set up monitoring, agree what should raise an alert and who sees it.",
+          "tested": "We trigger a test alert and confirm the right person receives it."
+        }
+      ]
+    },
+    "supply": {
+      "title": "Gear we specify, supply and install",
+      "highlight": "supply and install",
+      "paragraph": "Each area is sized to your sites and delivered with the same four steps.",
+      "panels": [
+        {
+          "title": "Voice and telephony",
+          "icon": "voice",
+          "blurb": "We choose IP telephony platforms, session border controllers and handsets around your sites and the way calls are routed.",
+          "bestFor": "Offices and branches replacing or extending a phone system.",
+          "cta": "Ask about voice",
+          "items": [
+            "IP telephony platforms",
+            "Session border controllers",
+            "Desk phones and handsets",
+            "Calling for Microsoft Teams"
+          ]
+        },
+        {
+          "title": "Meeting rooms and video",
+          "icon": "meeting",
+          "blurb": "We size room systems to the room, from huddle spaces to boardrooms, with the cameras, audio and displays that suit each.",
+          "bestFor": "Huddle rooms, meeting rooms and boardrooms.",
+          "cta": "Ask about meeting rooms",
+          "items": [
+            "Conferencing bars",
+            "Room systems and cameras",
+            "Displays and audio",
+            "Support for Microsoft Teams and Zoom"
+          ]
+        },
+        {
+          "title": "Headsets and everyday devices",
+          "icon": "headset",
+          "blurb": "We equip desks and home offices with the headsets and webcams people use every day.",
+          "bestFor": "Office and hybrid staff.",
+          "cta": "Ask about devices",
+          "items": [
+            "Headsets",
+            "Webcams for business",
+            "Speakerphones",
+            "Accessories for desk and home"
+          ]
+        }
+      ]
+    },
+    "capabilities": {
+      "title": "Our communication services",
+      "highlight": "communication services",
+      "paragraph": "What we do around the equipment, from the first room visit to the day-to-day.",
+      "layout": "centered",
+      "items": [
+        {
+          "title": "Needs and room assessment",
+          "icon": "assess",
+          "text": "We visit your rooms and review how people communicate today."
+        },
+        {
+          "title": "Platform selection",
+          "icon": "platform",
+          "text": "We compare platforms and devices against how your teams actually talk."
+        },
+        {
+          "title": "Installation and cabling",
+          "icon": "install",
+          "text": "We install and cable equipment tidily, and test every room."
+        },
+        {
+          "title": "Integration with existing systems",
+          "icon": "integrate",
+          "text": "We connect new equipment to the phone system and meeting tools you already use."
+        },
+        {
+          "title": "Support and device lifecycle",
+          "icon": "managed",
+          "text": "We support the equipment and plan replacements as it ages."
+        }
+      ]
+    },
+    "benefits": {
+      "title": "Why well-planned communication pays off",
+      "highlight": "pays off",
+      "paragraph": "What changes once rooms and phones simply work.",
+      "items": [
+        {
+          "title": "Works the first time",
+          "text": "Rooms and phones are tested before handover, so people can just use them.",
+          "icon": "resilience",
+          "featured": true
+        },
+        {
+          "title": "Clear calls and video",
+          "text": "Audio and cameras suited to each room, planned with the network that carries them.",
+          "icon": "performance"
+        },
+        {
+          "title": "Simple to use",
+          "text": "Rooms behave the same way, so people do not need training for each one.",
+          "icon": "security"
+        },
+        {
+          "title": "Room to grow",
+          "text": "More rooms, branches and users can be added without starting over.",
+          "icon": "growth"
+        }
+      ],
+      "promise": {
+        "text": "Equipment tested in the room before anyone needs it.",
+        "cta": "Talk to an engineer"
+      },
+      "featureArt": "calls"
+    },
+    "brands": {
+      "title": "Brands we specify",
+      "highlight": "we specify",
+      "paragraph": "We pick on fit, not on brand. Open a brand page to see what we do with it.",
+      "items": [
+        {
+          "vendor": "avaya",
+          "line": "Telephony and customer experience platforms."
+        },
+        {
+          "vendor": "ribbon",
+          "line": "Session border controllers and voice networking."
+        },
+        {
+          "vendor": "logitech",
+          "line": "Conferencing bars, room systems and webcams."
+        },
+        {
+          "vendor": "cisco",
+          "line": "Collaboration, alongside networking and security."
+        },
+        {
+          "vendor": "microsoft",
+          "line": "Microsoft Teams as the calling and meeting platform."
+        }
+      ]
+    },
+    "process": {
+      "title": "Four steps from room visit to support",
+      "highlight": "room visit to support",
+      "paragraph": "The same path every time, so you always know what comes next.",
+      "steps": [
+        {
+          "title": "Assess rooms and needs",
+          "text": "We visit your sites and map how people call and meet today.",
+          "icon": "assess"
+        },
+        {
+          "title": "Choose and design",
+          "text": "We select platforms and devices and draw each room.",
+          "icon": "plan"
+        },
+        {
+          "title": "Supply and configure",
+          "text": "We source the equipment, stage it and configure it before it reaches you.",
+          "icon": "procure"
+        },
+        {
+          "title": "Install, test and support",
+          "text": "We install, test every room and stay available for changes.",
+          "icon": "deploy"
+        }
+      ]
+    },
+    "related": {
+      "title": "Services that go with this one",
+      "highlight": "go with this one",
+      "paragraph": "These are the services most often planned alongside it.",
+      "slugs": [
+        "networking",
+        "workstations",
+        "power-dc"
+      ]
+    },
+    "faq": {
+      "title": "Common questions",
+      "paragraph": "Short answers to what people usually ask first."
+    },
+    "contact": {
+      "call": "Call us",
+      "whatsapp": "WhatsApp",
+      "quote": "Request a quote"
+    }
   },
   cta: { tag: "Updating how your teams talk?", title: "Tell us about your offices and meeting rooms and we will suggest a fitting set-up.", button: "Get a quote" },
   seo: {

@@ -228,6 +228,8 @@ export type ServiceHero = {
   stats: { value: string; label: string }[];
   /** Optional row of pill chips under the buttons (the topics the page covers) */
   chips?: string[];
+  /** Optional: turns the chips into icon tiles that jump to a section (same order as `chips`). `target` is a section id, `icon` a filled mini illustration. */
+  chipLinks?: { icon: SupplyIconKey | "backup"; target: string }[];
 };
 export type ServiceCta = { tag: string; title: string; button: string };
 export type Faq = { items: { question: string; answer: string }[]; verified: boolean };
@@ -341,30 +343,62 @@ export type ServicePillar = {
 
 // ---- Composed service page (optional): problem, solution, proof, next step ----
 /** Small filled icons for the "challenges" chips */
-export type ChallengeIconKey = "ageing" | "capacity" | "recovery" | "backup" | "cost";
+export type ChallengeIconKey = "ageing" | "capacity" | "recovery" | "backup" | "cost" | "wifi" | "visibility" | "gap" | "growth" | "remote" | "call" | "room" | "tools" | "branch" | "onboard" | "fleet" | "mismatch" | "lost" | "power" | "heat" | "tangle";
 /** Small filled icons for the capability cards */
-export type CapabilityIconKey = "rack" | "blade" | "virtual" | "shared-storage" | "file-backup" | "recovery";
-export type ContinuityIconKey = "backup" | "continuity" | "disaster";
-export type SupplyIconKey = "servers" | "storage" | "datacentre";
+export type CapabilityIconKey = "rack" | "blade" | "virtual" | "shared-storage" | "file-backup" | "recovery" | "optimise" | "wireless" | "protection" | "design" | "managed" | "assess" | "sizing" | "policy" | "migrate" | "platform" | "install" | "integrate" | "select" | "imaging" | "deploy" | "refresh" | "labelling" | "monitor";
+export type ContinuityIconKey = "backup" | "continuity" | "disaster" | "monitoring" | "failover" | "support";
+export type SupplyIconKey = "servers" | "storage" | "datacentre" | "switching" | "wireless" | "security" | "cabling" | "firewall" | "appprotect" | "management" | "voice" | "meeting" | "headset" | "laptop" | "peripherals" | "specialist" | "power" | "cooling" | "cableplant";
+export type OverviewArtKey = "servers-storage" | "networking" | "security" | "communication" | "workstations" | "power";
+export type BenefitIconKey = "performance" | "cost" | "resilience" | "growth" | "security";
+/** Large illustration of the featured benefit card */
+export type BenefitFeatureKey = "continuity" | "network" | "calls" | "fleet";
 export type ProcessIconKey = "assess" | "plan" | "procure" | "deploy";
-export type ServicePageHead = { label: string; title: string; paragraph?: string };
+export type ServicePageHead = { label?: string; /** The accent-coloured end of `title` (defaults to its last two or three words) */ highlight?: string; title: string; paragraph?: string };
 /**
  * Optional section data for the composed service page (components/services/sections). Every part is optional:
  * a section renders only when its data exists, so each template can pick the sections it needs.
  */
 export type ServicePage = {
-  /** Dark tagline card (with a button) beside one to three short paragraphs */
-  overview?: { tagline: string; cta: string; paragraphs: string[] };
+  /**
+   * Overview: heading with an accent phrase, an intro, four icon points, a filled illustration in an oval panel with floating pills,
+   * an optional callout and a slim dark banner with a button. `lang` is the language of this text ("en" unless an `ar` block overrides it):
+   * on /ar the section is hidden until Arabic text exists.
+   */
+  overview?: {
+    lang?: "en" | "ar";
+    heading: string;
+    highlight: string;
+    intro: string;
+    points: { icon: IconKey; title: string; text: string }[];
+    /** A picture for the oval panel (labels are part of the picture). Without it the drawn `illustration` and its `pills` are shown. */
+    image?: { src: string; alt: string; width?: number; height?: number };
+    illustration: OverviewArtKey;
+    illustrationLabel: string;
+    pills: string[];
+    callout?: string;
+    banner?: { tagline: string; cta: string };
+  };
   challenges?: ServicePageHead & { items: { title: string; icon: ChallengeIconKey }[] };
   approach?: ServicePageHead & { steps: { title: string }[] };
   /** "Keep running when things fail": three cards (what it protects, what we do, how it is tested). No recovery-time promises. */
   continuity?: ServicePageHead & { items: { title: string; icon: ContinuityIconKey; protects: string; we: string; tested: string }[] };
   /** Three tall panels on a dark band, each with 4 to 5 items */
-  supply?: ServicePageHead & { panels: { title: string; icon: SupplyIconKey; items: string[] }[] };
-  capabilities?: ServicePageHead & { items: { title: string; text: string; icon: CapabilityIconKey }[] };
-  benefits?: ServicePageHead & { items: { title: string; text: string }[] };
+  supply?: ServicePageHead & { panels: { title: string; icon: SupplyIconKey; /** One sentence: what OVEEQ does in this area */ blurb?: string; /** Who needs it */ bestFor?: string; /** Pill link label */ cta?: string; items: string[] }[]; /** Optional slim strip under the panels (a fourth, smaller area) */ strip?: { title: string; icon: SupplyIconKey; blurb?: string; cta?: string; items: string[] } };
+  capabilities?: ServicePageHead & { items: { title: string; text: string; icon: CapabilityIconKey }[]; /** "centered": rows of three, an incomplete last row is centred */ layout?: "centered" };
+  /** Bento: the `featured` item is the large card. `promise` is the pill strip below. No figures. */
+  benefits?: ServicePageHead & { items: { title: string; text: string; icon?: BenefitIconKey; featured?: boolean }[]; /** Illustration of the featured card (default: "continuity") */ featureArt?: BenefitFeatureKey; promise?: { text: string; cta: string } };
   /** Heading of the brand strip (the logos come from `relatedVendors`); `items` gives each brand its one line */
-  brands?: ServicePageHead & { items?: { vendor: string; line: string }[] };
+  brands?: ServicePageHead & {
+    items?: {
+      vendor: string;
+      line: string;
+      /** A brand without its own vendor page or logo file: shown as a text mark and linked to `linkVendor` */
+      mark?: string;
+      linkVendor?: string;
+    }[];
+    /** Tiles per row on desktop (default 3) */
+    columns?: 3 | 4;
+  };
   /** Heading of the process section. `steps` (with illustrations) wins over `blocks.deliveryPath`. */
   process?: ServicePageHead & { steps?: { title: string; text: string; icon: ProcessIconKey }[] };
   related?: ServicePageHead & { slugs: string[] };

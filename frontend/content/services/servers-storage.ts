@@ -28,6 +28,12 @@ export const serversStorage: Service = {
       { value: "4", label: "Delivery steps" },
     ],
     chips: ["Servers", "Storage", "Backup and recovery", "Data centre essentials"],
+    chipLinks: [
+      { icon: "servers", target: "supply-servers" },
+      { icon: "storage", target: "supply-storage" },
+      { icon: "backup", target: "continuity" },
+      { icon: "datacentre", target: "supply-datacentre" },
+    ],
   },
   // TODO(client): confirm which brands OVEEQ specifies for servers and storage. HPE is left out until its server and storage range is confirmed.
   relatedVendors: ["dell", "synology", "exagrid", "vmware", "microsoft", "veeam", "acronis", "veritas", "red-hat"],
@@ -137,17 +143,30 @@ export const serversStorage: Service = {
   // Composed page sections (components/services/sections). Each is optional: a section shows only when its data exists.
   // TODO(client): confirm every statement below that depends on OVEEQ's real terms, ranges and services.
   page: {
+    // TODO(client): confirm the Riyadh-based team, the "same people" and the vendor-independence statements, and the existing-server review offer
     overview: {
-      tagline: "Right-sized infrastructure, from the first audit to the last cable.",
-      cta: "Start with a conversation",
-      paragraphs: [
-        "We begin by defining what you need to store, who needs to reach it and how it must be protected. Only then do we decide whether the right answer is on-premises, in the cloud or a mix of both.",
-        "If you already own servers, we can review them first. Some can be tuned and kept, others are better replaced, and we will tell you which is which and why.",
+      heading: "Servers and storage, specified and supported",
+      highlight: "in Saudi Arabia.",
+      intro: "OVEEQ is based in Riyadh. We specify, supply and support servers and storage for Saudi organisations, as part of one vendor-independent design. We define what you need to store and protect first, then decide whether on-premises, cloud or both fits.",
+      points: [
+        { icon: "cyber-consulting", title: "Riyadh-based team", text: "Local engineers who plan, deploy and support your platform." },
+        { icon: "data-analytics", title: "Sized to your workloads", text: "Chosen around what you store, who reaches it and how you will grow." },
+        { icon: "managed-it", title: "One accountable team", text: "The same people audit, supply, install and support it." },
+        { icon: "system-integration", title: "Vendor independent", text: "We recommend a brand only where it fits your design." },
       ],
+      // TODO(client): approve the picture (server racks, a NAS and a cloud with "Servers / Storage / Backup" labels)
+      image: { src: "/assets/images/servers-storage-overview.webp", alt: "Server racks and a storage unit connected to the cloud, with a shield for backup and protection", width: 1536, height: 1024 },
+      illustration: "servers-storage",
+      illustrationLabel: "Illustration of a server rack, a storage array and a cloud backup tile",
+      pills: ["Servers", "Storage", "Backup"],
+      callout: "Already own servers? We review them first. Some can be tuned and kept, others are better replaced, and we will tell you which is which and why.",
+      banner: { tagline: "Right-sized infrastructure, from the first audit to the last cable.", cta: "Start with a conversation" },
     },
     challenges: {
       label: "Challenges we solve",
       title: "Problems we hear most often",
+      highlight: "most often",
+      paragraph: "If one of these sounds familiar, the platform is probably due a review.",
       items: [
         { title: "Servers that are ageing and slowing down", icon: "ageing" },
         { title: "Storage running out sooner than planned", icon: "capacity" },
@@ -159,6 +178,7 @@ export const serversStorage: Service = {
     continuity: {
       label: "Resilience",
       title: "Keep running when things fail",
+      highlight: "when things fail",
       paragraph: "Three layers of protection, each planned around what your business cannot afford to lose.",
       items: [
         {
@@ -187,37 +207,66 @@ export const serversStorage: Service = {
     supply: {
       label: "What we supply",
       title: "Three areas we specify and supply",
+      highlight: "specify and supply",
       paragraph: "Each is sized to your workload and delivered with the same four steps.",
       panels: [
         {
           title: "Servers",
           icon: "servers",
+          // TODO(client): approve the description, "best for" line and button label of each panel
+          blurb: "We specify the processor, memory and form factor around the applications you run, then supply and install them.",
+          bestFor: "Teams running business applications, databases or virtual machines.",
+          cta: "Ask about servers",
           // TODO(client): confirm the blade, hyper-converged and custom ranges OVEEQ can supply
           items: ["Rack and tower servers", "Blade systems", "Hyper-converged systems", "Custom configurations"],
         },
         {
           title: "Storage",
           icon: "storage",
+          blurb: "We size capacity and speed for the data you hold today and the growth you expect, with protection built in.",
+          bestFor: "Organisations with growing file, database or backup data.",
+          cta: "Ask about storage",
           // TODO(client): confirm the all-flash, hybrid and software-defined options OVEEQ can supply
           items: ["NAS", "SAN", "All-flash arrays", "Hybrid SSD and HDD", "Software-defined storage"],
         },
         {
           title: "Data centre essentials",
           icon: "datacentre",
+          blurb: "We look after the room around the equipment, so power, cooling and cabling are planned with it and not after it.",
+          bestFor: "New server rooms, moves and refits.",
+          cta: "Talk to us",
           // TODO(client): confirm which data centre items OVEEQ supplies itself and which come through partners
           items: ["Racks and enclosures", "Power and cooling", "Structured cabling", "Design and build", "Backup and recovery set-up"],
         },
       ],
     },
+    // TODO(client): confirm these five services are the ones OVEEQ delivers for servers and storage, and approve each description
+    capabilities: {
+      title: "Our server and storage services",
+      highlight: "server and storage services",
+      paragraph: "What we do around the hardware, from the first review to the day-to-day.",
+      layout: "centered",
+      items: [
+        { title: "Server and storage assessment", icon: "assess", text: "We review what you run today and show where it is under strain." },
+        { title: "Sizing and selection", icon: "sizing", text: "We size servers and storage to your workloads and expected growth." },
+        { title: "Installation and configuration", icon: "install", text: "We install, configure and test everything in place." },
+        { title: "Data and workload migration", icon: "migrate", text: "We move data and workloads across in an agreed order." },
+        { title: "Managed support and refresh", icon: "managed", text: "We look after the estate and plan renewals as it ages." },
+      ],
+    },
     benefits: {
       label: "Benefits",
-      title: "What a well-matched platform gives you",
+      title: "Why a well-matched platform pays off",
+      highlight: "pays off",
+      paragraph: "What you notice once the hardware fits the work.",
       items: [
-        { title: "Performance", text: "Applications respond the way people expect, even in the busiest hour of the day." },
-        { title: "Lower running costs", text: "Right-sized equipment draws less power and takes less rack space than buying for a worst case." },
-        { title: "Resilience", text: "Failures are planned for, so one component going down does not stop the business." },
-        { title: "Room to grow", text: "Capacity and expansion paths are designed in from the start, so growth is a plan and not a project of its own." },
+        { title: "Performance", icon: "performance", text: "Applications respond the way people expect, even in the busiest hour of the day." },
+        { title: "Lower running costs", icon: "cost", text: "Right-sized equipment draws less power and takes less rack space than buying for a worst case." },
+        { title: "Resilience", icon: "resilience", featured: true, text: "Failures are planned for, so one component going down does not stop the business." },
+        { title: "Room to grow", icon: "growth", text: "Capacity and expansion paths are designed in from the start, so growth is a plan and not a project of its own." },
       ],
+      // TODO(client): approve the promise line
+      promise: { text: "A platform matched to your workload, planned for failure and ready to grow.", cta: "Talk to an engineer" },
     },
     brands: {
       label: "Brands",
@@ -239,6 +288,7 @@ export const serversStorage: Service = {
     process: {
       label: "How we work",
       title: "Four steps from first call to handover",
+      highlight: "first call to handover",
       paragraph: "The same path every time, so you always know what comes next.",
       steps: [
         { title: "Assess and design", text: "We list your applications, data and growth, then design the platform and show you the layout.", icon: "assess" },
@@ -247,7 +297,8 @@ export const serversStorage: Service = {
         { title: "Deploy, migrate and support", text: "We install, move your workloads across, test, hand over documents and stay available afterwards.", icon: "deploy" },
       ],
     },
-    related: { label: "Related services", title: "Services that go with this one", slugs: ["networking", "disaster-recovery", "managed-it"] },
+    related: { label: "Related services", title: "Services that go with this one",
+      highlight: "go with this one", paragraph: "Hardware rarely stands alone, so these are the services most often planned with it.", slugs: ["networking", "disaster-recovery", "managed-it"] },
     // TODO(client): add real project examples (title and short text) to show a Projects strip; it stays hidden until then
     faq: { label: "FAQ", title: "Common questions", paragraph: "Short answers to what people usually ask first." },
     contact: { call: "Call us", whatsapp: "WhatsApp", quote: "Request a quote" },

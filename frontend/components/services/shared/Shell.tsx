@@ -23,19 +23,15 @@ export function splitAccent(title: string, highlight?: string): [string, string]
   return [`${words.slice(0, -n).join(" ")} `, words.slice(-n).join(" ")];
 }
 
-/** Rounded chip with a dot: the eyebrow of every Services section. */
+/** Optional small text label in the accent colour: no pill, no dot, no border. Use it only when it adds something the heading does not say. */
 export function SvChip({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={`sv-chip ${className}`.trim()}>
-      <span className="sv-chip-dot" aria-hidden="true" />
-      {children}
-    </span>
-  );
+  return <span className={`sv-label ${className}`.trim()}>{children}</span>;
 }
 
-/** Section head: chip, bold title with an accent phrase, lead paragraph. `dark` is for navy bands, `center` centres it. */
+/** Section head: bold title with an accent phrase and a one-line intro. The data `label` is NOT rendered (the heading carries the section); pass `showLabel` only for a label that adds something the heading does not say. It is plain accent text, never a pill or dot. `dark` is for navy bands, `center` centres it. */
 export function SvHead({
   label,
+  showLabel = false,
   title,
   highlight,
   paragraph,
@@ -44,7 +40,8 @@ export function SvHead({
   center = false,
   as: Tag = "h2",
 }: {
-  label: string;
+  label?: string;
+  showLabel?: boolean;
   title: string;
   highlight?: string;
   paragraph?: string;
@@ -56,7 +53,7 @@ export function SvHead({
   const [before, accent] = splitAccent(title, highlight);
   return (
     <header className={["sv-head", dark && "sv-head-dark", center && "sv-head-center"].filter(Boolean).join(" ")}>
-      <SvChip>{label}</SvChip>
+      {showLabel && label && <SvChip>{label}</SvChip>}
       <Tag className="sv-title" id={id}>
         {before}
         <span className="sv-title-accent">{accent}</span>

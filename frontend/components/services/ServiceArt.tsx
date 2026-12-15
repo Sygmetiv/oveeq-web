@@ -13,6 +13,11 @@ export type ServiceArtKey =
   | "compass-roadmap"
   | "node-network"
   | "scene-servers-storage"
+  | "scene-networking"
+  | "scene-security"
+  | "scene-communication"
+  | "scene-workstations"
+  | "scene-power"
   | "servers-storage"
   | "networking"
   | "security-appliances"
@@ -32,7 +37,7 @@ export type ServiceArtKey =
   | "system-integration";
 
 export const SERVICE_ART_KEYS: ServiceArtKey[] = [
-  "rack-elevation", "compass-roadmap", "node-network", "scene-servers-storage",
+  "rack-elevation", "compass-roadmap", "node-network", "scene-servers-storage", "scene-networking", "scene-security", "scene-communication", "scene-workstations", "scene-power",
   "servers-storage", "networking", "security-appliances", "communication", "workstations", "power-dc",
   "it-deployment", "cyber-consulting", "cloud-migration", "managed-it", "disaster-recovery", "security-ops",
   "cloud-services", "cyber-software", "collaboration", "data-analytics", "system-integration",

@@ -10,6 +10,7 @@ import { buildMetadata } from "@/lib/metadata";
 import "@/styles/pages/technology.css";
 import "@/styles/pages/technology-overrides.css";
 import "@/styles/pages/technology-shared.css";
+import "@/styles/pages/technology-intro.css";
 import "@/styles/pages/sv-common.css";
 import "@/styles/pages/sv-hw.css";
 import "@/styles/pages/sv-pro.css";

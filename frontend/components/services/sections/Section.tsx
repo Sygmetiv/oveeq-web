@@ -22,7 +22,7 @@ export default function Section({
   return (
     <section className={cls} id={id} aria-labelledby={head ? `${id}-title` : undefined} data-nav={tone === "dark" ? "dark" : "light"}>
       <div className="sv-wrap">
-        {head && <SvHead label={head.label} title={head.title} paragraph={head.paragraph} id={`${id}-title`} dark={tone === "dark"} center={center} />}
+        {head && <SvHead label={head.label} title={head.title} highlight={head.highlight} paragraph={head.paragraph} id={`${id}-title`} dark={tone === "dark"} center={center} />}
         {children}
       </div>
     </section>

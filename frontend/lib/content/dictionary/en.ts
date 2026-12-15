@@ -87,6 +87,7 @@ export const en = {
       weDo: "What we do",
       howTested: "How it is tested",
       supplyAria: "What we supply",
+      bestFor: "Best for:",
       continuityAria: "Keeping running when things fail",
       projectsAria: "Projects",
       talkToUs: "Talk to us",

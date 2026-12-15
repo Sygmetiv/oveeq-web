@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { content } from "@/lib/content";
 import { quoteHref } from "@/lib/content/links";
-import { format, getDictionary } from "@/lib/content/dictionary";
+import { getDictionary } from "@/lib/content/dictionary";
 import type { Service, ServicePillar, ServiceTemplate, VendorSummary } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import ServiceHero from "../shared/ServiceHero";
@@ -15,7 +15,6 @@ import ChallengeChips from "./ChallengeChips";
 import RelatedServices from "./RelatedServices";
 import ServiceCtaBanner from "./ServiceCtaBanner";
 import ServiceFaq from "./ServiceFaq";
-import Breadcrumb from "./Breadcrumb";
 import ContinuityCards from "./ContinuityCards";
 import ProjectsStrip from "./ProjectsStrip";
 import ServiceOverview from "./ServiceOverview";
@@ -36,7 +35,7 @@ const SECTIONS: Record<SectionKey, (c: Ctx, tone: SectionTone) => ReactNode> = {
   continuity: ({ service, locale }, tone) => service.page?.continuity && <ContinuityCards data={service.page.continuity} locale={locale} tone={tone} />,
   supply: ({ service, locale }, tone) => service.page?.supply && <SupplyPanels data={service.page.supply} locale={locale} tone={tone} />,
   capabilities: ({ service, locale }, tone) => service.page?.capabilities && <CapabilityCards data={service.page.capabilities} locale={locale} tone={tone} />,
-  benefits: ({ service, locale }, tone) => service.page?.benefits && <BenefitCards data={service.page.benefits} locale={locale} tone={tone} />,
+  benefits: ({ service, locale }, tone) => service.page?.benefits && <BenefitCards data={service.page.benefits} locale={locale} topic={service.name} tone={tone} />,
   brands: ({ service, locale, vendors }, tone) => service.page?.brands && <BrandStrip head={service.page.brands} vendors={vendors} locale={locale} tone={tone} />,
   process: ({ service, locale }, tone) => {
     const steps = service.page?.process?.steps ?? (service.blocks?.kind === "hardware" ? service.blocks.deliveryPath : undefined);
@@ -51,7 +50,7 @@ const SECTIONS: Record<SectionKey, (c: Ctx, tone: SectionTone) => ReactNode> = {
 
 /** Section order and tone per template: light and dark bands alternate. A template can reorder, skip or re-tone sections here without new components. */
 export const SECTION_ORDER: Record<ServiceTemplate, [SectionKey, SectionTone][]> = {
-  hardware: [["overview", "light"], ["challenges", "tint"], ["continuity", "light"], ["supply", "dark"], ["benefits", "light"], ["brands", "tint"], ["process", "dark"], ["related", "light"], ["projects", "tint"], ["faq", "tint"], ["cta", "dark"]],
+  hardware: [["overview", "light"], ["challenges", "tint"], ["continuity", "light"], ["supply", "dark"], ["capabilities", "light"], ["benefits", "light"], ["brands", "tint"], ["process", "dark"], ["related", "light"], ["projects", "tint"], ["faq", "tint"], ["cta", "dark"]],
   professional: [["overview", "light"], ["challenges", "tint"], ["approach", "light"], ["benefits", "tint"], ["related", "light"], ["faq", "tint"], ["cta", "dark"]],
   digital: [["overview", "light"], ["challenges", "tint"], ["capabilities", "light"], ["benefits", "tint"], ["brands", "light"], ["related", "tint"], ["faq", "light"], ["cta", "dark"]],
 };
@@ -68,22 +67,25 @@ export default async function ComposedBody({ locale, pillar, service, siblings }
   const t = getDictionary(locale).services;
   const [vendors, related] = await Promise.all([getVendorTiles(service.relatedVendors, locale), loadRelated(service.page?.related?.slugs ?? [], locale)]);
   const ctx: Ctx = { locale, service, vendors, related };
+  // Hardware pages: two neighbouring bands of the same tone (e.g. services then benefits) alternate light and tint
+  const sections: [SectionKey, ReactNode][] = [];
+  let prevTone: SectionTone | undefined;
+  for (const [k, planned] of SECTION_ORDER[pillar.template]) {
+    const tone: SectionTone = pillar.template === "hardware" && planned === prevTone && planned !== "dark" ? (planned === "light" ? "tint" : "light") : planned;
+    const node = SECTIONS[k](ctx, tone);
+    if (node) { sections.push([k, node]); prevTone = tone; }
+  }
   return (
     <>
       <ServiceHero
         template={pillar.template}
         hero={service.hero}
         art={service.heroArt ?? service.art}
-        crumbs={<Breadcrumb locale={locale} trail={[{ name: pillar.name, href: `/${locale}${pillarPath(pillar.slug)}` }, { name: service.name }]} />}
         chipsAria={t.sec.chipsAria}
         primary={{ href: quoteHref(locale, service.name), label: service.cta.button }}
-        // TODO(client): confirm "Free consultation" is a real offer
-        secondary={{ href: quoteHref(locale, format(t.sec.consultTopic, { name: service.name })), label: t.sec.freeConsult }}
+        back={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: pillar.name }}
       />
-      {SECTION_ORDER[pillar.template].map(([k, tone]) => {
-        const node = SECTIONS[k](ctx, tone);
-        return node ? <Fragment key={k}>{node}</Fragment> : null;
-      })}
+      {sections.map(([k, node]) => <Fragment key={k}>{node}</Fragment>)}
       <ServicePager template={pillar.template} locale={locale} pillarName={pillar.name} pillarHref={pillarPath(pillar.slug)} list={siblings} current={service.slug} />
     </>
   );

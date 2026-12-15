@@ -373,8 +373,7 @@
 /* Hub teasers: one soft language for the three pillars (pill chip, pill button, rounded media), each in its pillar's accent */
 :root:has(.pg-services) .pt-kicker{display:flex;align-items:center;margin-bottom:20px}
 :root:has(.pg-services) .pt-num{display:none}
-:root:has(.pg-services) .pt-name{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:none;background:color-mix(in srgb,var(--vendor-accent) 10%,#fff);color:var(--vendor-ink)}
-:root:has(.pg-services) .pt-name::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--vendor-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--vendor-accent) 20%,transparent)}
+:root:has(.pg-services) .pt-name{display:inline-flex;align-items:center;gap:10px;padding:0;border-radius:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:none;background:none;color:var(--vendor-ink)}
 :root:has(.pg-services) .pt-hardware,:root:has(.pg-services) .pt-professional{background:linear-gradient(180deg,var(--vendor-tint) 0%,#fff 100%);color:rgba(4,6,15,.7)}
 :root:has(.pg-services) .pt-hardware .pt-title,:root:has(.pg-services) .pt-professional .pt-title{color:#04060f}
 :root:has(.pg-services) .pt-hl{color:var(--vendor-ink)}
@@ -383,8 +382,7 @@
 :root:has(.pg-services) .pt-hardware .pt-media,:root:has(.pg-services) .pt-professional .pt-media{border-radius:48px;box-shadow:0 26px 56px -24px color-mix(in srgb,var(--vendor-accent) 55%,transparent)}
 :root:has(.pg-services) .pt-digital{background:radial-gradient(60% 50% at 12% 0%,rgba(124,47,214,.3),transparent 70%),radial-gradient(50% 50% at 92% 80%,rgba(140,53,214,.26),transparent 70%),linear-gradient(180deg,#0b0524 0%,#171447 100%);color:#d5e6ff}
 :root:has(.pg-services) .pt-digital .pt-inner{border-radius:56px;background:rgba(255,255,255,.07);padding:clamp(24px,4vw,56px)}
-:root:has(.pg-services) .pt-digital .pt-name{background:rgba(255,255,255,.1);color:var(--vendor-ink-dark)}
-:root:has(.pg-services) .pt-digital .pt-name::before{background:var(--vendor-ink-dark);box-shadow:0 0 0 4px color-mix(in srgb,var(--vendor-glow) 28%,transparent)}
+:root:has(.pg-services) .pt-digital .pt-name{background:none;color:var(--vendor-ink-dark)}
 :root:has(.pg-services) .pt-digital .pt-title{color:#fff}
 :root:has(.pg-services) .pt-digital .pt-hl{background:linear-gradient(100deg,var(--vendor-ink-dark),var(--vendor-accent-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 :root:has(.pg-services) .pt-digital .pt-link{background:linear-gradient(135deg,var(--vendor-btn-from),var(--vendor-btn-to));color:#fff;border-radius:999px;box-shadow:0 10px 30px -8px color-mix(in srgb,var(--vendor-glow) 65%,transparent)}

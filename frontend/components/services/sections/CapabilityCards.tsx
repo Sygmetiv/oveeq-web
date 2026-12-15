@@ -12,7 +12,7 @@ export default function CapabilityCards({ data, locale, id = "capabilities", ton
   const t = getDictionary(locale).services.sec;
   return (
     <Section id={id} head={data} tone={tone}>
-      <ul className="sx-caps">
+      <ul className={data.layout === "centered" ? "sx-caps sx-caps-c" : "sx-caps"}>
         {data.items.map((c, i) => (
           <li className="sx-cap" key={c.title}>
             <span className="sx-cap-no" aria-hidden="true">{i + 1}</span>
