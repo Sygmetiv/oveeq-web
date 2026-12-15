@@ -86,12 +86,11 @@ export function SvButton({
   className?: string;
 }) {
   const variant = onDark ? "on-cta" : secondary ? "outline" : "primary";
-  return (
-    <Link href={href} className={`tx-btn tx-btn-${variant} sv-btn ${secondary ? "sv-btn-2" : ""} ${className}`.trim()}>
-      <span>{children}</span>
-      {arrow && <Arrow />}
-    </Link>
-  );
+  const cls = `tx-btn tx-btn-${variant} sv-btn ${secondary ? "sv-btn-2" : ""} ${className}`.trim();
+  const inner = (<><span>{children}</span>{arrow && <Arrow />}</>);
+  // In-page links are plain anchors: Next's Link does not scroll again when the hash is already in the address bar
+  if (href.startsWith("#")) return <a href={href} className={cls}>{inner}</a>;
+  return <Link href={href} className={cls}>{inner}</Link>;
 }
 
 /** Closing call to action: the shared Technology pill strip (PillCta), so every template ends the same way. */

@@ -99,9 +99,9 @@ export const PILLARS: ServicePillar[] = [
     name: "Professional Services",
     template: "professional",
     hubId: "professional",
-    // "Journey": warm cream surfaces, amber accent (the site gold, deepened so text and white-on-button reach 4.5:1), navy bands
-    theme: { accent: "#b45309", accentLight: "#e8a04c", deep: "#171447", glow: "#d6a374", tint: "#fdf6ec", ink: "#9a4a07", inkOnDark: "#f0b67a", btnFrom: "#b45309", btnTo: "#92400e", artAccent: "#0066ff" },
-    colors: { surface: "#fbf7ef", surfaceAlt: "#ffffff", line: "#e6dccb", decor: "#d6a374", decorText: "#8a5a1f" },
+    // "Journey": OVEEQ blue on deep navy, pale-blue surfaces and a cyan second colour (white on the button blue reaches 4.5:1). One place to recolour the whole category.
+    theme: { accent: "#0066ff", accentLight: "#3d8bff", deep: "#050a22", glow: "#22b8e6", tint: "#eef4ff", ink: "#0050d8", inkOnDark: "#8fbcff", btnFrom: "#0066ff", btnTo: "#0050d8", artAccent: "#22b8e6" },
+    colors: { surface: "#f3f7ff", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#22b8e6", decorText: "#0050d8" },
     icon: "managed-it",
     art: "compass-roadmap",
     image: {

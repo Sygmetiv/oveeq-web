@@ -17,6 +17,7 @@ import "@/styles/pages/sv-pro.css";
 import "@/styles/pages/sv-dg.css";
 import "@/styles/pages/sv-sections.css";
 import "@/styles/pages/sv-carousel.css";
+import "@/styles/pages/sv-pro-journey.css";
 import "@/styles/pages/sv-mobile.css";
 
 type Props = { params: Promise<{ locale: string; pillar: string; service: string }> };

@@ -20,6 +20,7 @@ export default function ServiceHero({
   secondary,
   back,
   chipsAria,
+  tone,
 }: {
   template: ServiceTemplate;
   hero: HeroData;
@@ -31,11 +32,14 @@ export default function ServiceHero({
   back?: { href: string; label: ReactNode };
   /** aria-label of the chip row */
   chipsAria?: string;
+  /** Override the tone (default: dark for Digital, light otherwise) */
+  tone?: "dark" | "light";
 }) {
+  const dark = tone ? tone === "dark" : template === "digital";
   const h = hero.headline;
   return (
     <PageHero
-      tone={template === "digital" ? "dark" : "light"}
+      tone={dark ? "dark" : "light"}
       calm
       eyebrow={hero.eyebrow}
       titleBefore={h.before}
@@ -47,7 +51,7 @@ export default function ServiceHero({
           <SvButton href={primary.href}>{primary.label}</SvButton>
           {secondary && <SvButton href={secondary.href} secondary arrow={false}>{secondary.label}</SvButton>}
           {back && (
-            <PillButton href={back.href} variant={template === "digital" ? "ghost" : "outline"} className="sv-btn sv-btn-2 sv-back-pill">
+            <PillButton href={back.href} variant={dark ? "ghost" : "outline"} className="sv-btn sv-btn-2 sv-back-pill">
               <span><span className="sv-back-arrow" aria-hidden="true">←</span> {back.label}</span>
             </PillButton>
           )}
@@ -73,7 +77,7 @@ export default function ServiceHero({
         ) : undefined
       }
       stats={hero.stats}
-      media={<ServiceArt name={art} className="sv-hero-art" dark={template === "digital"} />}
+      media={<ServiceArt name={art} className="sv-hero-art" dark={dark} />}
     />
   );
 }
