@@ -1,3 +1,4 @@
+import AutoCarousel from "./AutoCarousel";
 import Link from "next/link";
 import ServiceArt from "@/components/services/ServiceArt";
 import { getDictionary } from "@/lib/content/dictionary";
@@ -53,7 +54,7 @@ export default async function HardwarePillar({ locale, pillar, services }: { loc
       <section className="sv-section hw-sec" id="supply" aria-labelledby="hw-supply-title" data-nav="light">
         <div className="sv-wrap">
           <SvHead label={b.specify.label} title={b.specify.title} paragraph={b.specify.paragraph} id="hw-supply-title" />
-          <ol className="hw-panels">
+          <AutoCarousel className="hw-panels" label={b.specify.title}>
             {b.specify.columns.map((c, i) => (
               <li className="hw-panel" key={c.title}>
                 <span className="hw-panel-no" aria-hidden="true">{i + 1}</span>
@@ -61,7 +62,7 @@ export default async function HardwarePillar({ locale, pillar, services }: { loc
                 <p className="hw-panel-text">{c.text}</p>
               </li>
             ))}
-          </ol>
+          </AutoCarousel>
         </div>
       </section>
       <section className="sv-section hw-band" id="path" aria-labelledby="hw-path-title" data-nav="dark">

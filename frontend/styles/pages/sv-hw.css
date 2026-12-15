@@ -73,6 +73,11 @@
   :root:has(.pg-technology) .sv-hw .hw-checks { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  /* "Specify, source, supply": a swipeable carousel on phones; the next card peeks in from the side */
+  :root:has(.pg-technology) .sv-hw .hw-panels { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 32px; margin-inline: -32px; padding: 6px 32px 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  :root:has(.pg-technology) .sv-hw .hw-panels::-webkit-scrollbar { display: none; }
+  :root:has(.pg-technology) .sv-hw .hw-panels:focus-visible { outline: none; box-shadow: var(--sv-ring); border-radius: var(--shape-card-lg); }
+  :root:has(.pg-technology) .sv-hw .hw-panels > .hw-panel { flex: 0 0 min(82%, 340px); scroll-snap-align: start; }
   :root:has(.pg-technology) .sv-hw .hw-cards,
   :root:has(.pg-technology) .sv-hw .hw-feats,
   :root:has(.pg-technology) .sv-hw .hw-steps,
