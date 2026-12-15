@@ -1,3 +1,4 @@
+import MobileSnapRow from "../shared/MobileSnapRow";
 import { getDictionary } from "@/lib/content/dictionary";
 import type { ProcessIconKey, ServicePage } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
@@ -10,7 +11,7 @@ export default function ProcessSteps({ head, steps, locale, id = "process", tone
   const t = getDictionary(locale).services.sec;
   return (
     <Section id={id} head={head} tone={tone} center>
-      <ol className="hw-steps sx-proc" aria-label={t.pathAria} data-count={steps.length}>
+      <MobileSnapRow as="ol" className="hw-steps sx-proc" label={t.pathAria} labels={{ prev: t.carouselPrev, next: t.carouselNext }} dataCount={steps.length} dark>
         {steps.map((s, i) => (
           <li className="hw-step" key={s.title}>
             {s.icon && <SectionArt className="sx-proc-ico" icon={PROCESS_ICONS[s.icon]} viewBox="0 0 160 130" />}
@@ -19,7 +20,7 @@ export default function ProcessSteps({ head, steps, locale, id = "process", tone
             <p className="hw-step-text">{s.text}</p>
           </li>
         ))}
-      </ol>
+      </MobileSnapRow>
     </Section>
   );
 }

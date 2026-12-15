@@ -12,6 +12,7 @@ import "@/styles/pages/technology-overrides.css";
 import "@/styles/pages/technology-shared.css";
 import "@/styles/pages/sv-common.css";
 import "@/styles/pages/sv-hw.css";
+import "@/styles/pages/sv-carousel.css";
 import "@/styles/pages/sv-pro.css";
 import "@/styles/pages/sv-dg.css";
 

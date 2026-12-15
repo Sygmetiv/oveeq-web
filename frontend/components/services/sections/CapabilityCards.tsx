@@ -20,7 +20,8 @@ export default function CapabilityCards({ data, locale, id = "capabilities", ton
             <h3 className="sx-cap-title">{c.title}</h3>
             <p className="sx-cap-text">{c.text}</p>
             <Link className="sx-pill" href={quoteHref(locale, c.title)} aria-label={format(t.talkAbout, { name: c.title })}>
-              {t.talkToUs}
+              <span className="sx-pill-label">{t.talkToUs}</span>
+              <svg className="sx-pill-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Link>
           </li>
         ))}

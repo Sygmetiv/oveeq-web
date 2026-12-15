@@ -56,6 +56,8 @@
   .sx-cap-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); }
   .sx-cap-text { margin: 0; font-size: 15.5px; line-height: 1.7; font-weight: 300; color: var(--sv-text); }
   .sx-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-block-start: 8px; padding: 10px 24px; border-radius: var(--shape-pill); background: color-mix(in srgb, var(--vendor-accent) 12%, #fff); color: var(--vendor-ink); font-size: 14.5px; font-weight: 700; text-decoration: none; transition: background .3s ease, color .3s ease, transform .3s ease; }
+  .sx-pill-arrow { display: none; }
+  :root[dir='rtl'] .sx-pill-arrow { transform: scaleX(-1); }
   .sx-pill:focus-visible, .sx-rel-card:focus-visible, .sx-cta-pill:focus-visible { outline: none; box-shadow: var(--sv-ring); }
   @media (hover: hover) {
     .sx-cap:hover { transform: translateY(-6px); box-shadow: var(--sv-shadow-hover); }

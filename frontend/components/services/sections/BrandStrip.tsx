@@ -4,12 +4,12 @@ import { format, getDictionary } from "@/lib/content/dictionary";
 import { vendorPath } from "@/lib/content/links";
 import type { ServicePage, VendorSummary } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
+import BrandCarousel from "./BrandCarousel";
 import VendorTiles from "../shared/VendorTiles";
 import Section, { type SectionTone } from "./Section";
 
 /**
- * Real-colour vendor logos on soft oval tiles. With `head.items` each tile also has a one-line description and an "Explore" pill
- * that links to our own vendor page; without them it falls back to plain logo tiles.
+ * Real-colour vendor logos only (no cards, no buttons), each linking to our own vendor page. Five or more brands slide slowly; without `head.items` it falls back to plain logo tiles.
  */
 export default function BrandStrip({ head, vendors, locale, id = "brands", tone = "light" }: { head: NonNullable<ServicePage["brands"]>; vendors: VendorSummary[]; locale: Locale; id?: string; tone?: SectionTone }) {
   if (!vendors.length) return null;
@@ -29,20 +29,19 @@ export default function BrandStrip({ head, vendors, locale, id = "brands", tone 
     <Section id={id} head={head} tone={tone}>
       {/* TODO(client): confirm the brands OVEEQ specifies for this service and approve each one-line description */}
       {tiles.length ? (
-        <ul className={`sx-brands${head.columns === 4 ? " sx-brands-4" : ""}${tiles.length <= 2 ? " sx-brands-few" : ""}`} aria-label={getDictionary(locale).services.vendorsAria}>
+        <BrandCarousel region={getDictionary(locale).services.vendorsAria}>
           {tiles.map((x) => (
             <li className="sx-brand" key={x.key}>
-              {x.mark ? (
-                <span className="sx-brand-logo sx-brand-mark" aria-hidden="true">{x.mark}</span>
-              ) : (
-                <span className="sx-brand-logo"><Image src={x.vendor.logo.src} alt="" fill sizes="(max-width: 560px) 60vw, 180px" style={{ objectFit: "contain", objectPosition: "left center" }} /></span>
-              )}
-              <span className="sx-brand-name">{x.name}</span>
-              <span className="sx-brand-line">{x.line}</span>
-              <Link className="sx-pill" href={`/${locale}${vendorPath(x.vendor)}`} aria-label={format(t.exploreVendor, { name: x.name })}>{t.explore}</Link>
+              <Link className="sx-brand-link" href={`/${locale}${vendorPath(x.vendor)}`} aria-label={format(t.exploreVendor, { name: x.name })}>
+                {x.mark ? (
+                  <span className="sx-brand-logo sx-brand-mark" aria-hidden="true">{x.mark}</span>
+                ) : (
+                  <span className="sx-brand-logo"><Image src={x.vendor.logo.src} alt="" fill sizes="180px" style={{ objectFit: "contain" }} /></span>
+                )}
+              </Link>
             </li>
           ))}
-        </ul>
+        </BrandCarousel>
       ) : (
         <VendorTiles prefix="hw" vendors={vendors} locale={locale} />
       )}

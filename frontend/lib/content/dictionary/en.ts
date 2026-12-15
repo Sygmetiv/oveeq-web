@@ -75,6 +75,9 @@ export const en = {
     // Composed service page (components/services/sections): UI labels only. The page text is in content/services/*.ts.
     sec: {
       seeSupply: "See what we supply",
+      carouselPrev: "Previous",
+      carouselNext: "Next",
+      brandsMotionAria: "Brands, moving row",
       freeConsult: "Free consultation",
       consultTopic: "Free consultation: {name}",
       home: "Home",

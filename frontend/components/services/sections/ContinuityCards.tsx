@@ -1,3 +1,4 @@
+import MobileSnapRow from "../shared/MobileSnapRow";
 import { getDictionary } from "@/lib/content/dictionary";
 import type { ServicePage } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
@@ -10,7 +11,7 @@ export default function ContinuityCards({ data, locale, id = "continuity", tone 
   const t = getDictionary(locale).services.sec;
   return (
     <Section id={id} head={data} tone={tone}>
-      <ul className="sx-cont" aria-label={t.continuityAria}>
+      <MobileSnapRow className="sx-cont" label={t.continuityAria} labels={{ prev: t.carouselPrev, next: t.carouselNext }}>
         {data.items.map((c) => (
           <li className="sx-cont-card" key={c.title}>
             <SectionArt className="sx-cont-ico" icon={CONTINUITY_ICONS[c.icon]} viewBox="0 0 160 130" />
@@ -22,7 +23,7 @@ export default function ContinuityCards({ data, locale, id = "continuity", tone 
             </dl>
           </li>
         ))}
-      </ul>
+      </MobileSnapRow>
     </Section>
   );
 }

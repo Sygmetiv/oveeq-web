@@ -1,3 +1,4 @@
+import MobileSnapRow from "../shared/MobileSnapRow";
 import Link from "next/link";
 import { getDictionary } from "@/lib/content/dictionary";
 import { quoteHref } from "@/lib/content/links";
@@ -22,7 +23,7 @@ export default function SupplyPanels({ data, locale, id = "supply", tone = "dark
   const t = getDictionary(locale).services.sec;
   return (
     <Section id={id} head={data} tone={tone}>
-      <ul className="sx-sup" aria-label={t.supplyAria}>
+      <MobileSnapRow className="sx-sup" label={t.supplyAria} labels={{ prev: t.carouselPrev, next: t.carouselNext }} dark>
         {data.panels.map((p, i) => (
           <li className={`sx-sup-panel sx-sup-${i + 1} reveal`} id={`supply-${p.icon}`} key={p.title}>
             <span className="sx-sup-no" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
@@ -36,7 +37,7 @@ export default function SupplyPanels({ data, locale, id = "supply", tone = "dark
             <Link className="tx-btn tx-btn-on-cta sv-btn sx-sup-cta" href={quoteHref(locale, p.title)}><span>{p.cta ?? t.talkToUs}</span></Link>
           </li>
         ))}
-      </ul>
+      </MobileSnapRow>
       {data.strip && (
         <div className="sx-sup-strip reveal" id={`supply-${data.strip.icon}`}>
           <div className="sx-sup-strip-art" aria-hidden="true"><SectionArt className="sx-sup-strip-ico" icon={SUPPLY_ICONS[data.strip.icon]} viewBox="0 0 160 130" /></div>
