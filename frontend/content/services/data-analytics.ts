@@ -1,4 +1,6 @@
 import type { Service } from "@/lib/content/types";
+import { dataAnalyticsDeploy } from "./digital-content";
+import { dataAnalyticsDs } from "./ds-content";
 
 /**
  * Data Analytics & AI Platforms (Digital Solutions).
@@ -27,6 +29,8 @@ export const dataAnalytics: Service = {
       { value: "4", label: "Adoption steps" },
     ],
   },
+  deploy: dataAnalyticsDeploy,
+  ds: dataAnalyticsDs,
   relatedVendors: ["microsoft", "red-hat"],
   blocks: {
     kind: "digital",

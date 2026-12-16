@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/content/dictionary";
 import { quoteHref, servicePath } from "@/lib/content/links";
 import type { DigitalPillarBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
+import DsCategory from "../ds/DsCategory";
 import ServiceHero from "../shared/ServiceHero";
 import { SvCta, SvHead } from "../shared/Shell";
 import VendorTiles from "../shared/VendorTiles";
@@ -22,6 +23,7 @@ const Arrow = () => (
  */
 export default async function DgPillar({ locale, pillar, services }: { locale: Locale; pillar: ServicePillar; services: Service[] }) {
   const b = pillar.blocks as DigitalPillarBlocks;
+  if (b.hub && locale === "en") return <DsCategory locale={locale} pillar={pillar} services={services} />;
   const dict = getDictionary(locale).services;
   const t = dict.dg;
   const vendors = await getVendorTiles(pillar.relatedVendors, locale);

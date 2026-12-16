@@ -7,6 +7,7 @@ import HardwareService from "./hardware/HardwareService";
 import ProService from "./professional/ProService";
 import ItDeploymentPage from "./deployment/ItDeploymentPage";
 import DgService from "./digital/DgService";
+import DsService from "./ds/DsService";
 import ServiceHero from "./shared/ServiceHero";
 import { ServicePager, SvCta, SvHead, TEMPLATE_CLASS } from "./shared/Shell";
 
@@ -22,6 +23,8 @@ export default async function ServicePage({ locale, pillar, service, siblings }:
     <div className={`sv ${TEMPLATE_CLASS[tpl]} sv-light sv-service`} style={pillarStyle(pillar)} data-nav="light">
       {built && tpl === "hardware" ? (
         <HardwareService locale={locale} pillar={pillar} service={service} siblings={siblings} />
+      ) : built && tpl === "digital" && service.deploy && service.ds && locale === "en" ? (
+        <DsService locale={locale} pillar={pillar} service={service} siblings={siblings} />
       ) : built && tpl === "digital" ? (
         <DgService locale={locale} pillar={pillar} service={service} siblings={siblings} />
       ) : built && tpl === "professional" && service.deploy && locale === "en" ? (

@@ -1,4 +1,6 @@
 import type { Service } from "@/lib/content/types";
+import { cloudServicesDeploy } from "./digital-content";
+import { cloudServicesDs } from "./ds-content";
 
 /**
  * Cloud Services (Digital Solutions).
@@ -27,7 +29,9 @@ export const cloudServices: Service = {
       { value: "4", label: "Adoption steps" },
     ],
   },
-  relatedVendors: ["microsoft", "vmware", "red-hat"],
+  deploy: cloudServicesDeploy,
+  ds: cloudServicesDs,
+  relatedVendors: ["microsoft", "vmware", "red-hat", "veeam", "acronis", "veritas"],
   blocks: {
     kind: "digital",
     useCases: [

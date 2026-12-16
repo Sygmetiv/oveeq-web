@@ -10,6 +10,7 @@ import type { DeployHead, DeploySceneKey, Service, ServicePillar } from "@/lib/c
 import type { Locale } from "@/lib/i18n";
 import { CONTACT } from "@/lib/site";
 import { DEPLOY_ICONS, DeployHero } from "../art/DeployIcons";
+import { DigitalScene } from "../art/DigitalScenes";
 import BrandCarousel from "../sections/BrandCarousel";
 import Section from "../sections/Section";
 import ServiceFaq from "../sections/ServiceFaq";
@@ -28,12 +29,17 @@ const Arrow = () => (
 );
 const Art = ({ k, className = "dp-ico" }: { k: Exclude<DeploySceneKey, "hero">; className?: string }) => <SectionArt className={className} icon={DEPLOY_ICONS[k]} viewBox="0 0 160 130" />;
 /** Hero scene: the same dark-tone art wrapper the other Services heroes use. */
-function HeroArt({ label }: { label: string }) {
+const SCENE_KIND = { cloud: "cloud", cyber: "cyber", collab: "collab", data: "data", integration: "integration" } as const;
+function HeroArt({ label, scene }: { label: string; scene?: keyof typeof SCENE_KIND }) {
   return (
     <span className="sv-art dp-hero-art" data-tone="dark" role="img" aria-label={label}>
-      <svg viewBox="0 0 400 340" focusable="false" aria-hidden="true"><HeroScene /></svg>
+      <svg viewBox="0 0 400 340" focusable="false" aria-hidden="true">{scene ? <DigitalHeroScene kind={SCENE_KIND[scene]} /> : <HeroScene />}</svg>
     </span>
   );
+}
+function DigitalHeroScene({ kind }: { kind: "cloud" | "cyber" | "collab" | "data" | "integration" }) {
+  const id = useId().replace(/:/g, "");
+  return <DigitalScene id={id} kind={kind} />;
 }
 function HeroScene() {
   const id = useId().replace(/:/g, "");
@@ -103,7 +109,7 @@ export default async function ItDeploymentPage({ locale, pillar, service, siblin
               <Image src={d.hero.image.src} alt={d.hero.image.alt} width={d.hero.image.width} height={d.hero.image.height} priority sizes="(max-width: 1100px) 92vw, 600px" />
             </div>
           ) : (
-            <HeroArt label={d.hero.sceneLabel} />
+            <HeroArt label={d.hero.sceneLabel} scene={d.hero.scene} />
           )
         }
       />
@@ -264,7 +270,7 @@ export default async function ItDeploymentPage({ locale, pillar, service, siblin
         </MobileSnapRow>
       </Section>
 
-      <ServicePager template="professional" locale={locale} pillarName={pillar.name} pillarHref={pillarPath(pillar.slug)} list={siblings} current={service.slug} />
+      <ServicePager template={pillar.template} locale={locale} pillarName={pillar.name} pillarHref={pillarPath(pillar.slug)} list={siblings} current={service.slug} />
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { digitalHub } from "./digital-hub";
+import { proHub } from "./pro-hub";
 import type { ServicePillar } from "@/lib/content/types";
 
 /**
@@ -162,6 +164,7 @@ export const PILLARS: ServicePillar[] = [
         ],
         verified: false,
       },
+      hub: proHub,
     },
     seo: {
       title: "Professional IT & Cybersecurity Services in Saudi Arabia | OVEEQ",
@@ -175,9 +178,9 @@ export const PILLARS: ServicePillar[] = [
     name: "Digital Solutions",
     template: "digital",
     hubId: "digital",
-    // "Product": dark navy hero with a violet glow, light sections below, violet as the accent
-    theme: { accent: "#7c2fd6", accentLight: "#b07cff", deep: "#0b0524", glow: "#8c35d6", tint: "#f7f1ff", ink: "#6b21c8", inkOnDark: "#c4a3ff", btnFrom: "#7c2fd6", btnTo: "#5b21b6", artAccent: "#0066ff", glowStrength: 34 },
-    colors: { surface: "#f7f1ff", surfaceAlt: "#ffffff", line: "#e2d4f7", decor: "#8c35d6", decorText: "#6b21c8" },
+    // "Platform workspace": deep ink navy, electric blue primary and a teal secondary (the glow). Not shared with the other two categories.
+    theme: { accent: "#0a66ff", accentLight: "#4a9cff", deep: "#030a1a", glow: "#18d4c6", tint: "#f0f6fb", ink: "#0053d6", inkOnDark: "#7fe3da", btnFrom: "#0a66ff", btnTo: "#0050d6", artAccent: "#18d4c6", glowStrength: 36 },
+    colors: { surface: "#f0f6fb", surfaceAlt: "#ffffff", line: "#cfdbe8", decor: "#18d4c6", decorText: "#0053d6" },
     icon: "cloud-services",
     art: "node-network",
     image: {
@@ -231,6 +234,7 @@ export const PILLARS: ServicePillar[] = [
         { icon: "data-shield", title: "Security built in", text: "Sign-in, access and protection are planned together with each platform, not added afterwards." },
         { icon: "data-analytics", title: "Decisions on firmer ground", text: "Reports draw on the same data your teams work with, so people are looking at the same numbers." },
       ],
+      hub: digitalHub,
     },
     seo: {
       title: "Digital Solutions: Cloud, Security Software & Integration in Saudi Arabia | OVEEQ",

@@ -1,4 +1,6 @@
 import type { Service } from "@/lib/content/types";
+import { cyberSoftwareDeploy } from "./digital-content";
+import { cyberSoftwareDs } from "./ds-content";
 
 /**
  * Cybersecurity Software (Digital Solutions).
@@ -27,7 +29,9 @@ export const cyberSoftware: Service = {
       { value: "4", label: "Adoption steps" },
     ],
   },
-  relatedVendors: ["crowdstrike", "sophos", "trend-micro", "beyondtrust"],
+  deploy: cyberSoftwareDeploy,
+  ds: cyberSoftwareDs,
+  relatedVendors: ["crowdstrike", "sophos", "kaspersky", "trend-micro", "beyondtrust", "barracuda", "linkshadow", "gfi-software", "fortinet", "palo-alto-networks"],
   blocks: {
     kind: "digital",
     useCases: [

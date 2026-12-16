@@ -272,6 +272,22 @@ export type ProfessionalPillarBlocks = {
   /** "Ways to work with us": 3 cards, no prices, durations or SLAs */
   engagementModels: { label: string; title: string; paragraph: string; models: { title: string; text: string }[] };
   faq: Faq;
+  /** Optional hub layout (English only). Without it, or in another language, the standard category layout is used. */
+  hub?: ProfessionalHub;
+};
+export type ProfessionalHub = {
+  hero: { callouts: { icon: DeploySceneKey; label: string }[]; sceneLabel: string; floats: [string, string, string]; callback: string; whatsapp: string };
+  services: { head: DeployHead; firstStepLabel: string; items: { slug: string; checks: [string, string, string]; firstStep: string }[] };
+  lifecycle: { head: DeployHead; groups: { icon: DeploySceneKey; title: string; text: string; slugs: string[] }[]; note: string };
+  /** One "best for" line per arrangement, in the order of `engagementModels.models` */
+  bestFor: { label: string; lines: [string, string, string] };
+  technology: DeployHead;
+  sectors: { head: DeployHead; items: { scene: DeploySceneKey; title: string; text: string }[] };
+  whyOveeq: { head: DeployHead; items: { icon: DeploySceneKey; title: string; text: string }[] };
+  /** Shown after the four general questions (which stay at exactly four for the validator) */
+  moreFaq: { question: string; answer: string }[];
+  closing: { head: DeployHead; tag: string; callback: string; whatsapp: string; call: string; next: { head: string; steps: { title: string; text: string }[] } };
+  explore: { head: DeployHead; items: { target: "hardware-infrastructure" | "digital-solutions" | "technology"; scene: DeploySceneKey; title: string; text: string }[] };
 };
 export type ProfessionalServiceBlocks = {
   kind: "professional";
@@ -299,6 +315,18 @@ export type DigitalPillarBlocks = {
   map: { hubLabel: string; nodes: { serviceSlug: string; x: number; y: number }[] };
   /** "What changes for you": 3 qualitative cards */
   valueCards: { icon: IconKey; title: string; text: string }[];
+  /** Optional hub layout (English only). Without it, or in another language, the standard category layout is used. */
+  hub?: DigitalHub;
+};
+export type DigitalHub = {
+  hero: { sceneLabel: string; floats: [string, string, string, string, string]; metric: string };
+  stack: { head: DeployHead; chips: { label: string; serviceSlug: string }[]; panelTitle: string; talk: string; summary: string; empty: string; viewLabel: string };
+  explorer: { head: DeployHead; viewLabel: string; items: { serviceSlug: string; checks: [string, string, string] }[] };
+  bento: { head: DeployHead; connectTitle: string; tiles: { icon: DeploySceneKey; title: string; text: string }[]; fit: { title: string; text: string } };
+  brands: DeployHead;
+  board: { head: DeployHead; getLabel: string; steps: { icon: DeploySceneKey; title: string; text: string; get: string }[] };
+  faq: Faq;
+  closing: { head: DeployHead; tag: string; callback: string; whatsapp: string; call: string; next: { head: string; steps: { title: string; text: string }[] } };
 };
 export type DigitalServiceBlocks = {
   kind: "digital";
@@ -316,7 +344,7 @@ export type DigitalServiceBlocks = {
 export type DeploySceneKey = "hero" | "quick" | "network" | "server" | "security" | "storage" | "cloud" | "comms" | "assess" | "architect" | "deploy" | "support" | "doc" | "design" | "tested" | "handover" | "schedule" | "care" | "government" | "education" | "healthcare" | "finance" | "hospitality" | "retail" | "manufacturing" | "reliability" | "growth" | "running-cost" | "shield" | "layers" | "team" | "reuse" | "vendor";
 export type DeployHead = { title: string; /** Accent-coloured end of `title` */ highlight: string; paragraph?: string };
 export type DeploymentPage = {
-  hero: { /** Optional photo shown in place of the drawn hero scene */ image?: { src: string; alt: string; width: number; height: number }; callouts: { icon: DeploySceneKey; label: string }[]; callback: string; whatsapp: string; sceneLabel: string };
+  hero: { /** Optional photo shown in place of the drawn hero scene */ image?: { src: string; alt: string; width: number; height: number }; callouts: { icon: DeploySceneKey; label: string }[]; callback: string; whatsapp: string; sceneLabel: string; /** Which drawn scene to show when there is no photo (default: the infrastructure scene) */ scene?: "cloud" | "cyber" | "collab" | "data" | "integration" };
   brands: DeployHead;
   why: { head: DeployHead; paragraphs: string[]; quick: { label: string; question: string; answer: string }; blocks: { icon: DeploySceneKey; title: string; text: string }[] };
   solutions: { head: DeployHead; items: { scene: DeploySceneKey; title: string; summary: string; checks: string[]; /** Slug of an existing service page; the card links only when it resolves */ link?: string }[] };
@@ -330,6 +358,21 @@ export type DeploymentPage = {
   related: { head: DeployHead; slugs: string[] };
   /** The six questions shown on this page (the validated `faq` allows 3 to 4, so it keeps the first four for the standard layout and JSON-LD) */
   faq: Faq;
+};
+
+export type DsTemplate = "tour" | "catalogue" | "map";
+export type DsPage = {
+  template: DsTemplate;
+  /** tour: workload paths (pill tabs) */
+  paths?: { head: DeployHead; items: { title: string; outcome: string; text: string }[] };
+  /** tour: "where should we start?" picker */
+  picker?: { head: DeployHead; rows: { situation: string; start: string; questions: string[]; get: string }[] };
+  /** catalogue: filter categories, and the category index of each `deploy.solutions.items` entry */
+  catalogue?: { head: DeployHead; categories: string[]; map: number[] };
+  /** catalogue: two-card comparison */
+  compare?: { head: DeployHead; items: { title: string; text: string; points: string[]; link?: string }[] };
+  /** map: nodes of the integration map, one chapter per node (the chapters are the five steps) */
+  map?: { nodes: string[]; chapters: { node: number; title: string; text: string }[]; before: { title: string; points: string[] }; after: { title: string; points: string[] }; chips: { head: DeployHead; items: string[] } };
 };
 
 export type ServicePillar = {
@@ -451,6 +494,8 @@ export type Service = {
   blocks?: HardwareServiceBlocks | ProfessionalServiceBlocks | DigitalServiceBlocks;
   /** Optional composed-page sections (see ServicePage) */
   page?: ServicePage;
+  /** Optional Digital Solutions workspace page data (English only); the shared text lives in `deploy`, this adds the template-specific parts */
+  ds?: DsPage;
   /** Optional dedicated layout data for the IT Infrastructure Deployment page (English only; /ar keeps the standard layout) */
   deploy?: DeploymentPage;
   /** 3 to 4 items. JSON-LD (FAQPage) is only written when `verified` is true. */

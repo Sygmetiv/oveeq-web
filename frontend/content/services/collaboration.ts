@@ -1,4 +1,6 @@
 import type { Service } from "@/lib/content/types";
+import { collaborationDeploy } from "./digital-content";
+import { collaborationDs } from "./ds-content";
 
 /**
  * Collaboration Platforms (Digital Solutions).
@@ -27,7 +29,9 @@ export const collaboration: Service = {
       { value: "4", label: "Adoption steps" },
     ],
   },
-  relatedVendors: ["microsoft", "avaya", "logitech"],
+  deploy: collaborationDeploy,
+  ds: collaborationDs,
+  relatedVendors: ["microsoft", "avaya", "ribbon", "logitech"],
   blocks: {
     kind: "digital",
     useCases: [

@@ -12,9 +12,13 @@ import "@/styles/pages/technology-overrides.css";
 import "@/styles/pages/technology-shared.css";
 import "@/styles/pages/sv-common.css";
 import "@/styles/pages/sv-hw.css";
+import "@/styles/pages/sv-sections.css";
 import "@/styles/pages/sv-carousel.css";
 import "@/styles/pages/sv-pro-journey.css";
 import "@/styles/pages/sv-pro.css";
+import "@/styles/pages/sv-deploy.css";
+import "@/styles/pages/sv-ds.css";
+import "@/styles/pages/sv-pro-hub.css";
 import "@/styles/pages/sv-dg.css";
 
 type Props = { params: Promise<{ locale: string; pillar: string }> };

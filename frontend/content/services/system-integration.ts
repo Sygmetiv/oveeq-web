@@ -1,4 +1,6 @@
 import type { Service } from "@/lib/content/types";
+import { systemIntegrationDeploy } from "./digital-content";
+import { systemIntegrationDs } from "./ds-content";
 
 /**
  * System Integration (Digital Solutions).
@@ -27,6 +29,8 @@ export const systemIntegration: Service = {
       { value: "4", label: "Adoption steps" },
     ],
   },
+  deploy: systemIntegrationDeploy,
+  ds: systemIntegrationDs,
   relatedVendors: ["red-hat", "microsoft", "vmware"],
   blocks: {
     kind: "digital",

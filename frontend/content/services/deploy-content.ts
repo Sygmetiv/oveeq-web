@@ -12,6 +12,11 @@ type Scene = Exclude<DeploySceneKey, "hero">;
 export type DeploySpec = {
   /** Optional hero photo shown in place of the drawn scene */
   image?: NonNullable<DeploymentPage["hero"]["image"]>;
+  /** Drawn hero scene for pages without a photo */
+  scene?: NonNullable<DeploymentPage["hero"]["scene"]>;
+  sceneLabel?: string;
+  /** Replaces the default sector list */
+  sectors?: { scene: Scene; title: string; text: string }[];
   callouts: [string, string, string];
   brands: DeployHead;
   why: { head: DeployHead; paragraphs: [string, string]; quick: { question: string; answer: string }; blocks: { icon: Scene; title: string; text: string }[] };
@@ -28,7 +33,7 @@ export type DeploySpec = {
 
 export function deployPage(s: DeploySpec): DeploymentPage {
   const t = s.tags;
-  const sectors: { scene: Scene; title: string; text: string }[] = [
+  const sectors: { scene: Scene; title: string; text: string }[] = s.sectors ?? [
     { scene: "government", title: "Government", text: "Careful, well-documented work for public-facing and back-office teams." },
     { scene: "education", title: "Education", text: "Support that copes with many users across schools and campuses." },
     { scene: "healthcare", title: "Healthcare", text: "Handled with care for sensitive records that people need quickly." },
@@ -46,7 +51,8 @@ export function deployPage(s: DeploySpec): DeploymentPage {
       ],
       callback: "Request a callback",
       whatsapp: "Chat on WhatsApp",
-      sceneLabel: "Server racks, network links, a security shield and a checklist, drawn as one connected environment",
+      sceneLabel: s.sceneLabel ?? "Server racks, network links, a security shield and a checklist, drawn as one connected environment",
+      scene: s.scene,
     },
     brands: s.brands,
     why: { head: s.why.head, paragraphs: [...s.why.paragraphs], quick: { label: "Quick answer", ...s.why.quick }, blocks: s.why.blocks },

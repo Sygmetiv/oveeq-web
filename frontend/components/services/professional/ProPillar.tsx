@@ -4,6 +4,7 @@ import { quoteHref } from "@/lib/content/links";
 import type { ProfessionalPillarBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import ArrangementCards from "../journey/ArrangementCards";
+import ProHubPage from "./hub/ProHubPage";
 import JourneyThread from "../journey/JourneyThread";
 import PhaseTrack from "../journey/PhaseTrack";
 import ServiceJourneyCard from "../journey/ServiceJourneyCard";
@@ -16,8 +17,9 @@ import { SvHead } from "../shared/Shell";
  * hero → the six services as stops on the thread (light band) → the four engagement stages (dark band) → three arrangements (light band)
  * → FAQ → closing banner where the thread ends in a glowing node. All text comes from the pillar object and the services; UI labels from the dictionary.
  */
-export default function ProPillar({ locale, pillar, services }: { locale: Locale; pillar: ServicePillar; services: Service[] }) {
+export default async function ProPillar({ locale, pillar, services }: { locale: Locale; pillar: ServicePillar; services: Service[] }) {
   const b = pillar.blocks as ProfessionalPillarBlocks;
+  if (b.hub && locale === "en") return <ProHubPage locale={locale} pillar={pillar} services={services} />;
   const dict = getDictionary(locale).services;
   const t = dict.pro;
   const nav = { prev: dict.sec.carouselPrev, next: dict.sec.carouselNext };
