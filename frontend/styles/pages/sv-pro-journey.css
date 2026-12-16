@@ -89,15 +89,6 @@
 :root:has(.pg-technology) .sv-pro .jr-model:nth-child(2) .jr-model-go { background: #fff; color: var(--oveeq-blue-deep, #0033aa); border-color: #fff; }
 @media (hover: hover) { :root:has(.pg-technology) .sv-pro .jr-model:hover { transform: translateY(-8px); box-shadow: var(--sv-shadow-hover), 0 0 34px color-mix(in srgb, var(--vendor-accent) 30%, transparent); } }
 
-/* ---------- closing banner: the thread ends in a glowing node ---------- */
-:root:has(.pg-technology) .sv-pro .jr-cta { position: relative; padding-block-start: 96px; }
-:root:has(.pg-technology) .sv-pro .jr-end { position: absolute; inset-block-start: 0; inset-inline-start: var(--jr-x); width: 0; height: 100px; }
-:root:has(.pg-technology) .sv-pro .jr-end-line { position: absolute; inset-block: 0 24px; inset-inline-start: -2px; width: 4px; border-radius: 4px; background: linear-gradient(180deg, transparent, var(--vendor-glow)); box-shadow: 0 0 16px var(--jr-glow); }
-:root:has(.pg-technology) .sv-pro .jr-end-node { position: absolute; inset-block-end: 6px; inset-inline-start: -13px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle, #fff 0 28%, var(--vendor-glow) 30% 100%); box-shadow: 0 0 0 8px color-mix(in srgb, var(--vendor-glow) 24%, transparent), 0 0 34px var(--vendor-glow); animation: jr-glow 3.2s ease-in-out infinite; }
-@keyframes jr-glow { 0%, 100% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--vendor-glow) 24%, transparent), 0 0 26px var(--vendor-glow); } 50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--vendor-glow) 12%, transparent), 0 0 46px var(--vendor-glow); } }
-:root:has(.pg-technology) .sv-pro .jr-cta-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
-:root:has(.pg-technology) .sv-pro .jr-cta-2 { color: #fff; }
-:root:has(.pg-technology) .sv-pro .jr-cta .tx-cta { box-shadow: 0 26px 64px rgba(0, 40, 160, 0.4), 0 0 60px color-mix(in srgb, var(--vendor-glow) 22%, transparent); }
 
 /* ---------- tablet and phone ---------- */
 @media (max-width: 1100px) { :root:has(.pg-technology) .sv-pro .jr-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } :root:has(.pg-technology) .sv-pro .jr-track .jr-line-x { display: none; } :root:has(.pg-technology) .sv-pro .jr-models { gap: 14px; } }
@@ -128,16 +119,10 @@
   :root:has(.pg-technology) .sv-pro .jr-model:nth-child(2) { padding-block: 22px 24px; }
   :root:has(.pg-technology) .sv-pro .jr-model-title { font-size: 19px; }
   :root:has(.pg-technology) .sv-pro .jr-model-text { font-size: 14.5px; line-height: 1.6; }
-  :root:has(.pg-technology) .sv-pro .jr-cta { padding-block-start: 70px; }
-  :root:has(.pg-technology) .sv-pro .jr-end { height: 76px; }
-  :root:has(.pg-technology) .sv-pro .jr-cta-actions { justify-content: stretch; flex-wrap: wrap; gap: 8px; }
-  :root:has(.pg-technology) .sv-pro .jr-cta-actions .tx-btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; justify-content: center; }
-  :root:has(.pg-technology) .sv-pro .jr-cta-actions .tx-btn-on-cta { flex: 1 0 100%; }
   :root:has(.pg-technology) .sv-pro .pg-hero .tx-stat-label { font-size: 11.5px; overflow-wrap: normal; }
   :root:has(.pg-technology) .sv-pro .pg-hero .tx-stat { padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root:has(.pg-technology) .sv-pro .jr-fill, :root:has(.pg-technology) .sv-pro .jr-line-x .jr-fill { transition: none; }
-  :root:has(.pg-technology) .sv-pro .jr-end-node { animation: none; }
   :root:has(.pg-technology) .sv-pro .jr-stop:has(.jr-card:hover) .jr-node { animation: none; }
 }

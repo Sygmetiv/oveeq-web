@@ -311,6 +311,27 @@ export type DigitalServiceBlocks = {
   adoptionPath: { title: string; text: string }[];
 };
 
+
+// ---- IT Infrastructure Deployment page (optional, design-only addition to a Professional service; validators ignore it) ----
+export type DeploySceneKey = "hero" | "quick" | "network" | "server" | "security" | "storage" | "cloud" | "comms" | "assess" | "architect" | "deploy" | "support" | "doc" | "design" | "tested" | "handover" | "schedule" | "care" | "government" | "education" | "healthcare" | "finance" | "hospitality" | "retail" | "manufacturing" | "reliability" | "growth" | "running-cost" | "shield" | "layers" | "team" | "reuse" | "vendor";
+export type DeployHead = { title: string; /** Accent-coloured end of `title` */ highlight: string; paragraph?: string };
+export type DeploymentPage = {
+  hero: { /** Optional photo shown in place of the drawn hero scene */ image?: { src: string; alt: string; width: number; height: number }; callouts: { icon: DeploySceneKey; label: string }[]; callback: string; whatsapp: string; sceneLabel: string };
+  brands: DeployHead;
+  why: { head: DeployHead; paragraphs: string[]; quick: { label: string; question: string; answer: string }; blocks: { icon: DeploySceneKey; title: string; text: string }[] };
+  solutions: { head: DeployHead; items: { scene: DeploySceneKey; title: string; summary: string; checks: string[]; /** Slug of an existing service page; the card links only when it resolves */ link?: string }[] };
+  approach: { head: DeployHead; steps: { icon: DeploySceneKey; title: string; text: string }[] };
+  steps: { head: DeployHead; items: { title: string; text: string }[]; note: string };
+  receive: { head: DeployHead; items: { icon: DeploySceneKey; title: string; text: string }[] };
+  industries: { head: DeployHead; items: { scene: DeploySceneKey; title: string; text: string; tags: string[] }[] };
+  whyOveeq: { head: DeployHead; items: { icon: DeploySceneKey; title: string; text: string }[] };
+  closing: { head: DeployHead; tag: string; callback: string; whatsapp: string; call: string; next: { head: string; steps: { title: string; text: string }[] } };
+  /** Five related service slugs (the validated `blocks.relatedServices` stays at two) */
+  related: { head: DeployHead; slugs: string[] };
+  /** The six questions shown on this page (the validated `faq` allows 3 to 4, so it keeps the first four for the standard layout and JSON-LD) */
+  faq: Faq;
+};
+
 export type ServicePillar = {
   slug: PillarSlug;
   order: number;
@@ -430,6 +451,8 @@ export type Service = {
   blocks?: HardwareServiceBlocks | ProfessionalServiceBlocks | DigitalServiceBlocks;
   /** Optional composed-page sections (see ServicePage) */
   page?: ServicePage;
+  /** Optional dedicated layout data for the IT Infrastructure Deployment page (English only; /ar keeps the standard layout) */
+  deploy?: DeploymentPage;
   /** 3 to 4 items. JSON-LD (FAQPage) is only written when `verified` is true. */
   faq?: Faq;
   cta: ServiceCta;

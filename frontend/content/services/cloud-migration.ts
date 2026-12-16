@@ -1,4 +1,5 @@
 import type { Service } from "@/lib/content/types";
+import { cloudMigrationDeploy } from "./deploy-content";
 
 /**
  * Cloud Migration (Professional Services).
@@ -112,6 +113,7 @@ export const cloudMigration: Service = {
     ],
     verified: false,
   },
+  deploy: cloudMigrationDeploy,
   cta: { tag: "Thinking about moving to the cloud?", title: "Tell us what you run today and we will help you decide what moves, and when.", button: "Speak to our team" },
   seo: {
     title: "Cloud Migration | Professional Services | OVEEQ Saudi Arabia",

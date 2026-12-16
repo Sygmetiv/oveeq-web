@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { pillarStyle } from "./shared/pillarStyle";
 import HardwareService from "./hardware/HardwareService";
 import ProService from "./professional/ProService";
+import ItDeploymentPage from "./deployment/ItDeploymentPage";
 import DgService from "./digital/DgService";
 import ServiceHero from "./shared/ServiceHero";
 import { ServicePager, SvCta, SvHead, TEMPLATE_CLASS } from "./shared/Shell";
@@ -23,6 +24,8 @@ export default async function ServicePage({ locale, pillar, service, siblings }:
         <HardwareService locale={locale} pillar={pillar} service={service} siblings={siblings} />
       ) : built && tpl === "digital" ? (
         <DgService locale={locale} pillar={pillar} service={service} siblings={siblings} />
+      ) : built && tpl === "professional" && service.deploy && locale === "en" ? (
+        <ItDeploymentPage locale={locale} pillar={pillar} service={service} siblings={siblings} />
       ) : built && tpl === "professional" ? (
         <ProService locale={locale} pillar={pillar} service={service} siblings={siblings} />
       ) : (

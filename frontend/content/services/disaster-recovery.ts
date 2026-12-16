@@ -1,4 +1,5 @@
 import type { Service } from "@/lib/content/types";
+import { disasterRecoveryDeploy } from "./deploy-content";
 
 /**
  * Disaster Recovery & Business Continuity (Professional Services).
@@ -112,6 +113,7 @@ export const disasterRecovery: Service = {
     ],
     verified: false,
   },
+  deploy: disasterRecoveryDeploy,
   cta: { tag: "Unsure your recovery would work?", title: "Tell us what must keep running and we will help you plan and test for it.", button: "Speak to our team" },
   seo: {
     title: "Disaster Recovery & Business Continuity | Professional Services | OVEEQ Saudi Arabia",

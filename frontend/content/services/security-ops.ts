@@ -1,4 +1,5 @@
 import type { Service } from "@/lib/content/types";
+import { securityOpsDeploy } from "./deploy-content";
 
 /**
  * Security Operations (Professional Services).
@@ -97,6 +98,7 @@ export const securityOps: Service = {
     ],
     verified: false,
   },
+  deploy: securityOpsDeploy,
   cta: { tag: "Who is watching your environment?", title: "Tell us what you monitor today and we will talk through the options.", button: "Speak to our team" },
   seo: {
     title: "Security Operations | Professional Services | OVEEQ Saudi Arabia",

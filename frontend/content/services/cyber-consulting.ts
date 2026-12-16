@@ -1,4 +1,5 @@
 import type { Service } from "@/lib/content/types";
+import { cyberConsultingDeploy } from "./deploy-content";
 
 /**
  * Cybersecurity Consulting & NCA Compliance (Professional Services).
@@ -117,6 +118,7 @@ export const cyberConsulting: Service = {
     ],
     verified: false,
   },
+  deploy: cyberConsultingDeploy,
   cta: { tag: "Want a clear view of your security position?", title: "Talk to us about where to start and what to review first.", button: "Speak to our team" },
   seo: {
     title: "Cybersecurity Consulting & NCA Compliance | Professional Services | OVEEQ Saudi Arabia",

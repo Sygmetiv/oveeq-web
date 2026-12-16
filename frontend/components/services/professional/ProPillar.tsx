@@ -1,9 +1,9 @@
+import PillCta from "@/components/technology/shared/PillCta";
 import { getDictionary } from "@/lib/content/dictionary";
 import { quoteHref } from "@/lib/content/links";
 import type { ProfessionalPillarBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import ArrangementCards from "../journey/ArrangementCards";
-import JourneyCta from "../journey/JourneyCta";
 import JourneyThread from "../journey/JourneyThread";
 import PhaseTrack from "../journey/PhaseTrack";
 import ServiceJourneyCard from "../journey/ServiceJourneyCard";
@@ -59,7 +59,7 @@ export default function ProPillar({ locale, pillar, services }: { locale: Locale
           <Faq prefix="pro" id="pro-faq" faq={b.faq} locale={locale} collapsed />
         </div>
       </section>
-      <JourneyCta cta={pillar.cta} locale={locale} topic={pillar.name} />
+      <PillCta href={quoteHref(locale, pillar.name)} tag={pillar.cta.tag} title={pillar.cta.title} button={pillar.cta.button} />
     </div>
   );
 }

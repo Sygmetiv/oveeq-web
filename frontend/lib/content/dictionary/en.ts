@@ -144,6 +144,21 @@ export const en = {
         faq: { label: "FAQ", title: "Common questions" },
       },
     },
+    // IT Infrastructure Deployment page UI text. The content is in content/services/it-deployment.ts.
+    deploy: {
+      learnMore: "Learn more",
+      back: "Professional Services",
+      brandsAria: "Infrastructure vendors, moving row",
+      solutionsAria: "What we deploy",
+      approachAria: "Our approach",
+      stepsAria: "How a deployment runs",
+      step: "Step",
+      receiveAria: "What you receive",
+      industriesAria: "Sectors we work with",
+      whyAria: "Why OVEEQ",
+      nextAria: "What happens next",
+      relatedAria: "Related services",
+    },
     // Digital Solutions ("product") UI text. The content is in content/services/*.ts.
     dg: {
       bentoAria: "Digital solutions",

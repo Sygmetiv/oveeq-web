@@ -1,4 +1,5 @@
 import type { Service } from "@/lib/content/types";
+import { managedItDeploy } from "./deploy-content";
 
 /**
  * Managed IT Support (Professional Services).
@@ -108,6 +109,7 @@ export const managedIt: Service = {
     ],
     verified: false,
   },
+  deploy: managedItDeploy,
   cta: { tag: "Want IT looked after day to day?", title: "Tell us how you support IT today and we will suggest what to take over.", button: "Speak to our team" },
   seo: {
     title: "Managed IT Support | Professional Services | OVEEQ Saudi Arabia",

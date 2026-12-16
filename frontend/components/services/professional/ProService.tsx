@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import PillButton from "@/components/technology/shared/PillButton";
+import PillCta from "@/components/technology/shared/PillCta";
 import { getDictionary } from "@/lib/content/dictionary";
 import { pillarPath, quoteHref, servicePath } from "@/lib/content/links";
 import type { ProfessionalServiceBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import { PRO_PANEL_ICONS } from "../art/ProSetIcons";
-import JourneyCta from "../journey/JourneyCta";
 import JourneyNode from "../journey/JourneyNode";
 import JourneyThread from "../journey/JourneyThread";
 import SectionArt from "../sections/SectionArt";
@@ -206,7 +206,7 @@ export default function ProService({ locale, pillar, service, siblings }: { loca
         back={{ href: `/${locale}${pillarPath(pillar.slug)}`, label: pillar.name }}
       />
       {body}
-      <JourneyCta cta={service.cta} locale={locale} topic={service.name} />
+      <PillCta href={quote} tag={service.cta.tag} title={service.cta.title} button={service.cta.button} />
       <ServicePager template="professional" locale={locale} pillarName={pillar.name} pillarHref={pillarPath(pillar.slug)} list={siblings} current={service.slug} />
     </div>
   );
