@@ -337,7 +337,8 @@
   --ds-light-blue: #5aa9ff;
   .pg-hero .tx-highlight, .pg-hero .sv-title-accent, .ds-close .sv-title-accent, .hw-band .sv-title-accent { background: none; -webkit-text-fill-color: currentColor; color: var(--ds-light-blue); }
   .ds-st-n, .ds-track-node, .dp-num { background: var(--ds-light-blue); color: #04101c; }
-  .ds-num, .ds-next .ds-num { background: #8fc3ff; background-image: none; color: #04101c; }
+  .ds-num, .ds-next .ds-num, .ds-board-n, .ds-cover-n, .ds-track-node, .ds-st-n, .ds-floatcard-dot { background: #8fc3ff; background-image: none; color: #04101c; }
+  .ds-close-tag, .dp-close-tag { color: #fff; }
   .ds-panel-bar { background: var(--ds-ink); }
 }
 :root:has(.pg-technology):has(.dp) .pg-hero.pg-hero { background: radial-gradient(ellipse 62% 74% at 82% 40%, color-mix(in srgb, var(--vendor-glow) var(--vendor-glow-strength, 30%), transparent) 0%, transparent 70%), linear-gradient(135deg, #0a1f55 0%, #0a1b4d 45%, #07173f 100%); }
