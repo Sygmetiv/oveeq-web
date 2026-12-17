@@ -344,3 +344,46 @@
 :root:has(.pg-technology):has(.dp) .pg-hero.pg-hero { background: radial-gradient(ellipse 62% 74% at 82% 40%, color-mix(in srgb, var(--vendor-glow) var(--vendor-glow-strength, 30%), transparent) 0%, transparent 70%), linear-gradient(135deg, #0a1f55 0%, #0a1b4d 45%, #07173f 100%); }
 :root:has(.pg-technology) .dp.dp .pg-hero.pg-hero .pg-hero-title .tx-highlight,
 :root:has(.pg-technology) .dp.dp .ds-close .sv-title .sv-title-accent { background: none; background-image: none; -webkit-text-fill-color: var(--ds-light-blue); color: var(--ds-light-blue); }
+
+/* ---- phone: photo hero shows in full, full paragraph, buttons never overlap; closing buttons fit ---- */
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-media-box:has(.dp-hero-photo),
+  :root:has(.pg-technology) .dp .pg-hero .pg-hero-media-box:has(.dp-hero-photo) { height: auto; margin-block-start: 8px; }
+  :root:has(.pg-technology) .ds .pg-hero .dp-hero-photo { border-radius: 28px; }
+  :root:has(.pg-technology) .ds .pg-hero .dp-hero-photo img { aspect-ratio: 16 / 10; }
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-actions { margin-block-start: 16px; margin-block-end: 6px; }
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-actions > * { min-height: 48px; }
+  :root:has(.pg-technology) .ds .ds-floats { display: none; }
+  :root:has(.pg-technology) .ds .ds-close-pills { flex-wrap: wrap; }
+  :root:has(.pg-technology) .ds .ds-close-pills > * { flex: 1 1 100%; min-height: 48px; white-space: normal; letter-spacing: 0.02em; font-size: 12.5px; padding-inline: 10px; }
+  :root:has(.pg-technology) .ds .ds-close-pills > :not(:first-child) { flex: 1 1 calc(50% - 4px); }
+  :root:has(.pg-technology) .ds .ds-close-pills > :nth-child(2) { flex-grow: 1.5; }
+}
+
+/* ---- phone fixes: photo hero shows in full, stack cards stay inside their panel, map nodes do not overlap, closing buttons fit ---- */
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .ds {
+    .pg-hero .pg-hero-media-box:has(.dp-hero-photo) { height: auto; margin-block-start: 8px; }
+    .pg-hero .dp-hero-photo { border-radius: 28px; }
+    .pg-hero .dp-hero-photo img { aspect-ratio: 16 / 10; }
+    .pg-hero .pg-hero-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .pg-hero .pg-hero-actions { margin-block: 16px 6px; }
+    .pg-hero .pg-hero-actions > * { min-height: 48px; }
+    .ds-floats { display: none; }
+
+    .ds-panel .ds-stack-list, .ds-category .ds-panel .ds-stack-list { margin-inline: 0; padding-inline: 0; }
+    .ds-stack-list > * { flex-basis: 86%; }
+    .ds-stack-card { grid-template-columns: 52px minmax(0, 1fr); }
+    .ds-stack-art { width: 52px; height: 46px; }
+    .ds-stack-card .ds-go { grid-column: 1 / -1; justify-self: stretch; justify-content: center; min-height: 44px; padding-inline: 14px; white-space: nowrap; }
+
+    .ds-map, .ds-category .ds-map { aspect-ratio: 1 / 1; max-height: none; }
+    .ds-bento-mapbox { min-height: 340px; }
+    .ds-map-node { max-width: 32%; width: max-content; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; padding: 6px 10px; font-size: 12px; }
+
+    .ds-close-pills { flex-wrap: wrap; gap: 8px; }
+    .ds-close-pills > * { flex: 1 1 100%; min-height: 48px; padding-inline: 10px; font-size: 12.5px; letter-spacing: 0.02em; white-space: nowrap; justify-content: center; text-align: center; }
+    .ds-close-pills > :not(:first-child) { flex: 1 1 calc(50% - 4px); }
+  }
+}
