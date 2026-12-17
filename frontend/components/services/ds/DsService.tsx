@@ -32,6 +32,13 @@ const Arrow = () => (
   <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.500 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 const asHead = (x: DeployHead) => ({ title: x.title, highlight: x.highlight, paragraph: x.paragraph });
+const HERO_PHOTO: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  "cloud-services": { src: "/assets/services/ds-cloud-services-hero.jpg", alt: "A laptop showing a cloud connected to devices and servers, with a data centre behind", width: 1400, height: 788 },
+  "cyber-software": { src: "/assets/services/ds-cyber-software-hero.jpg", alt: "A person typing on a laptop that shows a padlock inside a shield", width: 1400, height: 700 },
+  collaboration: { src: "/assets/services/ds-collaboration-hero.jpg", alt: "A team in a meeting room on a video call with colleagues", width: 1400, height: 700 },
+  "data-analytics": { src: "/assets/services/ds-data-analytics-hero.jpg", alt: "A person reviewing analytics dashboards and an AI screen on two monitors", width: 1400, height: 700 },
+  "system-integration": { src: "/assets/services/ds-system-integration-hero.jpg", alt: "A person looking at a monitor showing connected business systems", width: 1400, height: 700 },
+};
 const SCREEN: Record<string, DsScreenKind> = { "cloud-services": "cloud", "cyber-software": "security", collaboration: "collab", "data-analytics": "analytics", "system-integration": "integration" };
 
 function HeroScreen({ kind, label }: { kind: DsScreenKind; label: string }) {
@@ -182,7 +189,11 @@ export default async function DsService({ locale, pillar, service, siblings }: {
         </>
       }
       stats={[]}
-      media={<HeroScreen kind={kind} label={d.hero.sceneLabel} />}
+      media={HERO_PHOTO[service.slug] ? (
+        <div className="dp-hero-photo">
+          <Image src={HERO_PHOTO[service.slug].src} alt={HERO_PHOTO[service.slug].alt} width={HERO_PHOTO[service.slug].width} height={HERO_PHOTO[service.slug].height} priority sizes="(max-width: 1100px) 92vw, 600px" />
+        </div>
+      ) : <HeroScreen kind={kind} label={d.hero.sceneLabel} />}
       mediaCards={<ul className="ds-floats" aria-hidden="true">{x.floats.map((f) => <li className="ds-floatcard" key={f}><span className="ds-floatcard-dot" />{f}</li>)}</ul>}
     />
   );
