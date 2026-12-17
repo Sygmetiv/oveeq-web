@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ServiceArt, { type ServiceArtKey } from "@/components/services/ServiceArt";
+import MobileSnapRow from "../shared/MobileSnapRow";
 import { DsScreen, type DsScreenKind } from "./DsArt";
 
 /** True after the first client render. The server markup shows everything, so the pages also work without JavaScript. */
@@ -109,120 +110,69 @@ function TabScreen({ kind }: { kind: DsScreenKind }) {
 }
 
 /* ------------------------------------------------------------------ filter bar + catalogue */
-export function FilterGrid({ categories, allLabel, countLabel, aria, items, className }: { categories: string[]; allLabel: string; countLabel: string; aria: string; items: { cat: number; node: ReactNode }[]; className?: string }) {
+export function FilterGrid({ categories, allLabel, countLabel, aria, items, className, nav, region }: { categories: string[]; allLabel: string; countLabel: string; aria: string; items: { cat: number; node: ReactNode }[]; className?: string; nav: { prev: string; next: string }; region: string }) {
   const [cat, setCat] = useState(-1);
   const shown = items.filter((x) => cat < 0 || x.cat === cat).length;
   return (
     <div className="ds-filter">
-      <div className="ds-filterbar">
-        <div className="ds-filterbar-chips" role="group" aria-label={aria}>
-          {[allLabel, ...categories].map((c, n) => (
-            <button key={c} type="button" className="ds-fchip" aria-pressed={cat === n - 1} onClick={() => setCat(n - 1)}>{c}</button>
-          ))}
+      {categories.length > 0 && (
+        <div className="ds-filterbar">
+          <div className="ds-filterbar-chips" role="group" aria-label={aria}>
+            {[allLabel, ...categories].map((c, n) => (
+              <button key={c} type="button" className="ds-fchip" aria-pressed={cat === n - 1} onClick={() => setCat(n - 1)}>{c}</button>
+            ))}
+          </div>
+          <span className="ds-filter-count" aria-live="polite">{countLabel.replace("{n}", String(shown)).replace("{total}", String(items.length))}</span>
         </div>
-        <span className="ds-filter-count" aria-live="polite">{countLabel.replace("{n}", String(shown)).replace("{total}", String(items.length))}</span>
-      </div>
-      <ul className={className}>
+      )}
+      <MobileSnapRow className={className} label={region} labels={nav}>
         {items.map((x, n) => <li key={n} hidden={cat >= 0 && x.cat !== cat} className="ds-bento-item" data-n={n}>{x.node}</li>)}
-      </ul>
+      </MobileSnapRow>
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ picker */
-export function Picker({ rows, labels }: { rows: { situation: string; start: string; questions: string[]; get: string }[]; labels: { aria: string; start: string; questions: string; get: string } }) {
+/* ------------------------------------------------------------------ situation board */
+export type SituationRow = { situation: string; start: string; questions: string[]; get: string; first: string; note?: string; link?: { href: string; label: string } };
+/**
+ * "Where should we start?": five situations. Desktop: a vertical pill list and one result card (all cards are in the server markup, so it also works without JavaScript).
+ * Phones: the pill list is hidden and every card sits in a swipe row (MobileSnapRow: arrow pills and a thin progress bar).
+ */
+export function SituationBoard({ rows, labels, nav }: { rows: SituationRow[]; labels: { aria: string; start: string; questions: string; get: string; first: string }; nav: { prev: string; next: string } }) {
   const ready = useReady();
   const [i, setI] = useState(0);
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, n: number) => {
+    const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const m = (n + d + rows.length) % rows.length;
+    setI(m);
+    (e.currentTarget.parentElement?.children[m] as HTMLElement | undefined)?.focus();
+  };
   return (
-    <div className="ds-picker" data-ready={ready ? "" : undefined}>
-      <div className="ds-picker-chips" role="group" aria-label={labels.aria}>
-        {rows.map((r, n) => <button key={r.situation} type="button" className="ds-fchip" aria-pressed={ready ? i === n : undefined} onClick={() => setI(n)}>{r.situation}</button>)}
-      </div>
-      <div className="ds-picker-results" aria-live="polite">
+    <div className="ds-sit" data-ready={ready ? "" : undefined}>
+      <div className="ds-sit-list" role="group" aria-label={labels.aria}>
         {rows.map((r, n) => (
-          <article key={r.situation} className="ds-pick" hidden={ready && i !== n}>
-            <h3 className="ds-pick-situation">{r.situation}</h3>
+          <button key={r.situation} type="button" className="ds-sit-pill" aria-pressed={ready ? i === n : undefined} tabIndex={ready && i !== n ? -1 : 0} onClick={() => setI(n)} onKeyDown={(e) => onKey(e, n)}>
+            <span className="ds-sit-n" aria-hidden="true">{n + 1}</span><span>{r.situation}</span>
+          </button>
+        ))}
+      </div>
+      <MobileSnapRow className="ds-sit-cards" label={labels.aria} labels={nav}>
+        {rows.map((r, n) => (
+          <li key={r.situation} className="ds-sit-card" data-active={!ready || i === n ? "" : undefined}>
+            <h3><span className="ds-sit-n ds-sit-n-card" aria-hidden="true">{n + 1}</span>{r.situation}</h3>
             <dl>
               <div><dt>{labels.start}</dt><dd>{r.start}</dd></div>
               <div><dt>{labels.questions}</dt><dd><ul>{r.questions.map((q) => <li key={q}><Tick />{q}</li>)}</ul></dd></div>
               <div><dt>{labels.get}</dt><dd>{r.get}</dd></div>
+              <div><dt>{labels.first}</dt><dd>{r.first}</dd></div>
             </dl>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ paths (pill tab switcher) */
-export function PathSwitcher({ items, aria }: { items: { title: string; outcome: string; text: string }[]; aria: string }) {
-  const ready = useReady();
-  const [i, setI] = useState(0);
-  return (
-    <div className="ds-paths" data-ready={ready ? "" : undefined}>
-      <div className="ds-picker-chips" role="group" aria-label={aria}>
-        {items.map((p, n) => <button key={p.title} type="button" className="ds-fchip" aria-pressed={ready ? i === n : undefined} onClick={() => setI(n)}>{p.title}</button>)}
-      </div>
-      <div className="ds-path-cards" aria-live="polite">
-        {items.map((p, n) => (
-          <article key={p.title} className="ds-path" hidden={ready && i !== n}>
-            <span className="ds-outcome">{p.outcome}</span>
-            <h3>{p.title}</h3>
-            <p>{p.text}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ scroll rail */
-export function ScrollRail({ items, aria }: { items: { id: string; label: string }[]; aria: string }) {
-  const [active, setActive] = useState(items[0]?.id);
-  useEffect(() => {
-    const els = items.map((x) => document.getElementById(x.id)).filter((e): e is HTMLElement => !!e);
-    const io = new IntersectionObserver((es) => { const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) setActive(v.target.id); }, { rootMargin: "-20% 0px -65% 0px" });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  }, [items]);
-  return (
-    <div className="ds-rail" role="navigation" aria-label={aria}>
-      {items.map((x) => <a key={x.id} href={`#${x.id}`} className="ds-rail-link" aria-current={active === x.id ? "true" : undefined}>{x.label}</a>)}
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ integration map with chapters */
-export function MapChapters({ nodes, chapters, aria }: { nodes: string[]; chapters: { node: number; title: string; text: string }[]; aria: string }) {
-  const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLElement | null)[]>([]);
-  useEffect(() => {
-    const io = new IntersectionObserver((es) => { const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) setActive(Number((v.target as HTMLElement).dataset.n)); }, { rootMargin: "-30% 0px -50% 0px" });
-    refs.current.forEach((e) => e && io.observe(e));
-    return () => io.disconnect();
-  }, []);
-  const hot = chapters[active]?.node ?? 0;
-  const pos = [[18, 22], [82, 22], [18, 78], [82, 78], [50, 90]];
-  return (
-    <div className="ds-mapwrap">
-      <div className="ds-mapsticky">
-        <div className="ds-map" role="img" aria-label={aria}>
-          <svg className="ds-map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            {nodes.map((_, n) => <line key={n} x1="50" y1="52" x2={pos[n][0]} y2={pos[n][1]} vectorEffect="non-scaling-stroke" data-hot={hot === n ? "" : undefined} />)}
-          </svg>
-          <div className="ds-map-core"><span>Integration layer</span></div>
-          {nodes.map((label, n) => <span key={label} className="ds-map-node" style={{ insetInlineStart: `${pos[n][0]}%`, insetBlockStart: `${pos[n][1]}%` }} data-hot={hot === n ? "" : undefined}>{label}</span>)}
-        </div>
-      </div>
-      <ol className="ds-chapters">
-        {chapters.map((c, n) => (
-          <li key={c.title} className="ds-chapter" data-n={n} ref={(el) => { refs.current[n] = el; }} data-active={active === n ? "" : undefined}>
-            <span className="ds-chapter-n" aria-hidden="true">{n + 1}</span>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
+            {r.note && <p className="ds-sit-note">{r.note}</p>}
+            {r.link && <Link className="tx-btn tx-btn-outline ds-sit-link" href={r.link.href}><span>{r.link.label}</span><Arrow /></Link>}
           </li>
         ))}
-      </ol>
+      </MobileSnapRow>
     </div>
   );
 }

@@ -211,7 +211,7 @@ export default async function ProHubPage({ locale, pillar, services }: { locale:
       </section>
 
       {/* 12. Explore more */}
-      <Section id="explore" head={asHead(hub.explore.head)} tone="light">
+      <Section id="explore" head={asHead(hub.explore.head)} tone="dark">
         <MobileSnapRow className="dp-related ph-explore" label={t.exploreAria} labels={nav}>
           {hub.explore.items.map((x) => {
             const to = x.target === "technology" ? `/${locale}/technology` : `/${locale}${pillarPath(x.target)}`;

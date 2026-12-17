@@ -17,6 +17,7 @@ import ServiceFaq from "../sections/ServiceFaq";
 import SectionArt from "../sections/SectionArt";
 import MobileSnapRow from "../shared/MobileSnapRow";
 import { getVendorTiles } from "../shared/vendors";
+import { MiniWindow } from "../ds/DsCategory";
 import { ServicePager, SvButton, SvHead } from "../shared/Shell";
 import { useId } from "react";
 
@@ -92,15 +93,7 @@ export default async function ItDeploymentPage({ locale, pillar, service, siblin
           <>
             <SvButton href={quote}>{d.hero.callback}</SvButton>
             <PillButton href={CONTACT.whatsappHref} variant="ghost" className="sv-btn sv-btn-2"><span>{d.hero.whatsapp}</span></PillButton>
-            <PillButton href={`/${locale}${pillarPath(pillar.slug)}`} variant="ghost" className="sv-btn sv-btn-2 sv-back-pill"><span><span className="sv-back-arrow" aria-hidden="true">←</span> {pillar.name}</span></PillButton>
           </>
-        }
-        below={
-          <ul className="dp-callouts" aria-label={service.name}>
-            {d.hero.callouts.map((c) => (
-              <li className="dp-callout" key={c.label}><Art k={c.icon as Exclude<DeploySceneKey, "hero">} className="dp-callout-ico" /><span>{c.label}</span></li>
-            ))}
-          </ul>
         }
         stats={[]}
         media={
@@ -237,38 +230,30 @@ export default async function ItDeploymentPage({ locale, pillar, service, siblin
       <ServiceFaq head={asHead({ title: "Common questions", highlight: "questions" })} faq={d.faq} locale={locale} id="faq" tone="light" />
 
       {/* 11. Closing */}
-      <section className="sv-section hw-band dp-close" id="dp-close" aria-labelledby="dp-close-title" data-nav="dark">
+      <div className="ds">
+      <section className="sv-section ds-close dp-close" id="dp-close" aria-labelledby="dp-close-title" data-nav="dark">
         <div className="sv-wrap">
-          <p className="dp-close-tag">{d.closing.tag}</p>
-          <SvHead title={d.closing.head.title} highlight={d.closing.head.highlight} id="dp-close-title" dark />
-          <div className="dp-close-pills">
-            <PillButton href={quote} variant="ghost" className="tx-btn-on-cta">{d.closing.callback} <span aria-hidden="true">→</span></PillButton>
-            <PillButton href={CONTACT.whatsappHref} variant="ghost" className="dp-pill">{d.closing.whatsapp}</PillButton>
-            <PillButton href={CONTACT.phoneHref} variant="ghost" className="dp-pill">{d.closing.call}</PillButton>
+          <div className="ds-close-banner">
+            <div className="ds-close-copy">
+              <p className="ds-close-tag">{d.closing.tag}</p>
+              <SvHead title={d.closing.head.title} highlight={d.closing.head.highlight} id="dp-close-title" dark />
+              <div className="ds-close-pills">
+                <PillButton href={quote} variant="ghost" className="tx-btn-on-cta">{d.closing.callback} <span aria-hidden="true">→</span></PillButton>
+                <PillButton href={CONTACT.whatsappHref} variant="ghost" className="dp-pill">{d.closing.whatsapp}</PillButton>
+                <PillButton href={CONTACT.phoneHref} variant="ghost" className="dp-pill">{d.closing.call}</PillButton>
+              </div>
+            </div>
+            <MiniWindow />
           </div>
-          <h3 className="dp-next-head">{d.closing.next.head}</h3>
-          <ol className="dp-next" aria-label={t.nextAria}>
+          <h3 className="ds-next-head">{d.closing.next.head}</h3>
+          <ol className="ds-next" aria-label={t.nextAria}>
             {d.closing.next.steps.map((s, i) => (
-              <li key={s.title}><span className="dp-num" aria-hidden="true">{i + 1}</span><strong>{s.title}</strong><span>{s.text}</span></li>
+              <li key={s.title}><span className="ds-num" aria-hidden="true">{i + 1}</span><strong>{s.title}</strong><span>{s.text}</span></li>
             ))}
           </ol>
         </div>
       </section>
-
-      {/* 12. Related services */}
-      <Section id="dp-related" head={asHead(d.related.head)} tone="light">
-        <MobileSnapRow className="dp-related" label={t.relatedAria} labels={nav}>
-          {related.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/${locale}${servicePath(s)}`} className="dp-rel">
-                <span className="dp-rel-name">{s.name}</span>
-                <span className="dp-rel-text">{s.summary}</span>
-                <span className="dp-rel-go" aria-hidden="true"><Arrow /></span>
-              </Link>
-            </li>
-          ))}
-        </MobileSnapRow>
-      </Section>
+      </div>
 
       <ServicePager template={pillar.template} locale={locale} pillarName={pillar.name} pillarHref={pillarPath(pillar.slug)} list={siblings} current={service.slug} />
     </div>

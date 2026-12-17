@@ -156,7 +156,6 @@ export const networking: Service = {
       illustrationLabel: "Illustration of a network switch, a wireless access point with signal arcs and a security shield",
       pills: ["Switching", "Wireless", "Security"],
       callout: "Already have a network? We review it first. Some equipment can be reconfigured and kept, other parts are better replaced, and we will tell you which is which and why.",
-      banner: { tagline: "From the first site survey to the last patch cable.", cta: "Start with a conversation" },
     },
     challenges: {
       title: "Network problems we hear most often",

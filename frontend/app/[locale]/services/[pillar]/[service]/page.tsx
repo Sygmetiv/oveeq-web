@@ -21,6 +21,7 @@ import "@/styles/pages/sv-pro-journey.css";
 import "@/styles/pages/sv-mobile.css";
 import "@/styles/pages/sv-deploy.css";
 import "@/styles/pages/sv-ds.css";
+import "@/styles/pages/sv-ds-service.css";
 
 type Props = { params: Promise<{ locale: string; pillar: string; service: string }> };
 

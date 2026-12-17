@@ -18,6 +18,7 @@ import "@/styles/pages/sv-pro-journey.css";
 import "@/styles/pages/sv-pro.css";
 import "@/styles/pages/sv-deploy.css";
 import "@/styles/pages/sv-ds.css";
+import "@/styles/pages/sv-ds-service.css";
 import "@/styles/pages/sv-pro-hub.css";
 import "@/styles/pages/sv-dg.css";
 

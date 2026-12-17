@@ -360,19 +360,22 @@ export type DeploymentPage = {
   faq: Faq;
 };
 
-export type DsTemplate = "tour" | "catalogue" | "map";
+/** The one common template id of every Digital Solutions service page */
+export type DsTemplate = "digital-solutions-service";
+/** A situation on the "Where should we start?" board */
+export type DsSituation = { situation: string; start: string; questions: string[]; get: string; /** The first step we would take */ first: string; /** Optional comparison text kept from the former comparison section */ note?: string; /** Optional path of an existing service page the situation points to */ link?: string };
 export type DsPage = {
   template: DsTemplate;
-  /** tour: workload paths (pill tabs) */
-  paths?: { head: DeployHead; items: { title: string; outcome: string; text: string }[] };
-  /** tour: "where should we start?" picker */
-  picker?: { head: DeployHead; rows: { situation: string; start: string; questions: string[]; get: string }[] };
-  /** catalogue: filter categories, and the category index of each `deploy.solutions.items` entry */
-  catalogue?: { head: DeployHead; categories: string[]; map: number[] };
-  /** catalogue: two-card comparison */
-  compare?: { head: DeployHead; items: { title: string; text: string; points: string[]; link?: string }[] };
-  /** map: nodes of the integration map, one chapter per node (the chapters are the five steps) */
-  map?: { nodes: string[]; chapters: { node: number; title: string; text: string }[]; before: { title: string; points: string[] }; after: { title: string; points: string[] }; chips: { head: DeployHead; items: string[] } };
+  /** Three short labels for the floating oval cards beside the hero app window */
+  floats: [string, string, string];
+  /** "Choose your path": five paths shown on the metro track */
+  paths: { head: DeployHead; items: { title: string; outcome: string; text: string }[] };
+  /** "Where should we start?": five situations */
+  situations: { head: DeployHead; rows: DsSituation[] };
+  /** Optional filter chips for the coverage cards (pages with more than six items): labels, and the label index of each `deploy.solutions.items` entry */
+  filters?: { labels: string[]; map: number[] };
+  /** Optional small integration-map illustration in the quick-answer area: the systems around the integration layer (five labels) */
+  integration?: { core: string; nodes: string[]; /** Further systems we connect, shown as small pills under the map */ tags: string[] };
 };
 
 export type ServicePillar = {

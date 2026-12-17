@@ -189,7 +189,7 @@ export default async function DsCategory({ locale, pillar, services }: { locale:
 }
 
 /** A small decorative app window for the closing banner */
-function MiniWindow() {
+export function MiniWindow() {
   return (
     <svg className="ds-mini" viewBox="0 0 220 150" aria-hidden="true" focusable="false">
       <rect x="6" y="6" width="208" height="138" rx="24" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" strokeWidth="2" />
