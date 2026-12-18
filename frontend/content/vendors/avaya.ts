@@ -76,6 +76,12 @@ export const avaya: Vendor = {
         text: "Avaya is recommended only where it fits your design."
       }
     ],
+    image: {
+      src: "/vendors/avaya/overview.jpg",
+      alt: "Avaya on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
+    },
     pills: []
   },
   productFamilies: [

@@ -77,10 +77,10 @@ export const vmware: Vendor = {
       }
     ],
     image: {
-      src: "/vendors/vmware/overview.png",
-      alt: "VMware virtualisation and cloud migration illustration",
-      width: 1536,
-      height: 1024
+      src: "/vendors/vmware/overview.jpg",
+      alt: "VMware on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
     },
     pills: []
   },

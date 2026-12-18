@@ -76,6 +76,12 @@ export const veritas: Vendor = {
         text: "Veritas is recommended only where it fits your design."
       }
     ],
+    image: {
+      src: "/vendors/veritas/overview.jpg",
+      alt: "Veritas on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
+    },
     pills: []
   },
   productFamilies: [

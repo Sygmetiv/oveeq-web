@@ -117,12 +117,14 @@
 
 /* ================= vendor pages: calm hero + theme applied across the page ================= */
 :root:has(.pg-technology) .tx-hero-calm .tx-orb{animation:none}
-:root:has(.pg-technology) .tx-vendor-themed .tx-stats{border-top-color:color-mix(in srgb,var(--vendor-glow) 34%,transparent)}
-:root:has(.pg-technology) .tx-vendor-themed .tx-stat{border-right-color:color-mix(in srgb,var(--vendor-glow) 30%,transparent)}
-:root:has(.pg-technology) .tx-vendor-themed .tx-stat-num{color:var(--vendor-ink-dark)}
+:root:has(.pg-technology) .tx-vendor-themed .tx-stats{border-top-color:#fff}
+:root:has(.pg-technology) .tx-vendor-themed .tx-stat{border-right-color:#fff}
+:root:has(.pg-technology) .tx-vendor-themed .tx-stat-num{color:#fff}
+:root:has(.pg-technology) .tx-vendor-themed .tx-stat-label{color:#fff}
 :root:has(.pg-technology) .tx-vendor-themed .tx-btn-primary{box-shadow:0 8px 28px color-mix(in oklch,var(--vendor-accent) 34%,transparent)}
 @media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .tx-btn-primary:hover{box-shadow:0 14px 36px color-mix(in oklch,var(--vendor-accent) 48%,transparent),0 0 0 1px var(--vendor-accent-light)}}
-@media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .tx-btn-ghost:hover{background:color-mix(in srgb,var(--vendor-glow) 12%,transparent)}}
+:root:has(.pg-technology) .tx-vendor-themed .pg-hero .tx-btn-ghost{background:#fff;color:var(--vendor-ink);border-color:#fff;font-weight:700}
+@media(hover:hover){:root:has(.pg-technology) .tx-vendor-themed .pg-hero .tx-btn-ghost:hover{background:#fff;color:var(--vendor-ink);transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.25)}}
 :root:has(.pg-technology) .tx-vendor-themed .tx-pill{background:var(--vendor-tint)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-offer-card,:root:has(.pg-technology) .tx-vendor-themed .tx-step{background:linear-gradient(180deg,#fff 0%,var(--vendor-tint) 100%);border-color:color-mix(in srgb,var(--vendor-accent) 18%,rgba(4,6,15,0.08))}
 :root:has(.pg-technology) .tx-vendor-themed .tx-pager-back{background:linear-gradient(135deg,var(--vendor-tint),color-mix(in srgb,var(--vendor-accent) 16%,#fff));border-color:color-mix(in srgb,var(--vendor-accent) 35%,transparent)}
@@ -430,7 +432,7 @@
 :root:has(.pg-technology) .tx-hero-brand .pg-hero{background:linear-gradient(100deg,#04060f 0%,#0a050d 24%,#6b0a1a 38%,var(--vendor-accent) 47%,color-mix(in srgb,var(--vendor-accent-light) 40%,#fff) 55%,#fff 64%,#fff 100%)}
 :root:has(.pg-technology) .tx-hero-brand .tx-vlogo-glow{display:none}
 /* stacked layout: copy first, then the logo, then the stats */
-@media(max-width:1100px){:root:has(.pg-technology) .tx-hero-brand .pg-hero{background:linear-gradient(180deg,#04060f 0%,#0a050d 50%,var(--vendor-accent) 56%,#fff 61%,#fff 82%,var(--vendor-accent) 89%,#3e0007 100%)}}
+@media(max-width:1100px){:root:has(.pg-technology) .tx-hero-brand .pg-hero{background:linear-gradient(180deg,#04060f 0%,#0a050d 55%,var(--vendor-accent) 58.5%,#fff 61%,#fff 84%,var(--vendor-accent) 90%,#3e0007 100%)}}
 
 /* Illustration palette on dark bands: lighter main/deep/accent so the art does not go muddy on navy */
 :root:has(.pg-technology) [data-tone="dark"]{--art-main:var(--art-main-dark,var(--art-main));--art-deep:var(--art-deep-dark,var(--art-deep));--art-accent:var(--art-accent-dark,var(--art-accent))}

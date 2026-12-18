@@ -265,8 +265,14 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
+    .cv-legend {
+      display: none;
+    }
     .cv-node {
-      position: static;
+      /* relative, not static: the node's ::before is absolutely positioned and must size to the node, not to the whole ring box */
+      position: relative;
+      left: auto;
+      top: auto;
       transform: none;
       width: auto;
       max-width: none;

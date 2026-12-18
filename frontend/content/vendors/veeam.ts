@@ -76,6 +76,12 @@ export const veeam: Vendor = {
         text: "Veeam is recommended only where it fits your design."
       }
     ],
+    image: {
+      src: "/vendors/veeam/overview.jpg",
+      alt: "Veeam on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
+    },
     pills: []
   },
   productFamilies: [

@@ -75,6 +75,12 @@ export const acronis: Vendor = {
         text: "Acronis is recommended only where it fits your design."
       }
     ],
+    image: {
+      src: "/vendors/acronis/overview.jpg",
+      alt: "Acronis on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
+    },
     pills: []
   },
   productFamilies: [

@@ -77,10 +77,10 @@ export const microsoft: Vendor = {
       }
     ],
     image: {
-      src: "/vendors/microsoft/overview.png",
-      alt: "Microsoft Azure cloud services illustration",
-      width: 1536,
-      height: 1024
+      src: "/vendors/microsoft/overview.jpg",
+      alt: "Microsoft on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
     },
     pills: []
   },

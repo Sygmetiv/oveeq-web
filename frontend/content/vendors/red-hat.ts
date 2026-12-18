@@ -75,6 +75,12 @@ export const redHat: Vendor = {
         text: "Red Hat is recommended only where it fits your design."
       }
     ],
+    image: {
+      src: "/vendors/red-hat/overview.jpg",
+      alt: "Red Hat on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
+    },
     pills: []
   },
   productFamilies: [

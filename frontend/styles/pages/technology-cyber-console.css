@@ -758,7 +758,24 @@
       right: 14px;
     }
     .cv-hud .tx-vlogo {
-      inset: 26% 8%;
+      inset: 30% 8%;
+    }
+  }
+  /* taller logo card on tablets and phones so the corner captions sit inside the frame */
+  @media (max-width: 899px) {
+    .cv-page .pg-hero-media-box {
+      height: 300px;
+    }
+  }
+  @media (max-width: 560px) {
+    .cv-page .pg-hero-media-box {
+      height: 270px;
+    }
+    .cv-hud-cap-tl {
+      top: 16px;
+    }
+    .cv-hud-cap-br {
+      bottom: 16px;
     }
   }
 

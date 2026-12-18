@@ -75,6 +75,12 @@ export const adobe: Vendor = {
         text: "Adobe is recommended only where it fits your design."
       }
     ],
+    image: {
+      src: "/vendors/adobe/overview.jpg",
+      alt: "Adobe on a laptop in an office with the Riyadh skyline and a Saudi flag",
+      width: 1600,
+      height: 853
+    },
     pills: []
   },
   productFamilies: [
