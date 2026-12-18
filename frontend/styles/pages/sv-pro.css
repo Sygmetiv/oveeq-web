@@ -167,7 +167,6 @@
   :root:has(.pg-technology) .sv-pro .pro-deliver { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
   :root:has(.pg-technology) .sv-pro .pro-deliver-item { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; padding: 14px 16px 16px; border-radius: 28px; font-size: 14px; }
   :root:has(.pg-technology) .sv-pro .pro-deliver-ico { width: 36px; height: 36px; }
-  :root:has(.pg-technology) .sv-pro .pg-hero-media-box { height: 150px; }
   :root:has(.pg-technology) .sv-pro .pro-checks li, :root:has(.pg-technology) .sv-pro .pro-outcomes li { font-size: 14.5px; line-height: 1.5; }
   :root:has(.pg-technology) .sv-pro .pro-card .pro-s-head { margin-bottom: 12px; }
   :root:has(.pg-technology) .sv-pro .pro-card-title { margin-bottom: 12px; font-size: 20px; }
@@ -187,4 +186,11 @@
   :root:has(.pg-technology) .sv-pro .pro-glance-stats li { flex-direction: column; gap: 0; padding: 8px 10px; font-size: 12px; }
   :root:has(.pg-technology) .sv-pro .pro-glance-stats strong { font-size: 18px; }
   :root:has(.pg-technology) .sv-pro .pro-panelrow-text .pro-s-head { margin-bottom: 10px; }
+}
+
+/* Professional Services pages: calmer hero paragraph and clear space above the buttons (hero is shared; scoped to .sv-pro) */
+:root:has(.pg-technology) .sv-pro .pg-hero-sub { margin-bottom: 32px; }
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .sv-pro .pg-hero-sub { font-size: 15px; line-height: 1.6; margin-bottom: 28px; }
+  :root:has(.pg-technology) .sv-pro .pg-hero-title { font-size: clamp(1.6rem, 7.2vw, 2rem); }
 }

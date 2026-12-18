@@ -1,5 +1,6 @@
 
 /* Shared carousel pieces for the Services pages: MobileSnapRow (phones, up to 768px) and the brand marquee (BrandCarousel). */
+:root:has(.pg-technology) .sv .msr { min-width: 0; max-width: 100%; }
 :root:has(.pg-technology) .sv .msr-ctl { display: none; }
 :root:has(.pg-technology) .sv .msr-ctl[hidden] { display: none !important; }
 :root:has(.pg-technology) .sv .msr-btn { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--vendor-accent) 12%, #fff); color: var(--vendor-ink); cursor: pointer; transition: background .25s ease, color .25s ease, opacity .25s ease; }

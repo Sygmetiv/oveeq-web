@@ -8,7 +8,10 @@
   :root:has(.pg-technology) .sv .sv-lead { font-size: 15.5px; line-height: 1.65; }
 
   /* hero */
-  :root:has(.pg-technology) .sv .pg-hero-media-box { height: 168px; }
+  :root:has(.pg-technology) .sv .pg-hero-media-box { width: 100%; max-width: 440px; height: auto; min-height: 280px; margin-inline: auto; aspect-ratio: 400 / 340; }
+  :root:has(.pg-technology) .sv .pg-hero-media-box:has(.ds-hero-art) { aspect-ratio: 11 / 9; }
+  :root:has(.pg-technology) .sv .pg-hero-media-box:has(.dp-hero-photo) { min-height: 0; aspect-ratio: auto; }
+  :root:has(.pg-technology) .sv .pg-hero-media-box > .sv-art, :root:has(.pg-technology) .sv .pg-hero-media-box > .sv-art > svg { display: block; width: 100%; height: 100%; }
   :root:has(.pg-technology) .sv .pg-hero-actions { gap: 8px; flex-wrap: nowrap; }
   :root:has(.pg-technology) .sv .pg-hero-actions .tx-btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; font-size: 12px; letter-spacing: 0.04em; line-height: 1.25; }
   :root:has(.pg-technology) .sv .pg-hero .tx-stat-num { font-size: 20px; }

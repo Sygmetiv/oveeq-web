@@ -287,7 +287,6 @@ export type ProfessionalHub = {
   /** Shown after the four general questions (which stay at exactly four for the validator) */
   moreFaq: { question: string; answer: string }[];
   closing: { head: DeployHead; tag: string; callback: string; whatsapp: string; call: string; next: { head: string; steps: { title: string; text: string }[] } };
-  explore: { head: DeployHead; items: { target: "hardware-infrastructure" | "digital-solutions" | "technology"; scene: DeploySceneKey; title: string; text: string }[] };
 };
 export type ProfessionalServiceBlocks = {
   kind: "professional";
@@ -320,7 +319,7 @@ export type DigitalPillarBlocks = {
 };
 export type DigitalHub = {
   hero: { sceneLabel: string; floats: [string, string, string, string, string]; metric: string };
-  stack: { head: DeployHead; chips: { label: string; serviceSlug: string }[]; panelTitle: string; talk: string; summary: string; empty: string; viewLabel: string };
+  stack: { head: DeployHead; chips: { label: string; serviceSlug: string }[]; panelTitle: string; talk: string; summary: string; empty: string; clear: string; viewLabel: string };
   explorer: { head: DeployHead; viewLabel: string; items: { serviceSlug: string; checks: [string, string, string] }[] };
   bento: { head: DeployHead; connectTitle: string; tiles: { icon: DeploySceneKey; title: string; text: string }[]; fit: { title: string; text: string } };
   brands: DeployHead;

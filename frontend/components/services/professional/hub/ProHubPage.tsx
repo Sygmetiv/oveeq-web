@@ -6,7 +6,7 @@ import PillButton from "@/components/technology/shared/PillButton";
 import { noBreak } from "@/components/technology/shared/nobreak";
 import ServiceArt from "@/components/services/ServiceArt";
 import { format, getDictionary } from "@/lib/content/dictionary";
-import { pillarPath, quoteHref, servicePath, vendorPath } from "@/lib/content/links";
+import { quoteHref, servicePath, vendorPath } from "@/lib/content/links";
 import type { DeployHead, DeploySceneKey, ProfessionalPillarBlocks, Service, ServicePillar } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n";
 import { CONTACT } from "@/lib/site";
@@ -78,14 +78,7 @@ export default async function ProHubPage({ locale, pillar, services }: { locale:
             <SvButton href="#lineup" secondary arrow={false}>{dict.hero.viewServices}</SvButton>
           </>
         }
-        below={
-          <ul className="dp-callouts" aria-label={pillar.name}>
-            {hub.hero.callouts.map((c) => (
-              <li className="dp-callout" key={c.label}><Art k={c.icon} className="dp-callout-ico" /><span>{c.label}</span></li>
-            ))}
-          </ul>
-        }
-        stats={pillar.hero.stats}
+        stats={[]}
         media={<HeroArt label={hub.hero.sceneLabel} floats={hub.hero.floats} />}
       />
 
@@ -209,25 +202,6 @@ export default async function ProHubPage({ locale, pillar, services }: { locale:
           </ol>
         </div>
       </section>
-
-      {/* 12. Explore more */}
-      <Section id="explore" head={asHead(hub.explore.head)} tone="dark">
-        <MobileSnapRow className="dp-related ph-explore" label={t.exploreAria} labels={nav}>
-          {hub.explore.items.map((x) => {
-            const to = x.target === "technology" ? `/${locale}/technology` : `/${locale}${pillarPath(x.target)}`;
-            return (
-              <li key={x.target}>
-                <Link href={to} className="dp-rel ph-explore-card">
-                  <Art k={x.scene} className="ph-explore-art" />
-                  <span className="dp-rel-name">{x.title}</span>
-                  <span className="dp-rel-text">{x.text}</span>
-                  <span className="dp-rel-go" aria-hidden="true"><Arrow /></span>
-                </Link>
-              </li>
-            );
-          })}
-        </MobileSnapRow>
-      </Section>
     </div>
   );
 }

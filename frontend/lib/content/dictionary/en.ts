@@ -190,7 +190,6 @@ export const en = {
       whyAria: "Why OVEEQ",
       brandsAria: "Technology brands, moving row",
       nextAria: "What happens next",
-      exploreAria: "Explore more",
       viewService: "View service",
       services: "services",
     },

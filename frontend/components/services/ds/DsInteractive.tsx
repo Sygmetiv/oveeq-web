@@ -4,7 +4,7 @@ import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent, type
 import Image from "next/image";
 import Link from "next/link";
 import ServiceArt, { type ServiceArtKey } from "@/components/services/ServiceArt";
-import MobileSnapRow from "../shared/MobileSnapRow";
+import MobileSnapRow, { SnapControls, useSnapScroller } from "../shared/MobileSnapRow";
 import { DsScreen, type DsScreenKind } from "./DsArt";
 
 /** True after the first client render. The server markup shows everything, so the pages also work without JavaScript. */
@@ -21,43 +21,72 @@ const Tick = () => (
 
 /* ------------------------------------------------------------------ stack builder */
 export type StackService = { slug: string; name: string; summary: string; href: string; art: ServiceArtKey };
+const GoalTick = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" /><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="M7.500 12.500l3.200 3.200L16.500 9" fill="none" stroke="#fff" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+const EmptyArt = () => (
+  <svg viewBox="0 0 96 78" aria-hidden="true" focusable="false">
+    <rect x="14" y="44" width="68" height="18" rx="9" fill="#dbe9ff" />
+    <rect x="22" y="26" width="52" height="18" rx="9" fill="#b8d4ff" />
+    <rect x="30" y="8" width="36" height="18" rx="9" fill="#8fc3ff" />
+    <circle cx="70" cy="17" r="4" fill="#fff" />
+  </svg>
+);
+/**
+ * "Build your stack": five goal cards (real checkboxes) and a result window below. Without JavaScript the server markup shows all five service cards;
+ * once the page is interactive the window shows the picked goals only, or a friendly empty state.
+ */
 export function StackBuilder({ chips, services, labels, quoteBase, topic }: {
   chips: { label: string; serviceSlug: string }[];
   services: StackService[];
-  labels: { panelTitle: string; talk: string; summary: string; empty: string; view: string; aria: string };
+  labels: { panelTitle: string; talk: string; summary: string; empty: string; clear: string; view: string; aria: string };
   quoteBase: string;
   topic: string;
 }) {
+  const ready = useReady();
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (slug: string) => setPicked((p) => (p.includes(slug) ? p.filter((x) => x !== slug) : [...p, slug]));
-  const shown = picked.length ? services.filter((s) => picked.includes(s.slug)) : services;
+  const bySlug = new Map(services.map((s) => [s.slug, s]));
+  const shown = ready ? services.filter((s) => picked.includes(s.slug)) : services;
   const t = picked.length ? `${topic}: ${shown.map((s) => s.name).join(", ")}` : topic;
   return (
     <div className="ds-stack">
-      <fieldset className="ds-chips">
+      <fieldset className="ds-goals">
         <legend className="sv-sr">{labels.aria}</legend>
-        {chips.map((c) => (
-          <label className="ds-chip" key={c.serviceSlug}>
-            <input type="checkbox" checked={picked.includes(c.serviceSlug)} onChange={() => toggle(c.serviceSlug)} />
-            <span>{c.label}</span>
-          </label>
-        ))}
+        {chips.map((c) => {
+          const s = bySlug.get(c.serviceSlug);
+          return (
+            <label className="ds-goal" key={c.serviceSlug}>
+              <input type="checkbox" checked={picked.includes(c.serviceSlug)} onChange={() => toggle(c.serviceSlug)} />
+              <span className="ds-goal-ico" aria-hidden="true">{s && <ServiceArt name={s.art} />}</span>
+              <span className="ds-goal-text">{c.label}</span>
+              <span className="ds-goal-tick" aria-hidden="true"><GoalTick /></span>
+            </label>
+          );
+        })}
       </fieldset>
-      <div className="ds-panel">
+      <div className="ds-panel" data-picked={picked.length ? "" : undefined}>
         <div className="ds-panel-bar">
           <span className="ds-panel-title">{labels.panelTitle}</span>
-          <span className="ds-panel-count" aria-live="polite">{picked.length ? labels.summary.replace("{n}", String(picked.length)) : labels.empty}</span>
+          <span className="ds-panel-count" aria-live="polite" hidden={!ready}>{labels.summary.replace("{n}", String(picked.length))}</span>
         </div>
-        <ul className="ds-stack-list">
-          {shown.map((s) => (
-            <li className="ds-stack-card" key={s.slug}>
-              <span className="ds-stack-art"><ServiceArt name={s.art} /></span>
-              <span className="ds-stack-text"><strong>{s.name}</strong><span>{s.summary}</span></span>
-              <Link className="tx-btn tx-btn-outline ds-go" href={s.href}><span>{labels.view}</span><Arrow /></Link>
-            </li>
-          ))}
-        </ul>
-        <Link className="tx-btn ds-talk" href={`${quoteBase}?topic=${encodeURIComponent(t)}`}><span>{labels.talk}</span><Arrow /></Link>
+        {ready && !picked.length ? (
+          <div className="ds-stack-empty"><EmptyArt /><p>{labels.empty}</p></div>
+        ) : (
+          <ul className="ds-stack-list">
+            {shown.map((s) => (
+              <li className="ds-stack-card" key={s.slug}>
+                <span className="ds-stack-art"><ServiceArt name={s.art} /></span>
+                <span className="ds-stack-text"><strong>{s.name}</strong><span>{s.summary}</span></span>
+                <Link className="tx-btn tx-btn-outline ds-go" href={s.href}><span>{labels.view}</span><Arrow /></Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="ds-panel-foot">
+          <Link className="tx-btn ds-talk" href={`${quoteBase}?topic=${encodeURIComponent(t)}`}><span>{labels.talk}</span><Arrow /></Link>
+          {ready && picked.length > 0 && <button type="button" className="tx-btn tx-btn-outline ds-clear" onClick={() => setPicked([])}>{labels.clear}</button>}
+        </div>
       </div>
     </div>
   );
@@ -65,11 +94,13 @@ export function StackBuilder({ chips, services, labels, quoteBase, topic }: {
 
 /* ------------------------------------------------------------------ tab workspace */
 export type ExplorerTab = { slug: string; name: string; summary: string; href: string; checks: string[]; vendors: { slug: string; name: string; logo: string; href: string }[]; screen: DsScreenKind };
-export function TabWorkspace({ tabs, aria, viewLabel }: { tabs: ExplorerTab[]; aria: string; viewLabel: string }) {
+export function TabWorkspace({ tabs, aria, viewLabel, nav = { prev: "Previous", next: "Next" } }: { tabs: ExplorerTab[]; aria: string; viewLabel: string; nav?: { prev: string; next: string } }) {
   const ready = useReady();
   const [i, setI] = useState(0);
   const base = useId().replace(/:/g, "");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement>(null);
+  const sc = useSnapScroller(listRef);
   const onKey = (e: KeyboardEvent) => {
     const k = e.key;
     const next = k === "ArrowDown" || k === "ArrowRight" ? (i + 1) % tabs.length : k === "ArrowUp" || k === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : k === "Home" ? 0 : k === "End" ? tabs.length - 1 : -1;
@@ -80,12 +111,15 @@ export function TabWorkspace({ tabs, aria, viewLabel }: { tabs: ExplorerTab[]; a
   };
   return (
     <div className="ds-tabs" data-ready={ready ? "" : undefined}>
-      <div className="ds-tablist" role={ready ? "tablist" : undefined} aria-label={aria} aria-orientation="vertical" onKeyDown={onKey}>
+      <div className="ds-tabnav">
+      <div className="ds-tablist" ref={listRef} role={ready ? "tablist" : undefined} aria-label={aria} aria-orientation="vertical" onKeyDown={onKey}>
         {tabs.map((t, n) => (
           <button key={t.slug} ref={(el) => { refs.current[n] = el; }} type="button" className="ds-tab" role={ready ? "tab" : undefined} id={`${base}-t${n}`} aria-controls={`${base}-p${n}`} aria-selected={ready ? i === n : undefined} tabIndex={ready && i !== n ? -1 : 0} onClick={() => setI(n)}>
             <span>{t.name}</span>
           </button>
         ))}
+      </div>
+      <SnapControls ctlRef={sc.ctl} scrollable={sc.scrollable} edge={sc.edge} go={sc.go} labels={nav} dark />
       </div>
       <div className="ds-tabpanels">
         {tabs.map((t, n) => (

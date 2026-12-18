@@ -179,8 +179,8 @@ export const PILLARS: ServicePillar[] = [
     template: "digital",
     hubId: "digital",
     // "Platform workspace": deep ink navy, electric blue primary and a teal secondary (the glow). Not shared with the other two categories.
-    theme: { accent: "#0a66ff", accentLight: "#4a9cff", deep: "#030a1a", glow: "#18d4c6", tint: "#f0f6fb", ink: "#0053d6", inkOnDark: "#7fe3da", btnFrom: "#0a66ff", btnTo: "#0050d6", artAccent: "#18d4c6", glowStrength: 36 },
-    colors: { surface: "#f0f6fb", surfaceAlt: "#ffffff", line: "#cfdbe8", decor: "#18d4c6", decorText: "#0053d6" },
+    theme: { accent: "#0a66ff", accentLight: "#4a9cff", deep: "#030a1a", glow: "#6fb2ff", tint: "#f0f6fb", ink: "#0053d6", inkOnDark: "#a9d0ff", btnFrom: "#0a66ff", btnTo: "#0050d6", artAccent: "#6fb2ff", glowStrength: 36 },
+    colors: { surface: "#f0f6fb", surfaceAlt: "#ffffff", line: "#cfdbe8", decor: "#6fb2ff", decorText: "#0053d6" },
     icon: "cloud-services",
     art: "node-network",
     image: {

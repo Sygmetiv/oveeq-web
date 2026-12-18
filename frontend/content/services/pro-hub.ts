@@ -93,12 +93,4 @@ export const proHub: ProfessionalHub = {
       ],
     },
   },
-  explore: {
-    head: head("Explore more", "more"),
-    items: [
-      { target: "hardware-infrastructure", scene: "server", title: "Hardware & Infrastructure", text: "Servers, networking, security appliances, communication, workstations and power." },
-      { target: "digital-solutions", scene: "cloud", title: "Digital Solutions", text: "Software, platforms and cloud services that fit how you work." },
-      { target: "technology", scene: "vendor", title: "Technology brands", text: "The brands we work with across infrastructure, security and software." },
-    ],
-  },
 };

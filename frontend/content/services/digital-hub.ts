@@ -25,7 +25,8 @@ export const digitalHub: DigitalHub = {
     panelTitle: "Your starting stack",
     talk: "Talk to us about this stack",
     summary: "{n} selected",
-    empty: "Select a goal to see where to start.",
+    empty: "Pick one or more goals to see where to start.",
+    clear: "Clear",
     viewLabel: "View service",
   },
   explorer: {

@@ -86,7 +86,7 @@ export default async function DsCategory({ locale, pillar, services }: { locale:
         <StackBuilder
           chips={hub.stack.chips}
           services={stackServices}
-          labels={{ panelTitle: hub.stack.panelTitle, talk: hub.stack.talk, summary: hub.stack.summary, empty: hub.stack.empty, view: hub.stack.viewLabel, aria: hub.stack.head.title }}
+          labels={{ panelTitle: hub.stack.panelTitle, talk: hub.stack.talk, summary: hub.stack.summary, empty: hub.stack.empty, clear: hub.stack.clear, view: hub.stack.viewLabel, aria: hub.stack.head.title }}
           quoteBase={`/${locale}/contact`}
           topic={pillar.name}
         />
@@ -94,7 +94,7 @@ export default async function DsCategory({ locale, pillar, services }: { locale:
 
       {/* 3. Solutions explorer */}
       <Section id="explorer" head={asHead(hub.explorer.head)} tone="dark">
-        <TabWorkspace tabs={tabs.filter((x): x is NonNullable<typeof x> => !!x)} aria={t.explorerAria} viewLabel={hub.explorer.viewLabel} />
+        <TabWorkspace tabs={tabs.filter((x): x is NonNullable<typeof x> => !!x)} aria={t.explorerAria} viewLabel={hub.explorer.viewLabel} nav={{ prev: dict.sec.carouselPrev, next: dict.sec.carouselNext }} />
       </Section>
 
       {/* 4. Plugs into everything: bento */}
