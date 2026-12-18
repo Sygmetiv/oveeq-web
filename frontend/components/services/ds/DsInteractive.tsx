@@ -21,21 +21,7 @@ const Tick = () => (
 
 /* ------------------------------------------------------------------ stack builder */
 export type StackService = { slug: string; name: string; summary: string; href: string; art: ServiceArtKey };
-const GoalTick = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" /><circle cx="12" cy="12" r="10" fill="currentColor" /><path d="M7.500 12.500l3.200 3.200L16.500 9" fill="none" stroke="#fff" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
-const EmptyArt = () => (
-  <svg viewBox="0 0 96 78" aria-hidden="true" focusable="false">
-    <rect x="14" y="44" width="68" height="18" rx="9" fill="#dbe9ff" />
-    <rect x="22" y="26" width="52" height="18" rx="9" fill="#b8d4ff" />
-    <rect x="30" y="8" width="36" height="18" rx="9" fill="#8fc3ff" />
-    <circle cx="70" cy="17" r="4" fill="#fff" />
-  </svg>
-);
-/**
- * "Build your stack": five goal cards (real checkboxes) and a result window below. Without JavaScript the server markup shows all five service cards;
- * once the page is interactive the window shows the picked goals only, or a friendly empty state.
- */
+/** "Build your stack": the five solutions as a card grid (icon, title, short text, link) and one call to action below. No JavaScript needed. */
 export function StackBuilder({ chips, services, labels, quoteBase, topic }: {
   chips: { label: string; serviceSlug: string }[];
   services: StackService[];
@@ -43,50 +29,22 @@ export function StackBuilder({ chips, services, labels, quoteBase, topic }: {
   quoteBase: string;
   topic: string;
 }) {
-  const ready = useReady();
-  const [picked, setPicked] = useState<string[]>([]);
-  const toggle = (slug: string) => setPicked((p) => (p.includes(slug) ? p.filter((x) => x !== slug) : [...p, slug]));
-  const bySlug = new Map(services.map((s) => [s.slug, s]));
-  const shown = ready ? services.filter((s) => picked.includes(s.slug)) : services;
-  const t = picked.length ? `${topic}: ${shown.map((s) => s.name).join(", ")}` : topic;
+  const order = new Map(chips.map((c, i) => [c.serviceSlug, i]));
+  const cards = [...services].sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99));
   return (
     <div className="ds-stack">
-      <fieldset className="ds-goals">
-        <legend className="sv-sr">{labels.aria}</legend>
-        {chips.map((c) => {
-          const s = bySlug.get(c.serviceSlug);
-          return (
-            <label className="ds-goal" key={c.serviceSlug}>
-              <input type="checkbox" checked={picked.includes(c.serviceSlug)} onChange={() => toggle(c.serviceSlug)} />
-              <span className="ds-goal-ico" aria-hidden="true">{s && <ServiceArt name={s.art} />}</span>
-              <span className="ds-goal-text">{c.label}</span>
-              <span className="ds-goal-tick" aria-hidden="true"><GoalTick /></span>
-            </label>
-          );
-        })}
-      </fieldset>
-      <div className="ds-panel" data-picked={picked.length ? "" : undefined}>
-        <div className="ds-panel-bar">
-          <span className="ds-panel-title">{labels.panelTitle}</span>
-          <span className="ds-panel-count" aria-live="polite" hidden={!ready}>{labels.summary.replace("{n}", String(picked.length))}</span>
-        </div>
-        {ready && !picked.length ? (
-          <div className="ds-stack-empty"><EmptyArt /><p>{labels.empty}</p></div>
-        ) : (
-          <ul className="ds-stack-list">
-            {shown.map((s) => (
-              <li className="ds-stack-card" key={s.slug}>
-                <span className="ds-stack-art"><ServiceArt name={s.art} /></span>
-                <span className="ds-stack-text"><strong>{s.name}</strong><span>{s.summary}</span></span>
-                <Link className="tx-btn tx-btn-outline ds-go" href={s.href}><span>{labels.view}</span><Arrow /></Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="ds-panel-foot">
-          <Link className="tx-btn ds-talk" href={`${quoteBase}?topic=${encodeURIComponent(t)}`}><span>{labels.talk}</span><Arrow /></Link>
-          {ready && picked.length > 0 && <button type="button" className="tx-btn tx-btn-outline ds-clear" onClick={() => setPicked([])}>{labels.clear}</button>}
-        </div>
+      <ul className="ds-stack-grid" aria-label={labels.aria}>
+        {cards.map((s) => (
+          <li className="ds-stack-card" key={s.slug}>
+            <span className="ds-stack-ico" aria-hidden="true"><ServiceArt name={s.art} /></span>
+            <h3>{s.name}</h3>
+            <p>{s.summary}</p>
+            <Link className="ds-stack-link" href={s.href} aria-label={`${labels.view}: ${s.name}`}><span>{labels.view}</span><Arrow /></Link>
+          </li>
+        ))}
+      </ul>
+      <div className="ds-stack-cta">
+        <Link className="tx-btn ds-talk" href={`${quoteBase}?topic=${encodeURIComponent(topic)}`}><span>{labels.talk}</span><Arrow /></Link>
       </div>
     </div>
   );
