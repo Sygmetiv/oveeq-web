@@ -111,3 +111,22 @@
   :root:has(.pg-technology) .sv .tx-cta-title { font-size: 21px; }
   :root:has(.pg-technology) .sv .tx-cta .tx-btn { width: 100%; justify-content: center; }
 }
+
+/* related services on phones: one card per row (two narrow columns squeeze the text into a tall strip) */
+@media (max-width: 560px) {
+  :root:has(.pg-technology) .sv .sx-rel { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  :root:has(.pg-technology) .sv .sx-rel > li:last-child:nth-child(odd) { grid-column: auto; }
+  :root:has(.pg-technology) .sv .sx-rel-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "art name" "text text" "more more";
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 10px;
+    padding: 20px 20px 18px;
+    border-radius: 28px;
+  }
+  :root:has(.pg-technology) .sv .sx-rel-art { width: 72px; height: 60px; }
+  :root:has(.pg-technology) .sv .sx-rel-name { font-size: 18px; align-self: center; }
+  :root:has(.pg-technology) .sv .sx-rel-text { font-size: 14px; line-height: 1.55; }
+  :root:has(.pg-technology) .sv .sx-rel-more { justify-content: center; margin-block-start: 2px; padding: 10px 18px; font-size: 14px; }
+}
