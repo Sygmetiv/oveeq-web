@@ -42,7 +42,7 @@
   :root:has(.pg-technology) .sv .sx-cont-facts { gap: 8px; }
   :root:has(.pg-technology) .sv .sx-cont-facts dd { font-size: 14px; line-height: 1.55; }
 
-  /* supply: snap row, smaller art, checklist in two columns */
+  /* supply: snap row, smaller art, checklist in a single column */
   :root:has(.pg-technology) .sv .sx-sup { --msr-w: 84%; padding-block-start: 0; }
   :root:has(.pg-technology) .sv .sx-sup-panel { padding: 22px 20px 24px; gap: 10px; }
   :root:has(.pg-technology) .sv .sx-sup-art, :root:has(.pg-technology) .sv .sx-sup-2 .sx-sup-art { height: 116px; margin-block-start: 0; }
@@ -50,8 +50,8 @@
   :root:has(.pg-technology) .sv .sx-sup-title { font-size: 21px; }
   :root:has(.pg-technology) .sv .sx-sup-blurb { font-size: 14px; line-height: 1.55; }
   :root:has(.pg-technology) .sv .sx-sup-best { padding: 8px 12px; font-size: 12.5px; }
-  :root:has(.pg-technology) .sv .sx-sup-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
-  :root:has(.pg-technology) .sv .sx-sup-items li { font-size: 13px; gap: 7px; }
+  :root:has(.pg-technology) .sv .sx-sup-items { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  :root:has(.pg-technology) .sv .sx-sup-items li { font-size: 13.5px; gap: 10px; align-items: center; }
   :root:has(.pg-technology) .sv .sx-sup-strip { margin-block-start: 8px; padding: 18px; gap: 12px; }
   :root:has(.pg-technology) .sv .sx-sup-strip-art { width: 72px; height: 62px; }
   :root:has(.pg-technology) .sv .sx-sup-strip-title { font-size: 18px; }
@@ -62,11 +62,15 @@
   :root:has(.pg-technology) .sv .sx-caps-c > .sx-cap { flex: none; }
   :root:has(.pg-technology) .sv .sx-cap { padding: 18px 14px 16px; gap: 6px; border-radius: 30px; }
   :root:has(.pg-technology) .sv .sx-cap:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  :root:has(.pg-technology) .sv .sx-cap:last-child:nth-child(odd) .sx-cap-title { min-height: 0; }
   :root:has(.pg-technology) .sv .sx-cap-no { inset-block-start: 12px; inset-inline-end: 12px; width: 28px; height: 28px; font-size: 12px; }
   :root:has(.pg-technology) .sv .sx-cap-ico { width: 84px; height: 68px; margin-block-end: 0; }
-  :root:has(.pg-technology) .sv .sx-cap-title { font-size: 15.5px; }
+  :root:has(.pg-technology) .sv .sx-cap-title { font-size: 15px; min-height: calc(3 * 1.2em); }
   :root:has(.pg-technology) .sv .sx-cap-text { font-size: 13px; line-height: 1.5; }
-  :root:has(.pg-technology) .sv .sx-cap .sx-pill { min-height: 44px; width: 44px; padding: 0; margin-block-start: 4px; }
+  :root:has(.pg-technology) .sv .sx-cap { grid-template-rows: auto auto auto 1fr auto; }
+  :root:has(.pg-technology) .sv .sx-cap .sx-pill { min-height: 44px; width: 44px; padding: 0; margin-block-start: 4px; align-self: end; }
+  :root:has(.pg-technology) .sv .sx-cap .sx-pill-arrow { width: 16px; height: 16px; }
+  :root:has(.pg-technology) .sv .sx-cap:hover { transform: none; }
   :root:has(.pg-technology) .sv .sx-cap .sx-pill-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   :root:has(.pg-technology) .sv .sx-cap .sx-pill-arrow { display: block; }
 

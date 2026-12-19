@@ -5,7 +5,7 @@ import { Children, useEffect, useRef, useState, type CSSProperties, type ReactNo
 /**
  * "Brands we specify" as a row of logos. Five or more brands slide slowly and endlessly (phones included): the row pauses on hover,
  * touch, focus, when off screen, and on a click on empty space (click again to resume). The repeats are `inert`. Up to four brands
- * sit still, centred. With reduced motion the logos wrap into a still, centred grid. More than 10 brands run as two opposite rows.
+ * sit still, centred on larger screens and slide on phones. With reduced motion the logos wrap into a still, centred grid. More than 10 brands run as two opposite rows.
  */
 const TILE = 200; // px, logo width plus gap (matches sv-carousel.css)
 const MARQUEE_FROM = 5;
@@ -13,11 +13,20 @@ const MARQUEE_FROM = 5;
 export default function BrandCarousel({ children, region }: { children: ReactNode; region: string }) {
   const tiles = Children.toArray(children);
   const count = tiles.length;
-  const moving = count >= MARQUEE_FROM;
+  const [phone, setPhone] = useState(false);
+  const moving = count >= MARQUEE_FROM || (phone && count >= 2);
   const rows = count > 10 ? 2 : 1;
   const [paused, setPaused] = useState(false);
   const [onScreen, setOnScreen] = useState(true);
   const wrap = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 768px)");
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const el = wrap.current;
