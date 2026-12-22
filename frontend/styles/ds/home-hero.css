@@ -79,8 +79,10 @@
     .home-hero__title { font-size: clamp(28px, 7.7vw, 34px); }
     .home-hero__lede { font-size: 16px; }
     .home-hero__actions { flex-direction: column; align-self: stretch; }
-    .home-hero__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .home-hero__logos li { gap: 8px; padding: 10px 8px; font-size: 13px; line-height: 1.2; text-align: start; white-space: normal; }
-    .home-hero__logos img { max-height: 28px; max-width: 80px; }
+    /* One row of small logos. The text names of the icon-only logos stay for screen readers. */
+    .home-hero__logos { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: 10px; width: 100%; max-width: 100%; }
+    .home-hero__logos li { flex: 0 1 auto; width: auto; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; }
+    .home-hero__logos li > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .home-hero__logos img { max-height: 18px; max-width: 100%; object-fit: contain; }
   }
 }
