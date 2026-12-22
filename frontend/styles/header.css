@@ -178,3 +178,6 @@ nav#nav.nav-light .nav-burger span{background:#04060f}
 /* Touch targets: 44px high */
 nav#nav .nav-links a{display:inline-flex;align-items:center;min-height:44px}
 nav#nav .nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+
+/* Scroll progress bar (used to live in every page stylesheet) */
+#progress-bar{position:fixed;top:0;inset-inline-start:0;height:2px;background:linear-gradient(90deg,#0066ff,#3385ff);z-index:999;width:0%}

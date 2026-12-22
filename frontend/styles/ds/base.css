@@ -6,6 +6,14 @@
  * Delete that wrapper's reason (and the page stylesheets) once the last page has moved over.
  */
 
+/* ── Base: what the old page stylesheets used to reset (zero specificity, so anything can override it) ── */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ds-ink); font-family: var(--ds-font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+:where(h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd) { margin: 0; }
+:where(ul, ol) { padding: 0; }
+:where(img) { max-width: 100%; }
+html { scroll-behavior: smooth; }
+
 /* ── Focus: visible everywhere ── */
 :root:root :focus-visible {
   outline: 3px solid var(--ds-blue-400);
@@ -265,5 +273,42 @@
     .ds-grid--3 { grid-template-columns: repeat(3, 1fr); }
     .ds-logo-grid { grid-template-columns: repeat(5, 1fr); }
     .ds-steps { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ── Card parts ── */
+  .ds-card__media { margin: calc(-1 * var(--ds-space-6)) calc(-1 * var(--ds-space-6)) var(--ds-space-2); }
+  .ds-card__media img { display: block; width: 100%; height: 180px; object-fit: cover; border-radius: var(--ds-radius) var(--ds-radius) 0 0; }
+  .ds-card__more { margin-top: auto; padding-top: var(--ds-space-3); color: var(--ds-link); font-weight: 700; }
+  .ds-card__title-link { display: inline-flex; align-items: center; min-height: var(--ds-tap); color: inherit; text-decoration: none; }
+  .ds-card__title-link:hover { color: var(--ds-link); }
+
+  /* ── Logo strip: one row per technology category; scrolls sideways on phones, 10 across on desktop ── */
+  .ds-strip { display: flex; flex-direction: column; gap: var(--ds-space-3); }
+  .ds-strip__row { display: flex; gap: var(--ds-space-3); margin: 0; padding: 0 0 var(--ds-space-2); list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
+  .ds-strip__row li { flex: 0 0 120px; scroll-snap-align: start; }
+  .ds-strip__logo {
+    display: flex; align-items: center; justify-content: center;
+    box-sizing: border-box; height: 72px; padding: var(--ds-space-3);
+    background: var(--ds-white); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm);
+  }
+  .ds-strip__logo img { display: block; max-width: 100%; max-height: 32px; width: auto; height: auto; object-fit: contain; }
+  a.ds-strip__logo:hover { border-color: var(--ds-blue-500); }
+
+  /* ── Why OVEEQ: photo, message, numbers ── */
+  .ds-why { display: grid; gap: var(--ds-space-7); align-items: center; }
+  .ds-why__photo { margin: 0; }
+  .ds-why__photo img { display: block; width: 100%; height: auto; border-radius: var(--ds-radius-lg); }
+  .ds-why p { max-width: 62ch; color: var(--ds-on-dark-muted); }
+  .ds-why p + p { margin-top: var(--ds-space-4); }
+  .ds-numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ds-space-4); margin: var(--ds-space-6) 0 0; padding: 0; }
+  .ds-numbers div { padding: var(--ds-space-4); border: 1px solid var(--ds-border-on-dark); border-radius: var(--ds-radius-sm); background: rgba(255, 255, 255, 0.05); }
+  .ds-numbers dt { order: 2; margin-top: var(--ds-space-1); font-size: var(--ds-small); color: var(--ds-on-dark-muted); }
+  .ds-numbers dd { order: 1; font-size: 36px; font-weight: 900; line-height: 1; color: #fff; }
+  .ds-numbers div { display: flex; flex-direction: column; }
+  @media (min-width: 900px) {
+    .ds-why { grid-template-columns: 1fr 1.1fr; }
+    .ds-strip__row { overflow: visible; display: grid; grid-template-columns: repeat(10, 1fr); }
+    .ds-strip__row li { flex: none; }
+    .ds-numbers dd { font-size: 44px; }
   }
 }
