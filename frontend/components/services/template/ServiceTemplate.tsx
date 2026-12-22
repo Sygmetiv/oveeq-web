@@ -137,6 +137,7 @@ export default function ServiceTemplate({
           <SectionHeading eyebrow="Keep exploring" title="Related" accent="services." />
           <MoreList
             limit={3}
+            className="ds-grid ds-grid--3"
             items={related.map((s) => (
               <Card key={s.slug} title={s.name} href={l(servicePath(s))}>
                 <p>{s.summary}</p>
