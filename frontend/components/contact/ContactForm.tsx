@@ -3,8 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { CONTACT } from "@/lib/site";
 
-// Same behaviour as handleSubmit() in the original contact.html: FormSubmit AJAX endpoint,
-// honeypot spam trap, identical payload keys, button states and status messages.
+// FormSubmit AJAX endpoint with a honeypot spam trap.
 // NOTE: this inbox is not the address shown on the site (CONTACT.emailLabel in lib/site.ts). The owner has not
 // confirmed which one is right, so the recipient is unchanged. A new FormSubmit address must be activated
 // (FormSubmit sends a confirmation email to it on the first submission).
@@ -14,8 +13,6 @@ type Status = "idle" | "sending" | "sent" | "error";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
-  // Like the original, the error message stays visible while a retry is being sent.
-  const [hadError, setHadError] = useState(false);
   const needsRef = useRef<HTMLTextAreaElement>(null);
   const uid = useId();
   const id = (name: string) => `${uid}-${name}`;
@@ -37,11 +34,10 @@ export default function ContactForm() {
     if (field("_honey")) return;
 
     const payload = {
-      _subject: "New website enquiry: " + field("First_Name").trim() + " " + field("Last_Name").trim(),
+      _subject: "New website enquiry: " + field("Full_Name").trim(),
       _template: "table",
       _captcha: "false",
-      First_Name: field("First_Name"),
-      Last_Name: field("Last_Name"),
+      Full_Name: field("Full_Name"),
       Email_Address: field("Email_Address"),
       Phone_Number: field("Phone_Number"),
       Company_Name: field("Company_Name"),
@@ -62,47 +58,33 @@ export default function ContactForm() {
       form.reset();
     } catch {
       setStatus("error");
-      setHadError(true);
     }
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
-      <input
-        type="text"
-        name="_honey"
-        style={{ display: "none" }}
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-      />{" "}
-      <div className="form-row">
-        <div className="form-group">
-          <label className="form-label" htmlFor={id("First_Name")}>First Name *</label>
-          <input className="form-input" type="text" id={id("First_Name")} name="First_Name" autoComplete="given-name" placeholder="Ahmed" required />
-        </div>
-        <div className="form-group">
-          <label className="form-label" htmlFor={id("Last_Name")}>Last Name *</label>
-          <input className="form-input" type="text" id={id("Last_Name")} name="Last_Name" autoComplete="family-name" placeholder="Al-Rashidi" required />
-        </div>
+    <form className="ds-form" onSubmit={handleSubmit}>
+      <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <div className="ds-field">
+        <label htmlFor={id("Full_Name")}>Full name *</label>
+        <input id={id("Full_Name")} name="Full_Name" type="text" autoComplete="name" required />
       </div>
-      <div className="form-row">
-        <div className="form-group">
-          <label className="form-label" htmlFor={id("Email_Address")}>Email Address *</label>
-          <input className="form-input" type="email" id={id("Email_Address")} name="Email_Address" autoComplete="email" placeholder="ahmed@company.com" required />
-        </div>
-        <div className="form-group">
-          <label className="form-label" htmlFor={id("Phone_Number")}>Phone Number</label>
-          <input className="form-input" type="tel" id={id("Phone_Number")} name="Phone_Number" autoComplete="tel" placeholder="+966 5x xxx xxxx" />
-        </div>
+      <div className="ds-field">
+        <label htmlFor={id("Email_Address")}>Email *</label>
+        <input id={id("Email_Address")} name="Email_Address" type="email" autoComplete="email" required />
       </div>
-      <div className="form-group">
-        <label className="form-label" htmlFor={id("Company_Name")}>Company Name *</label>
-        <input className="form-input" type="text" id={id("Company_Name")} name="Company_Name" autoComplete="organization" placeholder="Your company" required />
+      <div className="ds-field">
+        <label htmlFor={id("Phone_Number")}>
+          Phone <span className="ds-optional">(optional)</span>
+        </label>
+        <input id={id("Phone_Number")} name="Phone_Number" type="tel" autoComplete="tel" />
       </div>
-      <div className="form-group">
-        <label className="form-label" htmlFor={id("Area_of_Interest")}>Area of Interest</label>{" "}
-        <select className="form-select" id={id("Area_of_Interest")} name="Area_of_Interest" defaultValue="">
+      <div className="ds-field">
+        <label htmlFor={id("Company_Name")}>Company *</label>
+        <input id={id("Company_Name")} name="Company_Name" type="text" autoComplete="organization" required />
+      </div>
+      <div className="ds-field ds-field--wide">
+        <label htmlFor={id("Area_of_Interest")}>Area of interest</label>
+        <select id={id("Area_of_Interest")} name="Area_of_Interest" defaultValue="">
           <option value="" disabled>
             Select a service area
           </option>
@@ -115,35 +97,26 @@ export default function ContactForm() {
           <option>Not Sure Yet</option>
         </select>
       </div>
-      <div className="form-group">
-        <label className="form-label" htmlFor={id("Your_Needs")}>Tell Us About Your Needs *</label>
-        <textarea
-          className="form-textarea"
-          id={id("Your_Needs")} name="Your_Needs"
-          ref={needsRef}
-          placeholder="Describe your current situation, challenges, and what you're hoping to achieve. The more context you share, the more useful our first conversation will be."
-          required
-        />
-      </div>{" "}
-      <button
-        type="submit"
-        className="form-submit"
-        disabled={status === "sending" || status === "sent"}
-        style={status === "sent" ? { background: "#16a34a", boxShadow: "0 6px 24px rgba(22,163,74,0.35)" } : undefined}
-      >
-        {status === "idle" && (
-          <>
-            Send Message <span style={{ fontSize: "16px", marginLeft: "4px" }}>→</span>
-          </>
-        )}
+      <div className="ds-field ds-field--wide">
+        <label htmlFor={id("Your_Needs")}>Message *</label>
+        <textarea id={id("Your_Needs")} name="Your_Needs" ref={needsRef} required />
+      </div>
+      <button type="submit" className="ds-btn ds-btn--primary" disabled={status === "sending" || status === "sent"}>
+        {status === "idle" && "Send message"}
         {status === "sending" && "Sending…"}
-        {status === "sent" && "Message Sent ✓"}
-        {status === "error" && "Try Again: Send Message"}
-      </button>{" "}
-      <p className="form-note" id="form-status" role="status" aria-live="polite" aria-atomic="true">
+        {status === "sent" && "Message sent ✓"}
+        {status === "error" && "Try again: send message"}
+      </button>
+      <p
+        className={`ds-form__note${status === "error" ? " ds-form__note--error" : ""}`}
+        id="form-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         {status === "sent" ? (
           "Thanks, your message is on its way."
-        ) : hadError ? (
+        ) : status === "error" ? (
           <>
             Something went wrong sending this automatically. Please email us directly at{" "}
             <a href={CONTACT.emailHref}>{CONTACT.emailLabel}</a> and we&apos;ll pick it up from there.

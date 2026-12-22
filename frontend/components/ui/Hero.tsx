@@ -12,6 +12,7 @@ export default function Hero({
   lede,
   actions,
   media,
+  mediaBelow = false,
   id,
 }: {
   tone?: "dark" | "light";
@@ -21,12 +22,14 @@ export default function Hero({
   lede?: ReactNode;
   actions?: ReactNode;
   media?: ReactNode;
+  /** Wide banner images: show the media under the text instead of beside it */
+  mediaBelow?: boolean;
   id?: string;
 }) {
   return (
     <section className={`ds-hero ds-hero--${tone}`} id={id} data-nav={tone === "dark" ? "dark" : "light"}>
       <div className="ds-container">
-        <div className={`ds-hero__grid${media ? " ds-hero__grid--media" : ""}`}>
+        <div className={`ds-hero__grid${media && !mediaBelow ? " ds-hero__grid--media" : ""}`}>
           <div>
             {eyebrow && <p className="ds-eyebrow">{eyebrow}</p>}
             <h1 className="ds-h1">

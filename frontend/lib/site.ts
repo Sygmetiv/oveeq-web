@@ -8,6 +8,8 @@ export const CONTACT = {
   whatsappHref: "https://wa.me/966533316156",
   emailHref: "mailto:hello@oveeq.com",
   emailLabel: "hello@oveeq.com",
+  /** Google Maps: directions to the office, and the map search page */
+  directionsHref: "https://www.google.com/maps/dir/?api=1&destination=Adam+Ibn+Rabiah+Street%2C+Al+Malaz%2C+Riyadh%2C+Saudi+Arabia",
   /** International format, for structured data */
   phoneE164: "+966533316156",
   /** Address parts (the footer, structured data and the map links read these) */
