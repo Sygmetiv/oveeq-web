@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/layout/PageShell";
 import { HOME_FAQ, HOME_STEPS } from "@/components/home/content";
+import HomeHero from "@/components/home/HomeHero";
 import Button from "@/components/ui/Button";
 import Card, { CardLinks } from "@/components/ui/Card";
 import ClosingCta from "@/components/ui/ClosingCta";
 import Faq from "@/components/ui/Faq";
-import Hero from "@/components/ui/Hero";
 import ProcessSteps from "@/components/ui/ProcessSteps";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -54,29 +54,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <PageShell page="home" locale={locale} jsonLd={jsonLd}>
-      <Hero
-        tone="dark"
-        id="home"
-        eyebrow="OVEEQ Technologies · Riyadh, Saudi Arabia"
-        title="Enterprise Technology."
-        accent="Precisely Engineered for Saudi Arabia."
-        lede="Technology, infrastructure, and expertise, built for your business, not off the shelf."
-        actions={
-          <>
-            <Button href={l("/contact")} variant="primary">Get in touch</Button>
-            <Button href={l("/services")} variant="on-dark">View services</Button>
-          </>
-        }
-        media={
-          <img
-            src="/assets/images/hero-tech-visual.jpg"
-            width={1000}
-            height={888}
-            alt="Human hand reaching toward a robotic hand with a glowing digital connection between them, representing OVEEQ's blend of human expertise and advanced technology"
-            fetchPriority="high"
-          />
-        }
-      />
+      <HomeHero locale={locale} />
 
       <Section tone="light" label="Technology brands">
         <SectionHeading eyebrow="Technology we work with" title="Leading platforms," accent="chosen on merit." />
