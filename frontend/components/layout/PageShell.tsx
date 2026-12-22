@@ -29,7 +29,7 @@ export default async function PageShell({
   active?: NavPage;
   /** Structured data (defaults to the original page's JSON-LD) */
   jsonLd?: object[];
-  effects?: { countUp?: boolean; magnetic?: boolean; pillarNav?: boolean };
+  effects?: { countUp?: boolean; pillarNav?: boolean };
   children: ReactNode;
 }) {
   const [infrastructure, cybersecurity, software] = await Promise.all(

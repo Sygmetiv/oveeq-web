@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import CustomCursor from "@/components/layout/CustomCursor";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import { isLocale, isRTL, locales } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
@@ -40,7 +39,6 @@ export default async function LocaleLayout({
     <html lang={locale} dir={isRTL(locale) ? "rtl" : "ltr"} data-scroll-behavior="smooth">
       <body>
         {children}
-        <CustomCursor />
         <ScrollToTop />
       </body>
     </html>

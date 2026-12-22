@@ -7,16 +7,13 @@ import { useEffect } from "react";
  *  - .reveal elements fade in when scrolled into view (they are server-rendered
  *    with `hidden`, which is what the original script added before first paint)
  *  - countUp: .count[data-target] numbers count up when .stats-grid is visible (home)
- *  - magnetic: buttons follow the pointer slightly (home)
  *  - pillarNav: highlights the .pnav-item of the pillar section in view (services)
  */
 export default function PageEffects({
   countUp = false,
-  magnetic = false,
   pillarNav = false,
 }: {
   countUp?: boolean;
-  magnetic?: boolean;
   pillarNav?: boolean;
 }) {
   useEffect(() => {
@@ -69,26 +66,6 @@ export default function PageEffects({
       });
     }
 
-    if (magnetic) {
-      document.querySelectorAll<HTMLElement>(".btn-primary,.btn-white,.nav-cta").forEach((b) => {
-        const move = (e: MouseEvent) => {
-          const r = b.getBoundingClientRect();
-          const x = e.clientX - r.left - r.width / 2;
-          const y = e.clientY - r.top - r.height / 2;
-          b.style.transform = "translate(" + x * 0.12 + "px," + y * 0.2 + "px) translateY(-2px)";
-        };
-        const leave = () => {
-          b.style.transform = "";
-        };
-        b.addEventListener("mousemove", move);
-        b.addEventListener("mouseleave", leave);
-        cleanups.push(() => {
-          b.removeEventListener("mousemove", move);
-          b.removeEventListener("mouseleave", leave);
-        });
-      });
-    }
-
     if (pillarNav) {
       const pillars = ["hardware", "professional", "digital"];
       const onScroll = () => {
@@ -111,7 +88,7 @@ export default function PageEffects({
     }
 
     return () => cleanups.forEach((fn) => fn());
-  }, [countUp, magnetic, pillarNav]);
+  }, [countUp, pillarNav]);
 
   return null;
 }

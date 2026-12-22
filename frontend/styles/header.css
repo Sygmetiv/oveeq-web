@@ -1,12 +1,82 @@
 /*
- * Header: burger button and the mobile menu sheet. One copy for every page type
- * (the page stylesheets used to repeat it). The desktop pill itself still lives in the page styles.
+ * Header: desktop pill, dropdowns, burger button and the mobile menu sheet. One copy for every page type.
  *
  * Mobile range = up to 1100px wide, or any device without hover (touch) (the desktop dropdowns need real hover).
  * Keep in step with MOBILE_QUERY in components/layout/Header.tsx.
  */
 :root{--nav-h:88px}
 @media(max-width:1024px){:root{--nav-h:76px}}
+
+/* ── desktop pill + dropdowns: the one copy (the six page stylesheets no longer carry it) ── */
+nav#nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:calc(100% - 80px);max-width:1280px;z-index:100;padding:12px 20px 12px 24px;display:flex;align-items:center;justify-content:space-between;background:rgba(6,10,26,0.52);backdrop-filter:blur(40px) saturate(160%) brightness(100%);-webkit-backdrop-filter:blur(40px) saturate(160%) brightness(100%);border-radius:50px;border:none;box-shadow:0 8px 40px rgba(0,0,0,0.18),inset 0 1px 0 rgba(255,255,255,0.14);transition:background 0.35s ease,box-shadow 0.35s ease,top 0.35s ease}
+nav#nav.scrolled{top:12px}
+nav#nav.nav-light{background:rgba(255,255,255,0.78);box-shadow:0 8px 40px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.5),inset 0 -1px 0 rgba(4,6,15,0.06)}
+nav#nav .nav-logo{position:relative;display:inline-flex;align-items:center;height:44px;width:175px;text-decoration:none}
+nav#nav .nav-logo img{position:absolute;height:38px;width:auto;transition:opacity 0.35s ease}
+nav#nav .nav-logo .logo-w{opacity:1}
+nav#nav .nav-logo .logo-b{opacity:0}
+nav#nav.nav-light .nav-logo .logo-w{opacity:0}
+nav#nav.nav-light .nav-logo .logo-b{opacity:1}
+nav#nav .nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+nav#nav .nav-links a{font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.65);text-decoration:none;font-weight:400;transition:color 0.25s;position:relative}
+nav#nav .nav-links a::after{content:'';position:absolute;inset-inline-start:0;bottom:8px;width:0;height:1px;background:#3385ff;transition:width 0.3s}
+nav#nav .nav-links a:hover{color:#fff!important}
+nav#nav .nav-links a:hover::after,nav#nav .nav-links a.active::after{width:100%}
+nav#nav .nav-links a.active{color:#fff!important}
+nav#nav.nav-light .nav-links a{color:#001c66}
+nav#nav.nav-light .nav-links a:hover{color:#0066ff!important}
+nav#nav.nav-light .nav-links a.active{color:#0066ff!important}
+nav#nav .nav-links a.active::after{width:100%}
+nav#nav .nav-item{position:relative}
+nav#nav .nav-caret{width:9px;height:9px;margin-inline-start:5px;display:inline-block;vertical-align:middle;transition:transform .25s ease;position:relative;top:-1px}
+nav#nav .nav-item:hover .nav-caret,nav#nav .nav-item:focus-within .nav-caret{transform:rotate(180deg)}
+nav#nav .nav-dd{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease;z-index:200}
+nav#nav .nav-dd-wide{left:auto;right:-28px;transform:none}
+nav#nav .nav-dd-wide.nav-dd-left{left:-28px;right:auto;transform:none}
+nav#nav .nav-item:hover .nav-dd,nav#nav .nav-item:focus-within .nav-dd{opacity:1;visibility:visible;pointer-events:auto}
+nav#nav .nav-dd-panel{background:rgba(7,10,26,0.97);backdrop-filter:blur(40px) saturate(160%);-webkit-backdrop-filter:blur(40px) saturate(160%);border-radius:26px;border:1px solid rgba(255,255,255,0.12);box-shadow:0 30px 70px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.12);padding:16px;min-width:320px;transform:translateY(-6px);transition:transform .22s ease,background .35s ease,border-color .35s ease}
+nav#nav.nav-light .nav-dd-panel{background:rgba(255,255,255,0.97);border-color:rgba(4,6,15,0.08);box-shadow:0 30px 70px rgba(4,6,15,0.28),inset 0 1px 0 rgba(255,255,255,0.8)}
+nav#nav .nav-item:hover .nav-dd-panel,nav#nav .nav-item:focus-within .nav-dd-panel{transform:translateY(0)}
+nav#nav .nav-dd-item{display:block;padding:14px 18px;border-radius:14px;text-decoration:none;transition:background .2s ease;margin-bottom:2px}
+nav#nav .nav-dd-item:last-child{margin-bottom:0}
+nav#nav .nav-dd-item:hover{background:rgba(255,255,255,0.08)}
+nav#nav.nav-light .nav-dd-item:hover{background:rgba(0,102,255,0.07)}
+nav#nav .nav-dd-name{display:block;font-size:14.5px;font-weight:700;color:#fff;letter-spacing:0;text-transform:none;margin-bottom:4px}
+nav#nav.nav-light .nav-dd-name{color:#04060f}
+nav#nav .nav-dd-desc{display:block;font-size:13px;color:rgba(255,255,255,0.55);font-weight:400;text-transform:none;letter-spacing:0;line-height:1.5}
+nav#nav.nav-light .nav-dd-desc{color:rgba(4,6,15,0.5)}
+nav#nav .nav-dd-panel-wide{display:flex;gap:0;min-width:720px;padding:26px}
+nav#nav .nav-dd-col{flex:1;padding:0 26px}
+nav#nav .nav-dd-col:first-child{padding-left:6px}
+nav#nav .nav-dd-col:last-child{padding-right:6px}
+nav#nav .nav-dd-col+.nav-dd-col{border-inline-start:1px solid rgba(255,255,255,0.12)}
+nav#nav.nav-light .nav-dd-col+.nav-dd-col{border-inline-start-color:rgba(4,6,15,0.08)}
+nav#nav .nav-dd-panel .nav-dd-cat{display:inline-block;font-size:13px;font-weight:700;color:#3385ff!important;text-decoration:none;margin-bottom:16px;letter-spacing:0.01em;text-transform:none!important}
+nav#nav.nav-light .nav-dd-panel .nav-dd-cat{color:#0066ff!important}
+nav#nav .nav-dd-panel .nav-dd-cat:hover{text-decoration:underline}
+nav#nav .nav-dd-cathead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+nav#nav .nav-dd-panel .nav-dd-cat{margin-bottom:0}
+nav#nav .nav-dd-cat-icon{width:28px;height:28px;border-radius:9px;background:rgba(51,133,255,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s ease,transform .3s ease}
+nav#nav .nav-dd-cat-icon svg{width:15px;height:15px;color:#3385ff;display:block}
+nav#nav .nav-dd-col:hover .nav-dd-cat-icon{background:rgba(51,133,255,0.32);transform:scale(1.08) rotate(-4deg)}
+nav#nav.nav-light .nav-dd-cat-icon{background:rgba(0,102,255,0.1)}
+nav#nav.nav-light .nav-dd-col:hover .nav-dd-cat-icon{background:rgba(0,102,255,0.18)}
+nav#nav .nav-dd-panel .nav-dd-sublist{list-style:none;margin:0;padding:0}
+nav#nav .nav-dd-panel .nav-dd-sublist li{margin:0}
+nav#nav .nav-dd-panel .nav-dd-sublist a{display:block;font-size:13px;line-height:2;color:rgba(255,255,255,0.62)!important;font-weight:400!important;text-decoration:none;text-transform:none!important;letter-spacing:0!important;padding:3px 0;transition:color .2s ease}
+nav#nav.nav-light .nav-dd-panel .nav-dd-sublist a{color:#001c66!important}
+nav#nav .nav-dd-panel .nav-dd-sublist a:hover{color:#fff!important}
+nav#nav.nav-light .nav-dd-panel .nav-dd-sublist a:hover{color:#0066ff!important}
+@media (hover:none){
+nav#nav .nav-dd{display:none}
+}
+nav#nav .nav-cta{padding:9px 22px;background:linear-gradient(135deg,#0066ff,#003fcc);color:#fff!important;font-weight:700!important;border-radius:50px;font-size:13px!important;letter-spacing:0.08em;box-shadow:0 4px 16px rgba(0,102,255,0.4);transition:all 0.25s!important;border:1px solid rgba(51,133,255,0.3)}
+nav#nav .nav-cta::after{display:none!important}
+nav#nav .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,102,255,0.55)!important;background:linear-gradient(135deg,#3385ff,#0055ee)!important}
+@media (max-width:1024px){
+nav#nav,nav#nav.scrolled{top:12px;width:calc(100% - 32px);padding:10px 16px}
+}
+nav#nav .logo-purple{filter:none}
 
 /* ── burger ── */
 .nav-burger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:0;flex-shrink:0;border-radius:50%}
@@ -104,3 +174,7 @@ nav#nav.nav-light .nav-burger span{background:#04060f}
 /* ── skip link: first tab stop on every page ── */
 .skip-link{position:fixed;top:8px;display:inline-flex;align-items:center;min-height:44px;inset-inline-start:8px;z-index:2000;padding:12px 18px;font-size:14px;font-weight:700;color:#fff;background:#0055ee;border-radius:10px;text-decoration:none;transform:translateY(-200%)}
 .skip-link:focus-visible{transform:none;outline:2px solid #fff;outline-offset:2px}
+
+/* Touch targets: 44px high */
+nav#nav .nav-links a{display:inline-flex;align-items:center;min-height:44px}
+nav#nav .nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px}

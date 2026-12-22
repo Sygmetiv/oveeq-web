@@ -19,14 +19,17 @@ Optional env: `NEXT_PUBLIC_ENQUIRY_EMAIL` sets the FormSubmit inbox for the cont
 
 | Path | What |
 |---|---|
-| `app/[locale]/layout.tsx` | Root layout: `<html lang dir>`, global CSS, custom cursor |
+| `app/[locale]/layout.tsx` | Root layout: `<html lang dir>`, global CSS |
 | `app/[locale]/page.tsx`, `about/`, `services/`, `partners/`, `contact/` | One route per original page (`index.html` → `/en`, `about.html` → `/en/about`, …) |
 | `app/sitemap.ts`, `app/robots.ts` | Replace `sitemap.xml` / `robots.txt` |
-| `components/layout/` | `Header` (nav, dropdown, mobile menu), `Footer` (`full` / `compact`), `PageShell`, `ScrollProgress`, `CustomCursor`, `PageEffects` (reveal, count-up, magnetic buttons, services pillar nav) |
+| `components/layout/` | `Header` (nav, dropdown, mobile menu), `Footer`, `PageShell`, `ScrollProgress`, `PageEffects` (old scroll reveal, count-up, services pillar nav) |
 | `components/<page>/` | One component per section of each page |
 | `components/contact/ContactForm.tsx` | Contact form (FormSubmit AJAX, honeypot) |
 | `lib/` | `i18n.ts` (locales), `metadata.ts` + `seo.ts` (titles, descriptions, OG), `jsonld.ts` (structured data) |
-| `styles/pages/<page>.css` | Each original page's CSS, scoped to that page |
+| `styles/ds/` | **Design system**: `tokens.css` (colour, type, spacing, radius, shadow) and `base.css` (the `ds-*` components) |
+| `components/ui/` | Shared components: `Button`, `Hero`, `Section`, `SectionHeading`, `Card`, `LogoTile`, `ProcessSteps`, `Faq`, `ClosingCta` |
+| `styles/header.css`, `styles/footer.css` | The one header (desktop pill, dropdowns, mobile menu) and the one footer |
+| `styles/pages/<page>.css` | Page CSS, scoped to that page. Being replaced page by page by the design system |
 | `public/assets/` | Fonts, images, logos, favicons (same paths as the original) |
 | `proxy.ts` | Adds the locale prefix (`/about` → `/en/about`) |
 | `next.config.ts` | CSP and security headers, 301 redirects from the old `*.html` URLs |
@@ -66,7 +69,30 @@ The Technology menu and the partners-page logo tiles link to them, and `/en/tech
 `en` and `ar` both exist. The content is English-only for now: `/ar` renders the same pages
 right-to-left and is marked `noindex` (and left out of the sitemap) until Arabic copy is added.
 
-## How styles work
+## Design system
+
+New and redesigned pages use `styles/ds/` and `components/ui/`, not page CSS.
+
+- **Tokens** (`--ds-*`): brand colours only (navy `#04060f #050920 #001238`, blue `#0066ff #0055ee #3385ff`,
+  deep blue `#001c66 #00318f`, pale `#f0f4ff #d5e6ff`). Do not add accent colours. Type: H1 64/36 px
+  (desktop/phone), H2 44/28, H3 22/20, body 16, nothing under 13. Sections are 96 px apart on desktop,
+  56 px on phones; content is 1200 px wide.
+- **Components:** one primary `Button` per screen. `Faq` uses native `<details>`. The only animation is
+  the CSS `ds-fade` (it needs no JavaScript and is off under `prefers-reduced-motion`).
+- **Specificity:** `ds-*` rules are nested under `:root:root` so they beat the old page reset
+  (`:root:has(.pg-x) *{margin:0;padding:0}`) while page stylesheets still exist.
+- **Right-to-left:** use logical properties (`margin-inline-start`, `inset-inline-end`, `text-align: start`).
+- `/en/dev/design-system` shows every component (temporary, noindex).
+
+## Do NOT regenerate page CSS
+
+`npm run scope-css` and `npm run css:technology` rebuild a page stylesheet from the **old HTML site**.
+They would overwrite pages that have been redesigned (and the header/footer rules that were moved
+into `styles/header.css` and `styles/footer.css`). Do not run them on any page that has been redesigned.
+The `Technology pages` section above describes the old setup and is out of date: the technology and
+services pages now use their own `sv-*.css` / `technology-*.css` files.
+
+## How the old page styles work (legacy, being retired)
 
 Each original page has its own full stylesheet, and many selectors (`nav`, `.btn-primary`,
 `footer`, `.page-hero`, `:root` variables) differ between pages. To keep every page
@@ -85,7 +111,7 @@ git show 1609976:about.html > /tmp/about.html
 npm run scope-css -- /tmp/about.html about
 ```
 
-Tailwind v4 is installed for new work, but without preflight (so it can't reset the design),
+Tailwind v4 is installed, but without preflight (so it can't reset the design),
 and its utilities are **prefixed**: `tw:flex`, `tw:mt-4`. The prefix matters because the
 original markup uses class names such as `hidden` and `visible` that Tailwind would otherwise
 turn into display/visibility utilities.

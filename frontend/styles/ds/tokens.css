@@ -1,0 +1,81 @@
+/*
+ * OVEEQ design tokens. One place for colour, type, spacing, radius and shadow.
+ * Colours are the brand theme only; do not add accent colours here.
+ * Unscoped on purpose: every page and shared component can read them.
+ */
+:root {
+  /* Navy (dark surfaces) */
+  --ds-navy-900: #04060f;
+  --ds-navy-800: #050920;
+  --ds-navy-700: #001238;
+  /* Blue (brand + actions) */
+  --ds-blue-500: #0066ff;
+  --ds-blue-600: #0055ee;
+  --ds-blue-400: #3385ff;
+  /* Deep blue (text and fills on light surfaces) */
+  --ds-blue-800: #001c66;
+  --ds-blue-700: #00318f;
+  /* Pale (light surfaces) */
+  --ds-pale-50: #f0f4ff;
+  --ds-pale-100: #d5e6ff;
+  --ds-white: #ffffff;
+
+  /* Text. Contrast: muted on white 9.5:1, link on white 5.9:1, on-dark-muted on navy 11.5:1 */
+  --ds-ink: #04060f;
+  --ds-muted: #3a4560;
+  --ds-on-dark: #ffffff;
+  --ds-on-dark-muted: #b8c6e6;
+  --ds-link: #0055ee; /* 5.9:1 on white */
+  --ds-link-on-dark: #80b3ff;
+  --ds-border: rgba(4, 6, 15, 0.12);
+  --ds-border-on-dark: rgba(255, 255, 255, 0.16);
+
+  /* Type */
+  --ds-font: "Codec Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-h1: 36px;
+  --ds-h2: 28px;
+  --ds-h3: 20px;
+  --ds-body: 16px;
+  --ds-small: 13px; /* the smallest text size on the site */
+  --ds-lh-tight: 1.1;
+  --ds-lh-body: 1.6;
+
+  /* Spacing */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+  --ds-section: 56px; /* gap between sections */
+  --ds-gutter: 20px; /* page side padding */
+  --ds-width: 1200px; /* content width */
+  --ds-tap: 44px; /* minimum touch target */
+
+  /* Radius */
+  --ds-radius-sm: 10px;
+  --ds-radius: 20px;
+  --ds-radius-lg: 28px;
+  --ds-radius-pill: 999px;
+
+  /* Shadow */
+  --ds-shadow-sm: 0 1px 2px rgba(4, 6, 15, 0.06), 0 4px 14px rgba(4, 6, 15, 0.06);
+  --ds-shadow: 0 8px 32px rgba(0, 24, 102, 0.12);
+  --ds-shadow-btn: 0 6px 20px rgba(0, 102, 255, 0.35);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --ds-gutter: 40px;
+  }
+}
+
+@media (min-width: 1025px) {
+  :root {
+    --ds-h1: 64px;
+    --ds-h2: 44px;
+    --ds-h3: 22px;
+    --ds-section: 96px;
+  }
+}
