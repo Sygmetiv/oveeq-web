@@ -95,75 +95,51 @@ export function HomeBrands({ locale, categories, vendorsByCategory }: { locale: 
   );
 }
 
-/* ── 2. Three service pillars ── */
-/* To change a photo, replace the image file (same name), or set `image` below to another file in /public. 1200 × 750 px works best. */
-const PILLAR_EXTRA: Record<string, { tag: string; text: string; icon: string; image?: string }> = {
-  "hardware-infrastructure": {
-    tag: "Network Infrastructure",
-    text: "Networking equipment, servers and storage, and security appliances, sourced from the world's leading manufacturers.",
-    icon: "M3 5h13v10H3zM8 19h5M10.5 15v4M19 5h2v14h-2z",
-  },
-  "professional-services": {
-    tag: "Expert Services",
-    text: "Cybersecurity consulting, cloud migration, and managed IT support, end to end.",
-    icon: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
-  },
-  "digital-solutions": {
-    tag: "Cloud & Software",
-    text: "Cloud services, cybersecurity software, and AI-powered analytics: the intelligent layer that makes your business faster.",
-    icon: "M14 4c3-1 5-1 6-1 0 1 0 3-1 6l-6 6-4-4zM9 11H5l3-4h4M13 15v4l4-3v-4M7 15l-3 5 5-3",
-  },
+/* ── 2. Three service pillars (bento grid) ── */
+/* To change a photo, replace the image file in /public/assets/images (same name), or set `image` below. 1600 × 1000 px works best. */
+const PILLAR_EXTRA: Record<string, { line: string; image?: string }> = {
+  "hardware-infrastructure": { line: "The equipment your business runs on." },
+  "professional-services": { line: "Deployed, secured and supported properly." },
+  "digital-solutions": { line: "Software and cloud that move you faster." },
 };
 
 export function HomePillars({ locale, pillars, pillarServices }: { locale: Locale; pillars: ServicePillar[]; pillarServices: Service[][] }) {
+  const serviceCount = pillarServices.reduce((n, s) => n + s.length, 0);
   return (
-    <Shell tone="light" id="services" className="hm-pillars">
+    <Shell tone="pale" id="services" className="hm-pillars">
       <div className="ds-container ds-fade">
-        <header className="hm-pillars__head">
-          <div dir="auto">
-            <p className="hm-pill">What we do</p>
-            <h2 className="ds-h2">
-              Three pillars. <span className="ds-accent">One standard.</span>
-            </h2>
+        <div dir="auto">
+          <SectionHeading eyebrow="What we do" title="Three pillars." accent="One standard." />
+        </div>
+        <div className="hm-bn">
+          {pillars.map((p, i) => (
+            <article className="hm-bn__tile hm-bn__photo" key={p.slug} dir="auto">
+              <img src={PILLAR_EXTRA[p.slug]?.image ?? p.image.src} alt="" width={1600} height={1000} loading="lazy" decoding="async" />
+              <Link className="hm-bn__go" href={href(locale, pillarPath(p.slug))} aria-label={`Explore ${p.name}`}>
+                <span aria-hidden="true">↗</span>
+              </Link>
+              <h3 className="ds-h3">{p.name}</h3>
+              <p>{PILLAR_EXTRA[p.slug]?.line ?? p.summary}</p>
+              <ul>
+                {pillarServices[i].map((s) => (
+                  <li key={s.slug}>
+                    <Link href={href(locale, servicePath({ pillarSlug: s.pillarSlug, slug: s.slug }))}>{s.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+          <div className="hm-bn__tile hm-bn__count" dir="auto">
+            <strong>{serviceCount}</strong>
+            <h3 className="ds-h3">services, one team</h3>
+            <p>Supply, deployment and support with one accountable partner.</p>
           </div>
-          <p className="hm-pillars__lede" dir="auto">
-            Three areas of deep expertise, one uncompromising commitment to performance.
-          </p>
-        </header>
-        <div className="hm-cards">
-          {pillars.map((p, i) => {
-            const extra = PILLAR_EXTRA[p.slug];
-            return (
-              <article className="hm-card" key={p.slug}>
-                <div className="hm-card__media">
-                  <img src={extra?.image ?? p.image.src} alt="" width={1200} height={750} loading="lazy" decoding="async" />
-                  {extra && <span className="hm-card__tag" dir="auto">{extra.tag}</span>}
-                </div>
-                <div className="hm-card__body" dir="auto">
-                  <div className="hm-card__top">
-                    <span className="hm-card__icon">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={extra?.icon} />
-                      </svg>
-                    </span>
-                    <span className="hm-card__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <h3 className="ds-h3">{p.name}</h3>
-                  <p>{extra?.text ?? p.summary}</p>
-                  <ul>
-                    {pillarServices[i].map((s) => (
-                      <li key={s.slug}>
-                        <Link href={href(locale, servicePath({ pillarSlug: s.pillarSlug, slug: s.slug }))}>{s.name}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link className="hm-card__more" href={href(locale, pillarPath(p.slug))} aria-label={`Learn more: ${p.name}`}>
-                    <span dir="auto">Learn more <Arrow /></span>
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+          <div className="hm-bn__tile hm-bn__ask" dir="auto">
+            <h3 className="ds-h3">Not sure what you need?</h3>
+            <Button href={href(locale, "/contact")} variant="white">
+              <span dir="auto">Talk to an expert <Arrow /></span>
+            </Button>
+          </div>
         </div>
       </div>
     </Shell>
