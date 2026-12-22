@@ -1,26 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
-import PillarPage from "@/components/services/PillarPage";
+import PillarTemplate from "@/components/services/template/PillarTemplate";
+import { getVendorIndex } from "@/components/services/template/vendorIndex";
 import { servicesBreadcrumbJsonLd } from "@/components/services/jsonLd";
 import { content } from "@/lib/content";
 import { pillarPath } from "@/lib/content/links";
 import { locales, type Locale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
-import "@/styles/pages/technology.css";
-import "@/styles/pages/technology-overrides.css";
-import "@/styles/pages/technology-shared.css";
-import "@/styles/pages/sv-common.css";
-import "@/styles/pages/sv-hw.css";
-import "@/styles/pages/sv-sections.css";
-import "@/styles/pages/sv-carousel.css";
-import "@/styles/pages/sv-pro-journey.css";
-import "@/styles/pages/sv-pro.css";
-import "@/styles/pages/sv-deploy.css";
-import "@/styles/pages/sv-ds.css";
-import "@/styles/pages/sv-ds-service.css";
-import "@/styles/pages/sv-pro-hub.css";
-import "@/styles/pages/sv-dg.css";
 
 type Props = { params: Promise<{ locale: string; pillar: string }> };
 
@@ -44,9 +31,12 @@ export default async function Page({ params }: Props) {
   const pillar = await content.getPillar(slug, locale);
   if (!pillar) notFound();
   const services = await content.getServices(pillar.slug, locale);
+  const vendors = await getVendorIndex(locale);
+  // Brands of the pillar's own services, used when the pillar lists no technology itself
+  const serviceVendors = [...new Set(services.flatMap((s) => s.relatedVendors))];
   return (
-    <PageShell page="technology" active="services" locale={locale} jsonLd={servicesBreadcrumbJsonLd(locale, [{ name: pillar.name, path: pillarPath(pillar.slug) }])}>
-      <PillarPage locale={locale} pillar={pillar} services={services} />
+    <PageShell page="services" active="services" locale={locale} jsonLd={servicesBreadcrumbJsonLd(locale, [{ name: pillar.name, path: pillarPath(pillar.slug) }])}>
+      <PillarTemplate locale={locale} pillar={pillar} services={services} vendors={vendors} serviceVendors={serviceVendors} />
     </PageShell>
   );
 }

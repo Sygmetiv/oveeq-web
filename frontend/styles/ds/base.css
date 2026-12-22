@@ -380,5 +380,24 @@ html { scroll-behavior: smooth; }
   @media (min-width: 1025px) {
     .ds-contact { grid-template-columns: 1fr 1.1fr; gap: var(--ds-space-7); }
   }
+
+  /* ── Breadcrumb, in-page menu, "show more" ── */
+  .ds-crumb { display: flex; gap: 6px; width: fit-content; align-items: center; min-height: var(--ds-tap); margin-bottom: var(--ds-space-2); color: var(--ds-link-on-dark); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .ds-crumb:hover { text-decoration: underline; }
+  .ds-menu { position: sticky; top: calc(var(--nav-h, 88px) + 4px); z-index: 50; background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--ds-border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .ds-menu ul { display: flex; gap: var(--ds-space-2); margin: 0; padding: var(--ds-space-2) 0; list-style: none; overflow-x: auto; }
+  .ds-menu a { display: inline-flex; align-items: center; min-height: var(--ds-tap); padding: 0 var(--ds-space-4); border-radius: var(--ds-radius-pill); color: var(--ds-blue-800); font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .ds-menu a:hover { background: var(--ds-pale-100); }
+  :root:root :target { scroll-margin-top: calc(var(--nav-h, 88px) + 64px); }
+  .ds-more { margin-top: var(--ds-space-5); }
+  .ds-more > div { margin-top: var(--ds-space-5); }
+  .ds-more summary { display: inline-flex; align-items: center; min-height: var(--ds-tap); padding: 0 var(--ds-space-5); border: 1.5px solid var(--ds-blue-800); border-radius: var(--ds-radius-pill); color: var(--ds-blue-800); font-weight: 700; cursor: pointer; list-style: none; }
+  .ds-more summary::-webkit-details-marker { display: none; }
+  .ds-more .ds-more__close { display: none; }
+  .ds-more[open] .ds-more__close { display: inline; }
+  .ds-more[open] .ds-more__open { display: none; }
+  .ds-check { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--ds-space-2); }
+  .ds-check li { position: relative; padding-inline-start: 28px; color: var(--ds-muted); }
+  .ds-check li::before { content: ""; position: absolute; inset-inline-start: 4px; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--ds-blue-500); }
 }
 
