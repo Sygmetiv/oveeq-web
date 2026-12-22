@@ -17,10 +17,10 @@
 @import "../styles/ds/scenes.css";
 
 /* Codec Pro: same family name and weights as the original site */
-@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:auto}
-@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:auto}
-@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:auto}
-@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Heavy.ttf') format('truetype');font-weight:900;font-style:normal;font-display:auto}
+@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Light.woff2') format('woff2'),url('/assets/fonts/Codec-Pro-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Regular.woff2') format('woff2'),url('/assets/fonts/Codec-Pro-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Bold.woff2') format('woff2'),url('/assets/fonts/Codec-Pro-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Heavy.woff2') format('woff2'),url('/assets/fonts/Codec-Pro-Heavy.ttf') format('truetype');font-weight:900;font-style:normal;font-display:swap}
 
 /* Logo tiles link to vendor pages: keep them looking exactly like the original <div> tiles */
 a.logo-tile{color:inherit;text-decoration:none}

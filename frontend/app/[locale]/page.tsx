@@ -70,8 +70,8 @@ export default async function HomePage({ params }: Props) {
         media={
           <img
             src="/assets/images/hero-tech-visual.jpg"
-            width={1600}
-            height={1421}
+            width={1000}
+            height={888}
             alt="Human hand reaching toward a robotic hand with a glowing digital connection between them, representing OVEEQ's blend of human expertise and advanced technology"
             fetchPriority="high"
           />

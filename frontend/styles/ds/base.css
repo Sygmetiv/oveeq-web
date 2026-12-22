@@ -423,3 +423,6 @@ html { scroll-behavior: smooth; }
   @media (min-width: 900px) { .ds-needs { grid-template-columns: repeat(3, 1fr); } }
 }
 
+
+/* Phone numbers always read left to right, also inside right-to-left pages */
+a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }

@@ -13,13 +13,10 @@
 .tx-path{stroke-dasharray:3 14;animation:tx-flow 2.8s linear infinite}
 .tx-path-2{animation-duration:3.6s;animation-direction:reverse;opacity:.7}
 .tx-particle{opacity:0;animation:tx-particle 9s ease-in-out infinite}
-.pg-hero-media-box>.tx-scene{width:100%;height:auto;max-height:100%}
 .tx-scene,.tx-shield{overflow:clip}
 .sw-stack{position:absolute;inset:0;display:grid;place-items:center;undefined:undefined}
 .sw-page .sw-stack{overflow:clip;padding:6px;undefined:undefined}
 @media (max-width:1099px){
-.pg-hero-media-box>.tx-shield{width:auto;height:100%;max-width:100%;aspect-ratio:1/1;margin:0}
-.pg-hero-media-box>.tx-scene{width:auto;height:100%;max-width:100%;aspect-ratio:5/4}
 }
 @media (max-width:640px){
 .tx-radar{animation-duration:14s}

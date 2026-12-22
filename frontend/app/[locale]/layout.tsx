@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import { isLocale, isRTL, locales } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
@@ -35,6 +36,8 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  // The two weights used above the fold
+  for (const w of ["Regular", "Heavy"]) preload(`/assets/fonts/Codec-Pro-${w}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang={locale} dir={isRTL(locale) ? "rtl" : "ltr"} data-scroll-behavior="smooth">
       <body>

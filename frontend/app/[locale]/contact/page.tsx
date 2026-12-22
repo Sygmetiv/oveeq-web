@@ -41,13 +41,13 @@ export default async function ContactPage({ params }: Props) {
                 <li>
                   <a href={CONTACT.phoneHref}>
                     <small>Call</small>
-                    <strong>{CONTACT.phoneLabel}</strong>
+                    <strong><bdi dir="ltr">{CONTACT.phoneLabel}</bdi></strong>
                   </a>
                 </li>
                 <li>
                   <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer">
                     <small>WhatsApp</small>
-                    <strong>{CONTACT.phoneLabel}</strong>
+                    <strong><bdi dir="ltr">{CONTACT.phoneLabel}</bdi></strong>
                   </a>
                 </li>
                 <li>

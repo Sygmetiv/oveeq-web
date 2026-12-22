@@ -5,7 +5,7 @@ import type { ServicePillar } from "@/lib/content/types";
 /**
  * The three Services pillars (category templates). Colours are hex values read from the site CSS
  * (styles/pages/home.css, services.css, technology-shared.css): navy #04060f / #171447, brand blue #0066ff / #0055ee,
- * pale blues #80b3ff / #d5e6ff, gold #d6a374, headline gradient #0055ee to #8C35D6. `deriveTheme` fills in the rest.
+ * pale blues #80b3ff / #d5e6ff and gold #d6a374. `deriveTheme` fills in the rest.
  * Light accents (cyan, gold, pale blue on light) are decoration only: text uses `colors.decorText` or the derived ink.
  *
  * TODO(client): approve the hero wording, the technology brands shown on each pillar page, and the call-to-action wording.
