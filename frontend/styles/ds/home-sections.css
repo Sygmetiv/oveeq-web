@@ -159,3 +159,39 @@
     .hm-panel__actions { flex-direction: column; }
   }
 }
+
+/* ── Pillar cards: come out of the screen on hover and scroll, rounder shape ── */
+:root:root {
+  .hm-sec.hm-pillars { overflow: clip; } /* "hidden" would stop the scroll animation */
+  .hm-pillars .hm-bn { gap: 24px; }
+  .hm-bn__tile { padding-inline: 40px; padding-bottom: 40px; border-radius: 48px; transition: scale 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.45s, filter 0.45s; }
+  .hm-bn__photo > img { transition: transform 0.8s ease; }
+
+  @media (max-width: 1024px) {
+    .hm-bn__tile { padding-inline: var(--ds-space-5); padding-bottom: 32px; border-radius: 40px; }
+  }
+  @media (max-width: 767px) {
+    .hm-pillars .hm-bn { gap: 20px; }
+    .hm-bn__tile { padding-inline: 20px; padding-bottom: 28px; border-radius: 32px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Desktop: the card under the mouse (or keyboard) comes forward, the others step back */
+    @media (hover: hover) {
+      .hm-bn > :hover, .hm-bn > :focus-within { z-index: 3; scale: 1.08; box-shadow: 0 40px 80px rgba(0, 24, 102, 0.45); }
+      .hm-bn:has(> :hover) > :not(:hover) { scale: 0.96; filter: brightness(0.75); }
+      .hm-bn__photo:hover > img { transform: scale(1.1); }
+    }
+    /* All screens: each card grows towards you as it scrolls to the middle */
+    @supports (animation-timeline: view()) {
+      .hm-bn > * { animation: hm-popout linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    }
+  }
+}
+
+@keyframes hm-popout {
+  0% { transform: scale(0.78); opacity: 0.3; }
+  30% { opacity: 1; }
+  45%, 60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(0.94); opacity: 1; }
+}
