@@ -17,6 +17,7 @@
 @import "../styles/ds/home-hero.css";
 @import "../styles/ds/home-sections.css";
 @import "../styles/ds/scenes.css";
+@import "../styles/ds/technology-hub.css";
 
 /* Codec Pro: same family name and weights as the original site */
 @font-face{font-family:'Codec Pro';src:url('/assets/fonts/Codec-Pro-Light.woff2') format('woff2'),url('/assets/fonts/Codec-Pro-Light.ttf') format('truetype');font-weight:300;font-style:normal;font-display:swap}
