@@ -1,3 +1,4 @@
+import { CONTACT } from "@/lib/site";
 export default function ClosingSection() {
   return (
     <section className="closing" data-nav="dark">
@@ -27,7 +28,7 @@ export default function ClosingSection() {
             Tell us what you need. We will identify the right fit from our technology landscape and build a solution
             around your exact requirements.
           </p>{" "}
-          <a href="mailto:hello@oveeq.com" className="btn-primary reveal d3 hidden">
+          <a href={CONTACT.emailHref} className="btn-primary reveal d3 hidden">
             Start the Conversation
           </a>
         </div>

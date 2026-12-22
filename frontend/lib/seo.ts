@@ -1,5 +1,6 @@
 // Generated from the original oveeq-web pages (titles, descriptions, Open Graph text).
 import type { PageKey } from "@/lib/i18n";
+import { CONTACT } from "@/lib/site";
 
 export type PageSeo = { title: string; description: string; ogTitle: string; ogDescription: string };
 
@@ -47,7 +48,7 @@ export const PAGE_SEO: Record<PageKey, PageSeo> = {
   contact: {
     title: "Contact OVEEQ Technologies | IT Systems Integrator in Riyadh, Saudi Arabia",
     description:
-      "Get in touch with OVEEQ Technologies in Riyadh, Saudi Arabia. Call +966 53 331 6156 or email hello@oveeq.com. We respond within one business day.",
+      `Get in touch with OVEEQ Technologies in Riyadh, Saudi Arabia. Call ${CONTACT.phoneLabel} or email ${CONTACT.emailLabel}.`,
     ogTitle: "Contact OVEEQ Technologies | Riyadh, Saudi Arabia",
     ogDescription:
       "Let's build something exceptional. No generic pitch, no pressure, just an honest conversation about your business.",

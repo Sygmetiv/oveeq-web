@@ -16,7 +16,7 @@ export default function ContactMainSection() {
               <span className="accent">your project.</span>
             </h2>
             <p className="fc-sub">
-              Share a few details below. A real person from our team follows up within one business day.
+              Share a few details below. A real person from our team will follow up.
             </p>
             <ContactForm />
           </div>
@@ -31,12 +31,11 @@ export default function ContactMainSection() {
               <span className="accent">directly.</span>
             </h2>
             <p className="ic-sub">
-              Prefer to reach out directly? Our team is based in Riyadh and typically responds within the same business
-              day.
+              Prefer to reach out directly? Our team is based in Riyadh.
             </p>
             <div className="contact-methods">
               <div className="cm-pill">
-                <a className="cm-seg" href="tel:+966533316156" aria-label="Call OVEEQ Technologies">
+                <a className="cm-seg" href={CONTACT.phoneHref} aria-label="Call OVEEQ Technologies">
                   <div className="cm-icon">
                     <svg viewBox="0 0 256 256" fill="currentColor">
                       <path
@@ -47,10 +46,10 @@ export default function ContactMainSection() {
                     </svg>
                   </div>
                   <div className="cm-label">Phone</div>
-                  <div className="cm-value">+966 53 331 6156</div>
+                  <div className="cm-value">{CONTACT.phoneLabel}</div>
                 </a>{" "}
                 <div className="cm-divider" />{" "}
-                <a className="cm-seg" href="mailto:hello@oveeq.com" aria-label="Email OVEEQ Technologies">
+                <a className="cm-seg" href={CONTACT.emailHref} aria-label="Email OVEEQ Technologies">
                   <div className="cm-icon">
                     <svg viewBox="0 0 256 256" fill="currentColor">
                       <path d="M224,56l-96,88L32,56Z" opacity="0.2" />
@@ -58,7 +57,7 @@ export default function ContactMainSection() {
                     </svg>
                   </div>
                   <div className="cm-label">Email</div>
-                  <div className="cm-value">hello@oveeq.com</div>
+                  <div className="cm-value">{CONTACT.emailLabel}</div>
                 </a>{" "}
                 <div className="cm-divider" />{" "}
                 <a
@@ -145,8 +144,7 @@ export default function ContactMainSection() {
                   </svg>
                 </div>
                 <div className="ns-text">
-                  <strong>We respond within one business day:</strong> no automated holding responses, a real person
-                  from our team.
+                  <strong>A real person replies:</strong> no automated holding responses.
                 </div>
               </div>
               <div className="ns-item">

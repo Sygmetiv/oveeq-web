@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { CONTACT } from "@/lib/site";
 
 // Same behaviour as handleSubmit() in the original contact.html: FormSubmit AJAX endpoint,
 // honeypot spam trap, identical payload keys, button states and status messages.
+// NOTE: this inbox is not the address shown on the site (CONTACT.emailLabel in lib/site.ts). The owner has not
+// confirmed which one is right, so the recipient is unchanged. A new FormSubmit address must be activated
+// (FormSubmit sends a confirmation email to it on the first submission).
 const ENQUIRY_EMAIL = process.env.NEXT_PUBLIC_ENQUIRY_EMAIL || "adil@oveeq.com";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -13,6 +17,8 @@ export default function ContactForm() {
   // Like the original, the error message stays visible while a retry is being sent.
   const [hadError, setHadError] = useState(false);
   const needsRef = useRef<HTMLTextAreaElement>(null);
+  const uid = useId();
+  const id = (name: string) => `${uid}-${name}`;
 
   // Vendor pages link here with ?topic=<product or category>; pre-fill the message so the enquiry has context.
   useEffect(() => {
@@ -72,31 +78,31 @@ export default function ContactForm() {
       />{" "}
       <div className="form-row">
         <div className="form-group">
-          <label className="form-label">First Name *</label>
-          <input className="form-input" type="text" name="First_Name" placeholder="Ahmed" required />
+          <label className="form-label" htmlFor={id("First_Name")}>First Name *</label>
+          <input className="form-input" type="text" id={id("First_Name")} name="First_Name" autoComplete="given-name" placeholder="Ahmed" required />
         </div>
         <div className="form-group">
-          <label className="form-label">Last Name *</label>
-          <input className="form-input" type="text" name="Last_Name" placeholder="Al-Rashidi" required />
+          <label className="form-label" htmlFor={id("Last_Name")}>Last Name *</label>
+          <input className="form-input" type="text" id={id("Last_Name")} name="Last_Name" autoComplete="family-name" placeholder="Al-Rashidi" required />
         </div>
       </div>
       <div className="form-row">
         <div className="form-group">
-          <label className="form-label">Email Address *</label>
-          <input className="form-input" type="email" name="Email_Address" placeholder="ahmed@company.com" required />
+          <label className="form-label" htmlFor={id("Email_Address")}>Email Address *</label>
+          <input className="form-input" type="email" id={id("Email_Address")} name="Email_Address" autoComplete="email" placeholder="ahmed@company.com" required />
         </div>
         <div className="form-group">
-          <label className="form-label">Phone Number</label>
-          <input className="form-input" type="tel" name="Phone_Number" placeholder="+966 5x xxx xxxx" />
+          <label className="form-label" htmlFor={id("Phone_Number")}>Phone Number</label>
+          <input className="form-input" type="tel" id={id("Phone_Number")} name="Phone_Number" autoComplete="tel" placeholder="+966 5x xxx xxxx" />
         </div>
       </div>
       <div className="form-group">
-        <label className="form-label">Company Name *</label>
-        <input className="form-input" type="text" name="Company_Name" placeholder="Your company" required />
+        <label className="form-label" htmlFor={id("Company_Name")}>Company Name *</label>
+        <input className="form-input" type="text" id={id("Company_Name")} name="Company_Name" autoComplete="organization" placeholder="Your company" required />
       </div>
       <div className="form-group">
-        <label className="form-label">Area of Interest</label>{" "}
-        <select className="form-select" name="Area_of_Interest" defaultValue="">
+        <label className="form-label" htmlFor={id("Area_of_Interest")}>Area of Interest</label>{" "}
+        <select className="form-select" id={id("Area_of_Interest")} name="Area_of_Interest" defaultValue="">
           <option value="" disabled>
             Select a service area
           </option>
@@ -110,10 +116,10 @@ export default function ContactForm() {
         </select>
       </div>
       <div className="form-group">
-        <label className="form-label">Tell Us About Your Needs *</label>
+        <label className="form-label" htmlFor={id("Your_Needs")}>Tell Us About Your Needs *</label>
         <textarea
           className="form-textarea"
-          name="Your_Needs"
+          id={id("Your_Needs")} name="Your_Needs"
           ref={needsRef}
           placeholder="Describe your current situation, challenges, and what you're hoping to achieve. The more context you share, the more useful our first conversation will be."
           required
@@ -134,16 +140,16 @@ export default function ContactForm() {
         {status === "sent" && "Message Sent ✓"}
         {status === "error" && "Try Again: Send Message"}
       </button>{" "}
-      <p className="form-note" id="form-status">
+      <p className="form-note" id="form-status" role="status" aria-live="polite" aria-atomic="true">
         {status === "sent" ? (
-          "Thanks, your message is on its way. We respond within one business day."
+          "Thanks, your message is on its way."
         ) : hadError ? (
           <>
             Something went wrong sending this automatically. Please email us directly at{" "}
-            <a href={"mailto:" + ENQUIRY_EMAIL}>{ENQUIRY_EMAIL}</a> and we&apos;ll pick it up from there.
+            <a href={CONTACT.emailHref}>{CONTACT.emailLabel}</a> and we&apos;ll pick it up from there.
           </>
         ) : (
-          "We respond within one business day. Your information is kept confidential and never shared."
+          "Your information is kept confidential and never shared."
         )}
       </p>
     </form>

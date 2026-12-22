@@ -1,6 +1,7 @@
 // Structured data (JSON-LD) copied verbatim from each original page.
 // Only page URLs were updated from /x.html to the new /en/x routes.
 import type { PageKey } from "@/lib/i18n";
+import { CONTACT } from "@/lib/site";
 
 export const PAGE_JSON_LD: Record<PageKey, object[]> = {
   home: [
@@ -15,14 +16,14 @@ export const PAGE_JSON_LD: Record<PageKey, object[]> = {
       image: "https://www.oveeq.com/assets/logos/logo-rgb.png",
       description:
         "Vendor-independent IT systems integrator and cybersecurity company based in Riyadh, Saudi Arabia, serving government, semi-government and enterprise clients Kingdom-wide.",
-      telephone: "+966533316156",
-      email: "hello@oveeq.com",
+      telephone: CONTACT.phoneE164,
+      email: CONTACT.emailLabel,
       priceRange: "$$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Office 1, Building No. 7450, Adam Ibn Rabiah Street, Al Malaz District",
-        addressLocality: "Riyadh",
-        addressCountry: "SA",
+        streetAddress: `${CONTACT.address.building}, ${CONTACT.address.street}, ${CONTACT.address.district}`,
+        addressLocality: CONTACT.address.city,
+        addressCountry: CONTACT.address.countryCode,
       },
       areaServed: {
         "@type": "Country",

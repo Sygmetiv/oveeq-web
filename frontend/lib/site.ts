@@ -8,4 +8,15 @@ export const CONTACT = {
   whatsappHref: "https://wa.me/966533316156",
   emailHref: "mailto:hello@oveeq.com",
   emailLabel: "hello@oveeq.com",
+  /** International format, for structured data */
+  phoneE164: "+966533316156",
+  /** Address parts (the footer, structured data and the map links read these) */
+  address: {
+    building: "Office 1, Building No. 7450",
+    street: "Adam Ibn Rabiah Street",
+    district: "Al Malaz District",
+    city: "Riyadh",
+    country: "Kingdom of Saudi Arabia",
+    countryCode: "SA",
+  },
 } as const;

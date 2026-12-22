@@ -27,7 +27,7 @@ export default async function HomePage({ params }: Props) {
       <AboutSection />
       <TechSection locale={locale} />
       <FaqSection locale={locale} />
-      <ContactCtaSection />
+      <ContactCtaSection locale={locale} />
     </PageShell>
   );
 }
