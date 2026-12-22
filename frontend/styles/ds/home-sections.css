@@ -80,7 +80,7 @@
   .hm-reasons h3 { font-size: 18px; }
   .hm-reasons p { margin-top: var(--ds-space-2); font-size: 14px; color: var(--ds-on-dark-muted); }
 
-  /* How we work: dark band, white step cards crossing its bottom edge, note pill below */
+  /* How we work: dark band, white step cards crossing its bottom edge */
   .hm-sec.hm-process { display: flow-root; overflow: visible; padding-top: 0; }
   .hm-flow > .hm-streaks { display: none; }
   .hm-process__band {
@@ -99,8 +99,6 @@
   .hm-steps__num { position: absolute; top: -32px; inset-inline-start: calc(50% - 32px); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 64px; height: 64px; border: 4px solid #fff; border-radius: 50%; background: linear-gradient(135deg, var(--ds-blue-400), var(--ds-blue-600)); box-shadow: var(--ds-shadow); color: #fff; font-size: 20px; font-weight: 900; }
   .hm-steps__art { width: 140px; height: 114px; margin-bottom: var(--ds-space-5); }
   .hm-steps p { margin-top: var(--ds-space-3); font-size: 15px; color: var(--ds-muted); }
-  .hm-sec .hm-process__note { display: flex; align-items: center; gap: var(--ds-space-4); max-width: 860px; margin: var(--ds-space-7) auto 0; padding: var(--ds-space-4) var(--ds-space-5); border: 1px solid var(--ds-pale-100); border-radius: var(--ds-radius-pill); background: var(--ds-pale-50); font-size: 15px; text-align: center; justify-content: center; }
-  .hm-process__note > span { display: flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ds-blue-500); color: #fff; }
 
   /* Questions */
   .hm-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
@@ -153,7 +151,6 @@
     .hm-numbers dt { font-size: 13px; }
     .hm-streaks { width: 100%; opacity: 0.3; }
     .hm-process .hm-steps { grid-template-columns: 1fr; }
-    .hm-sec .hm-process__note { flex-direction: column; border-radius: var(--ds-radius); }
     .hm-cta { padding-block: 56px; }
     .hm-panel { padding: 48px 20px; border-radius: var(--ds-radius); }
     .hm-panel__actions { flex-direction: column; }

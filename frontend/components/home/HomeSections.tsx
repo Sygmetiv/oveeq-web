@@ -218,14 +218,6 @@ export function HomeProcess({ steps, children }: { steps: { title: string; text:
               </li>
             ))}
           </ol>
-          <p className="hm-process__note" dir="auto">
-            <span aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5.5 12.5l4.5 4.5 8.5-9.5" />
-              </svg>
-            </span>
-            Whatever is specified, it is documented, tested and handed over with the same process we apply to every platform.
-          </p>
         </div>
       </div>
     </>
