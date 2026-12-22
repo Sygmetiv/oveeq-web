@@ -28,8 +28,6 @@ const nextConfig: NextConfig = {
       { source: "/services.html", destination: "/en/services", permanent: true },
       { source: "/partners.html", destination: "/en/partners", permanent: true },
       { source: "/contact.html", destination: "/en/contact", permanent: true },
-      // There is no /technology index page: the partners page is the technology overview.
-      { source: "/:locale(en|ar)/technology", destination: "/:locale/partners", permanent: false },
     ];
   },
 

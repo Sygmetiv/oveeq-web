@@ -40,7 +40,7 @@ export type NavPillar = { slug: string; name: string; services: { slug: string; 
 /** Vendor links of the Technology mega menu, read from the content provider by PageShell */
 export type NavMenu = Partial<Record<"infrastructure" | "cybersecurity" | "software", { slug: string; name: string; logo?: string }[]>> & { services?: NavPillar[] };
 
-export type NavPage = "home" | "about" | "services" | "partners" | "contact";
+export type NavPage = "home" | "about" | "services" | "partners" | "technology" | "contact";
 
 /** Burger + mobile menu show up to this width and on every touch device (desktop dropdowns need real hover) */
 const MOBILE_QUERY = "(max-width: 1100px), (hover: none)";
@@ -116,7 +116,7 @@ export default function Header({ locale, active, menu }: { locale: Locale; activ
         </Link>{" "}
         <ul className="nav-links">
           <li className="nav-item has-dd">
-            <Link href={`/${locale}/partners`} className={active === "partners" ? "active" : undefined}>
+            <Link href={`/${locale}/technology`} className={active === "technology" || active === "partners" ? "active" : undefined}>
               Technology
               <svg className="nav-caret" viewBox="0 0 12 8" fill="none">
                 <path

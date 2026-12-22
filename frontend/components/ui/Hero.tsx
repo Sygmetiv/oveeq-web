@@ -16,6 +16,7 @@ export default function Hero({
   media,
   mediaBelow = false,
   crumb,
+  top,
   id,
 }: {
   tone?: "dark" | "light";
@@ -31,6 +32,8 @@ export default function Hero({
   mediaBelow?: boolean;
   /** Link back to the parent page, shown above the eyebrow */
   crumb?: { href: string; label: string };
+  /** Anything to show above the eyebrow (a breadcrumb trail) */
+  top?: ReactNode;
   id?: string;
 }) {
   return (
@@ -38,6 +41,7 @@ export default function Hero({
       <div className="ds-container">
         <div className={`ds-hero__grid${media && !mediaBelow ? " ds-hero__grid--media" : ""}`}>
           <div>
+            {top}
             {crumb && (
               <Link href={crumb.href} className="ds-crumb">
                 <span aria-hidden="true">← </span>

@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...pillars.map((p) => ({ url: `${SITE_URL}/en${pillarPath(p.slug)}`, changeFrequency: "monthly" as const, priority: 0.8 })),
     ...services.map((s) => ({ url: `${SITE_URL}/en${servicePath({ pillarSlug: s.pillar, slug: s.slug })}`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/en/about`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/en/technology`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/en/partners`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/en/contact`, changeFrequency: "yearly", priority: 0.6 },
     ...CATEGORY_SLUGS.map((c) => ({

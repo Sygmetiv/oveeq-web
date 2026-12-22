@@ -57,7 +57,7 @@ export default async function PageShell({
       <ScrollProgress />
       <Header
         locale={locale}
-        active={active ?? (page === "technology" ? "partners" : page)}
+        active={active ?? (page === "technology" ? "technology" : page)}
         menu={menu}
       />
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
