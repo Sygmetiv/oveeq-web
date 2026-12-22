@@ -1,0 +1,111 @@
+/*
+ * DIGITAL SOLUTIONS: "product". A dark navy hero with a violet glow and a dashboard illustration, then light sections with large feature panels
+ * (illustration and text, alternating), a navy band for the integration map / architecture, and a closing banner on a light band.
+ * Shapes, shadows and the shared pieces are in sv-common.css.
+ */
+:root:has(.pg-technology) .sv-dg {
+  /* ---------- feature panels (pillar solutions, service use cases) ---------- */
+  .dg-feats { display: grid; gap: 28px; }
+  .dg-feat { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: 22px clamp(24px, 4vw, 56px) 22px 22px; border-radius: var(--shape-card-lg); }
+  .dg-feats > li:nth-child(even) { padding: 22px 22px 22px clamp(24px, 4vw, 56px); }
+  .dg-feats > li:nth-child(even) .dg-feat-art { order: 2; }
+  .dg-feat-art { display: grid; place-items: center; aspect-ratio: 5 / 4; padding: 8%; border-radius: calc(var(--shape-card-lg) - 18px); background: radial-gradient(circle at 30% 25%, #fff 0%, var(--art-soft, #ede0ff) 70%); overflow: hidden; position: relative; }
+  .dg-feat-art::before { content: ''; position: absolute; inset: auto -20% -40% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--vendor-accent) 22%, transparent) 0%, transparent 70%); }
+  .dg-feat-art .sv-art { position: relative; width: 100%; height: 100%; }
+  .dg-feat-art svg { transition: transform var(--dur-hover) var(--ease-out); }
+  .dg-cases .dg-feat[data-tint='1'] .dg-feat-art { background: radial-gradient(circle at 70% 25%, #fff 0%, color-mix(in srgb, var(--vendor-glow) 18%, #fff) 72%); }
+  .dg-cases .dg-feat[data-tint='2'] .dg-feat-art { background: radial-gradient(circle at 30% 75%, #fff 0%, color-mix(in srgb, var(--vendor-accent-light) 30%, #fff) 72%); }
+  .dg-feat-body { display: grid; justify-items: start; gap: 14px; min-width: 0; }
+  .dg-feat-no { width: 48px; height: 48px; font-size: 18px; margin-bottom: 4px; }
+  .dg-feat-title { margin: 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.12; color: var(--sv-head); text-wrap: balance; }
+  .dg-feat-link { color: inherit; text-decoration: none; }
+  .dg-feat-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--shape-card-lg); }
+  .dg-feat-text { margin: 0; max-width: 52ch; font-size: 16.5px; line-height: 1.8; font-weight: 300; color: var(--sv-text); }
+  .dg-feat-go { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--shape-pill); background: color-mix(in srgb, var(--vendor-accent) 10%, #fff); color: var(--vendor-ink); font-size: 14px; font-weight: 700; transition: background .3s ease, color .3s ease; }
+  @media (hover: hover) { .dg-feat:hover .dg-feat-go { background: var(--vendor-accent); color: var(--vendor-on-accent, #fff); } }
+
+  /* ---------- integration map on the navy band ---------- */
+  .dg-map { position: relative; aspect-ratio: 16 / 9; min-height: 460px; max-width: 1100px; margin-inline: auto; }
+  .dg-map-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dg-map-lines line { stroke: color-mix(in srgb, var(--vendor-ink-dark) 70%, transparent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 10; animation: dg-flow 1.8s linear infinite; }
+  .dg-map-hub { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; display: grid; place-items: center; width: 160px; height: 160px; padding: 18px; border-radius: 50%; text-align: center; font-size: 17px; font-weight: 900; line-height: 1.2; color: #fff; background: linear-gradient(135deg, var(--vendor-accent-light), var(--vendor-accent) 55%, var(--vendor-btn-to)); box-shadow: 0 0 0 14px color-mix(in srgb, var(--vendor-accent) 22%, transparent), 0 0 70px color-mix(in srgb, var(--vendor-glow) 55%, transparent); }
+  .dg-map-node { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); translate: -50% -50%; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 240px; min-height: 56px; padding: 8px 24px 8px 10px; border-radius: var(--shape-pill); background: #fff; color: var(--sv-head); font-size: 15px; font-weight: 700; line-height: 1.25; text-decoration: none; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .dg-map-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--vendor-ink), color-mix(in srgb, var(--vendor-ink) 55%, var(--vendor-deep))); color: #fff; }
+  .dg-map-ico svg { width: 100%; height: 100%; display: block; }
+  @media (hover: hover) { .dg-map-node:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -12px color-mix(in srgb, var(--vendor-glow) 70%, transparent); } }
+
+  /* ---------- value cards, capability cards ---------- */
+  .dg-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .dg-value { display: grid; align-content: start; gap: 14px; padding: 40px 34px 36px; border-radius: var(--shape-card); }
+  .dg-value-ico { display: grid; place-items: center; width: 64px; height: 64px; padding: 16px; border-radius: 50%; margin-bottom: 6px; background: linear-gradient(135deg, var(--vendor-ink), color-mix(in srgb, var(--vendor-ink) 55%, var(--vendor-deep))); color: #fff; }
+  .dg-value-ico svg { width: 100%; height: 100%; display: block; }
+  .dg-value-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.01em; color: var(--sv-head); }
+  .dg-value-text { margin: 0; font-size: 15.5px; line-height: 1.75; font-weight: 300; color: var(--sv-text); }
+  .dg-caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .dg-cap { display: grid; align-content: start; gap: 12px; padding: 34px 32px 32px; border-radius: var(--shape-card); }
+  .dg-cap-no { margin-bottom: 6px; }
+  .dg-cap-title { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); }
+  .dg-cap-text { margin: 0; font-size: 15.5px; line-height: 1.7; font-weight: 300; color: var(--sv-text); }
+
+  /* ---------- architecture diagram on the navy band ---------- */
+  .dg-arch { margin: 0; padding: clamp(20px, 3.5vw, 44px); border-radius: var(--shape-card-lg); background: rgba(255, 255, 255, 0.07); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+  .dg-arch-cols { display: none; grid-template-columns: 260fr 440fr 260fr; margin-bottom: 18px; }
+  .dg-arch-cols span { justify-self: center; padding: 6px 18px; border-radius: var(--shape-pill); background: rgba(255, 255, 255, 0.1); color: var(--vendor-ink-dark); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+  .dg-arch-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .dg-arch-wide { display: none; }
+  .dg-arch-stack { max-width: 360px; margin-inline: auto; }
+  .dg-arch-node rect { fill: #fff; }
+  .dg-arch-core rect { fill: var(--vendor-accent); stroke: none; }
+  .dg-arch-node text { fill: var(--sv-head); font-weight: 700; font-size: 17px; font-family: inherit; }
+  .dg-arch-core text { fill: #fff; font-weight: 900; }
+  .dg-arch-stack .dg-arch-node text { font-size: 15px; }
+  .dg-arch-line { fill: none; stroke: var(--vendor-ink-dark); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 9; animation: dg-flow 1.6s linear infinite; }
+  .dg-arch-head { fill: var(--vendor-ink-dark); }
+
+  /* ---------- chips on cards (use cases) ---------- */
+  .dg-chips-lg { margin-bottom: 36px; }
+  .dg-chips-lg li { padding: 10px 20px; font-size: 15px; background: #fff; box-shadow: var(--sv-shadow); }
+
+  /* ---------- adoption path ---------- */
+  .dg-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; counter-reset: s; }
+  .dg-step { position: relative; display: grid; align-content: start; gap: 12px; padding: 34px 28px 30px; border-radius: 44px; }
+  .dg-step:not(:last-child)::after { content: ''; position: absolute; inset-block-start: 56px; inset-inline-end: -23px; width: 24px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--vendor-accent), var(--vendor-accent-light)); }
+  .dg-step-no { width: 48px; height: 48px; margin-bottom: 6px; }
+  .dg-step-title { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); }
+  .dg-step-text { margin: 0; font-size: 15px; line-height: 1.7; font-weight: 300; color: var(--sv-text); }
+}
+
+@keyframes dg-flow { to { stroke-dashoffset: -24; } }
+
+@media (min-width: 900px) {
+  :root:has(.pg-technology) .sv-dg .dg-arch-cols { display: grid; }
+  :root:has(.pg-technology) .sv-dg .dg-arch-wide { display: block; }
+  :root:has(.pg-technology) .sv-dg .dg-arch-stack { display: none; }
+}
+@media (max-width: 1100px) {
+  :root:has(.pg-technology) .sv-dg .dg-values,
+  :root:has(.pg-technology) .sv-dg .dg-caps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root:has(.pg-technology) .sv-dg .dg-step::after { display: none; }
+}
+@media (max-width: 860px) {
+  :root:has(.pg-technology) .sv-dg .dg-feat,
+  :root:has(.pg-technology) .sv-dg .dg-feats > li:nth-child(even) { grid-template-columns: 1fr; padding: 20px 20px 32px; gap: 24px; }
+  :root:has(.pg-technology) .sv-dg .dg-feats > li:nth-child(even) .dg-feat-art { order: 0; }
+  :root:has(.pg-technology) .sv-dg .dg-feat-art { aspect-ratio: 16 / 10; padding: 6%; }
+  :root:has(.pg-technology) .sv-dg .dg-feat-body { padding-inline: 8px; }
+  /* the map becomes a list: hub on top, then the nodes */
+  :root:has(.pg-technology) .sv-dg .dg-map { aspect-ratio: auto; min-height: 0; display: grid; gap: 12px; }
+  :root:has(.pg-technology) .sv-dg .dg-map-lines { display: none; }
+  :root:has(.pg-technology) .sv-dg .dg-map-hub { position: static; translate: none; width: auto; height: auto; padding: 20px 24px; border-radius: 36px; box-shadow: 0 0 50px color-mix(in srgb, var(--vendor-glow) 45%, transparent); }
+  :root:has(.pg-technology) .sv-dg .dg-map-node { position: static; translate: none; width: auto; max-width: none; }
+}
+@media (max-width: 640px) {
+  :root:has(.pg-technology) .sv-dg .dg-values,
+  :root:has(.pg-technology) .sv-dg .dg-caps { grid-template-columns: 1fr; }
+  :root:has(.pg-technology) .sv-dg .dg-value,
+  :root:has(.pg-technology) .sv-dg .dg-cap { padding: 30px 26px; }
+  :root:has(.pg-technology) .sv-dg .dg-step { padding: 28px 24px; border-radius: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.pg-technology) .sv-dg .dg-arch-line, :root:has(.pg-technology) .sv-dg .dg-map-lines line { animation: none; }
+}

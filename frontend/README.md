@@ -35,14 +35,18 @@ Optional env: `NEXT_PUBLIC_ENQUIRY_EMAIL` sets the FormSubmit inbox for the cont
 
 ## Technology pages
 
-`/en/technology` (hub), `/en/technology/{infrastructure,cybersecurity,software}` (3 category pages) and
-`/en/technology/<category>/<vendor>` (30 vendor pages). `/en/partners` still works and shows the same overview as the hub.
+`/en/technology` (hub, on the design system), `/en/technology/{infrastructure,cybersecurity,software}` (3 category pages) and
+`/en/technology/<category>/<vendor>` (30 vendor pages). `/en/partners` shows the same overview as the hub.
 
-- **Content:** `lib/technology.ts` and `content/vendors/*.ts` through `lib/content`. The copy is a **draft for review** and makes no partner or certification claims.
-- **Templates:** `components/technology/template/` holds `TechnologyHub`, `CategoryTemplate` and `VendorTemplate`;
-  `routes.tsx` is the shared route body. A vendor page leaves out any section its content does not have.
-- **Links between vendors and services** come only from each service's `relatedVendors`; nothing else is inferred.
-- **Illustrations:** each category keeps its own drawing (`DataCentreScene`, `ShieldScene`, `SwStackScene`); their CSS is `styles/ds/scenes.css`.
+- **Category and vendor pages keep the original (pre-redesign) layouts**: `components/technology/<category>/` and
+  `components/technology/shared/`, styled by `styles/pages/technology*.css`. Do not restyle them without asking.
+- **Hub:** `components/technology/template/TechnologyHub.tsx`.
+- **Content:** `lib/technology.ts` and `content/vendors/*.ts` through `lib/content`. The copy is a **draft for review**.
+
+## Services pages
+
+The Services hub (`/en/services`) is on the design system. The 3 pillar pages and 17 service pages keep the original
+layouts (`components/services/`, `styles/pages/sv-*.css`). Do not restyle them without asking.
 
 ## Locales
 

@@ -1,0 +1,290 @@
+/*
+ * DIGITAL SOLUTIONS, service pages: the ONE common template (components/services/ds/DsService.tsx).
+ * Pills, oval cards, circular icon holders, soft shadows, lift-and-glow hover (no border lines). Blue to teal on ink navy and cool light.
+ * Phone rules (<= 768px) use the shared MobileSnapRow (sv-carousel.css) for every long row.
+ */
+:root:has(.pg-technology) .dp.ds-service {
+  /* ---- 1. hero: floating oval label cards beside the app window ---- */
+  .pg-hero-media-box { position: relative; }
+  .ds-floats { list-style: none; margin: 0; padding: 0; }
+  .ds-floatcard { position: absolute; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px 8px 12px; border-radius: var(--shape-pill); background: rgba(255, 255, 255, 0.92); color: #0b1f3a; font-weight: 800; font-size: 13.5px; box-shadow: 0 14px 34px rgba(2, 10, 30, 0.35), 0 0 26px color-mix(in srgb, var(--vendor-glow) 30%, transparent); animation: ds-float 6s ease-in-out infinite; white-space: nowrap; }
+  .ds-floatcard-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #8fc3ff; }
+  .ds-floatcard:nth-child(1) { inset-block-start: 4%; inset-inline-start: -6%; }
+  .ds-floatcard:nth-child(2) { inset-block-start: 44%; inset-inline-end: -5%; animation-delay: -2s; }
+  .ds-floatcard:nth-child(3) { inset-block-end: 2%; inset-inline-start: 4%; animation-delay: -4s; }
+  .pg-hero .dp-callout { color: #fff; }
+
+  /* ---- 2. platforms strip: slim, no heading ---- */
+  .ds-strip { padding-block: clamp(14px, 2vw, 22px); }
+  .ds-strip .sx-mq-wrap { margin: 0; }
+
+  /* ---- 3. quick answer ---- */
+  .ds-quick { align-items: start; }
+  .ds-quick-copy { align-content: start; }
+  .ds-quick-side { display: grid; gap: 14px; align-content: start; }
+  .ds-imap-card { display: grid; gap: 10px; justify-items: center; padding: 18px 20px 20px; border-radius: 36px; background: linear-gradient(160deg, var(--ds-ink), color-mix(in srgb, var(--ds-ink) 70%, var(--vendor-accent))); color: #fff; box-shadow: var(--sv-shadow); }
+  .ds-imap { display: block; width: 100%; max-width: 340px; }
+  .ds-imap svg { display: block; width: 100%; height: auto; }
+  .ds-imap-label { margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; color: var(--vendor-ink-dark); }
+  .ds-imap-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .ds-imap-tags li { padding: 6px 14px; border-radius: var(--shape-pill); background: rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 700; }
+
+  /* ---- 4. what it covers ---- */
+  .ds-cover { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ds-cover:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ds-cover-card { height: 100%; grid-template-rows: auto auto auto 1fr auto; }
+  .ds-cover-go { justify-self: start; min-height: 44px; margin-block-start: 6px; }
+
+  /* ---- 5. choose your path: a metro track with five stations ---- */
+  .ds-track { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
+  .ds-track-stop { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; align-content: stretch; padding-block-start: 0; }
+  .ds-track-stop::before { content: ""; position: absolute; inset-block-start: 21px; inset-inline: calc(50% + 0px) calc(-8px); inset-inline-start: 22px; inset-inline-end: -16px; height: 6px; border-radius: 6px; background: #8fc3ff; opacity: 0.85; }
+  .ds-track-stop:last-child::before { display: none; }
+  .ds-track-node { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #8fc3ff; color: #04101c; font-weight: 900; font-size: 18px; box-shadow: 0 0 0 6px #fff, 0 10px 24px color-mix(in srgb, var(--vendor-accent) 32%, transparent); }
+  .ds-track-card { display: grid; gap: 8px; align-content: start; height: 100%; padding: 22px 20px 24px; border-radius: 32px; background: #fff; box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .ds-track-card h3 { margin: 0; font-size: 20px; font-weight: 900; color: var(--sv-head); }
+  .ds-track-card p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  @media (hover: hover) { .ds-track-stop:hover .ds-track-card { transform: translateY(-5px); box-shadow: var(--sv-shadow-hover), 0 0 28px color-mix(in srgb, var(--vendor-glow) 24%, transparent); } }
+
+  /* ---- 6. where should we start: the situation board ---- */
+  .ds-sit { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 22px; align-items: start; }
+  .ds-sit-list { display: grid; gap: 10px; }
+  .ds-sit-pill { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 20px 8px 10px; border: 0; border-radius: var(--shape-pill); background: #fff; color: var(--sv-head); font: inherit; font-weight: 800; font-size: 15px; text-align: start; cursor: pointer; box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), background var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out); }
+  .ds-sit-n { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--vendor-accent) 14%, #fff); color: var(--vendor-ink); font-weight: 900; font-size: 15px; }
+  .ds-sit-pill[aria-pressed='true'] { background: linear-gradient(135deg, var(--vendor-btn-from), var(--vendor-btn-to)); color: #fff; box-shadow: var(--sv-shadow-hover), 0 0 26px color-mix(in srgb, var(--vendor-accent) 34%, transparent); }
+  .ds-sit-pill[aria-pressed='true'] .ds-sit-n { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .ds-sit-pill:focus-visible { outline: none; box-shadow: var(--sv-ring); }
+  @media (hover: hover) { .ds-sit-pill:hover { transform: translateX(4px); } .ds-sit-pill[aria-pressed='true']:hover { transform: none; } }
+  .ds-sit-cards { list-style: none; margin: 0; padding: 0; }
+  .ds-sit-card { display: grid; gap: 14px; align-content: start; padding: clamp(22px, 2.6vw, 34px); border-radius: 40px; background: #fff; box-shadow: var(--sv-shadow); animation: ds-fade .3s var(--ease-out); }
+  .ds-sit-card:not([data-active]) { display: none; }
+  .ds-sit-card h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 22px; font-weight: 900; color: var(--sv-head); }
+  .ds-sit-n-card { display: none; }
+  .ds-sit-card dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  .ds-sit-card dt { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vendor-ink); }
+  .ds-sit-card dd { margin: 4px 0 0; font-size: 15px; line-height: 1.55; font-weight: 500; }
+  .ds-sit-card dd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .ds-sit-card dd li { display: flex; gap: 8px; align-items: flex-start; }
+  .ds-sit-card .ds-tick { color: var(--vendor-accent); margin-block-start: 2px; }
+  .ds-sit-note { margin: 0; padding: 14px 18px; border-radius: 26px; background: color-mix(in srgb, var(--vendor-accent) 8%, #fff); font-size: 14.5px; line-height: 1.55; }
+  .ds-sit-link { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; }
+
+  /* ---- 7. how a project runs: connected stepper ---- */
+  .ds-stepper { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .ds-st { position: relative; display: grid; gap: 8px; align-content: start; padding-block-start: 62px; }
+  .ds-st::before { content: ""; position: absolute; inset-block-start: 22px; inset-inline-start: 52px; inset-inline-end: -16px; height: 4px; border-radius: 4px; background: #8fc3ff; opacity: 0.7; }
+  .ds-st:last-child::before { display: none; }
+  .ds-st-n { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #8fc3ff; color: #04101c; font-weight: 900; box-shadow: 0 0 22px color-mix(in srgb, var(--vendor-glow) 40%, transparent); }
+  .ds-st h3 { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+  .ds-st p { margin: 0; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.86); }
+
+  /* ---- 9. platform tiles ---- */
+  .ds-tiles { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .ds-tile { display: grid; gap: 6px; justify-items: start; align-content: start; height: 100%; padding: 22px 22px 24px; border-radius: 34px; background: #fff; color: var(--sv-head); text-decoration: none; box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
+  .ds-tile:focus-visible { outline: none; box-shadow: var(--sv-ring); }
+  .ds-tile-logo { position: relative; display: block; width: 100%; height: 56px; margin-block-end: 6px; }
+  .ds-tile-name { font-size: 17px; font-weight: 800; }
+  .ds-tile-line { font-size: 14px; line-height: 1.45; color: var(--sv-text); }
+  .ds-tile-go { margin-block-start: 8px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+  @media (hover: hover) { .ds-tile:hover { transform: translateY(-5px); box-shadow: var(--sv-shadow-hover), 0 0 28px color-mix(in srgb, var(--vendor-glow) 24%, transparent); } }
+}
+
+/* ---------- tablet ---------- */
+@media (max-width: 1100px) {
+  :root:has(.pg-technology) .dp.ds-service {
+    .ds-cover, .ds-cover:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-track { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
+    .ds-track-stop:nth-child(3)::before { display: none; }
+    .ds-sit { grid-template-columns: minmax(0, 1fr); }
+    .ds-sit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ds-stepper { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; }
+    .ds-st:nth-child(3)::before { display: none; }
+    .ds-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ds-floatcard:nth-child(1) { inset-inline-start: 0; }
+    .ds-floatcard:nth-child(2) { inset-inline-end: 0; }
+  }
+}
+
+/* ---------- phone (<= 768px): ONE block for the Digital service and category pages ---------- */
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .dp.ds-service, :root:has(.pg-technology) .dp.ds-category {
+    .sv-section { padding-block: 28px; }
+    .sv-head { margin-bottom: 12px; }
+    .sv-head .sv-lead { display: none; }
+    .sv-head .sv-title { font-size: 22px; line-height: 1.12; }
+    .ds-floats { display: none; }
+    .ds-strip { padding-block: 6px; }
+    .ds-strip .sx-mq-wrap[data-mode='static'] .sx-mq { display: flex; overflow-x: auto; scrollbar-width: none; }
+    .ds-strip .sx-mq-wrap[data-mode='static'] .sx-mq-lane { flex-wrap: nowrap; justify-content: flex-start; }
+    .ds-strip .sx-mq-wrap[data-mode='static'] .sx-brands-logos { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+    .msr-ctl { margin-block-start: 2px; }
+    .sv-faq { gap: 8px; }
+    .sv-q { border-radius: 26px; }
+    .sv-q-sum { min-height: 48px; padding: 8px 12px 8px 18px; font-size: 14.5px; line-height: 1.3; }
+    .sv-q-icon { width: 30px; height: 30px; }
+    .sv-pager { padding-block: 20px; }
+    .ds-close { padding-block: 32px; }
+    .ds-close .ds-close-tag { margin-block-end: 6px; }
+  }
+  :root:has(.pg-technology) .dp.ds-service {
+    /* hero */
+    .pg-hero .pg-hero-actions { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
+    .pg-hero .pg-hero-actions > :first-child { flex: 1 1 100%; width: auto; }
+    .pg-hero .pg-hero-actions > :not(:first-child) { flex: 1 1 0; width: auto; min-width: 0; padding-inline: 6px; font-size: 13px; letter-spacing: 0; }
+    .pg-hero .pg-hero-title { font-size: clamp(27px, 8vw, 32px); }
+    .dp-callouts { margin-block-start: 14px; }
+    .dp-callout { min-height: 44px; padding: 6px 4px; }
+    .dp-callout-ico { display: none; }
+
+    /* 3. quick answer: the full text, never clamped; the three callouts keep their sentence */
+    .ds-quick { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .ds-quick-copy { font-size: 15.5px; line-height: 1.65; gap: 12px; }
+    .ds-quick-copy p { display: block; overflow: visible; }
+    .ds-quick-side { gap: 12px; }
+    .ds-callout-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .ds-callout-card { grid-template-columns: 48px minmax(0, 1fr); align-items: start; column-gap: 14px; row-gap: 2px; padding: 16px 18px; border-radius: 28px; }
+    .ds-callout-card .dp-hold { display: grid; grid-row: 1 / span 2; width: 48px; height: 48px; }
+    .ds-callout-card .dp-hold .dp-ico { width: 38px; height: 32px; }
+    .ds-callout-card h3 { font-size: 16px; }
+    .ds-callout-card p { display: block; font-size: 14px; line-height: 1.5; overflow: visible; }
+    .ds-imap-card { padding: 12px 14px 14px; border-radius: 28px; }
+    .ds-imap { max-width: 260px; }
+
+    /* 4. what it covers / 5. track / 9. tiles: swipe rows */
+    .ds-cover, .ds-track, .ds-tiles { --msr-w: 80%; }
+    .ds-cover, .ds-track { align-items: stretch; }
+    .ds-cover .dp-checks { display: none; }
+    .ds-cover-art { width: 60px; height: 50px; }
+    .ds-cover-card { grid-template-rows: none; padding: 12px 14px; gap: 4px; }
+    .ds-cover-card > p, .ds-track-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .ds-cover-go { margin-block-start: 2px; }
+    .ds-track-stop { gap: 10px; }
+    .ds-track-stop::before { inset-inline-start: 40px; inset-inline-end: -14px; inset-block-start: 15px; height: 4px; }
+    .ds-track-node { width: 32px; height: 32px; font-size: 14px; box-shadow: 0 0 0 4px #fff; }
+    .ds-track-card { padding: 12px 14px 14px; border-radius: 28px; }
+    .ds-track-card h3 { font-size: 18px; }
+    .ds-track-card .ds-outcome { padding: 3px 12px; font-size: 13px; }
+    .ds-tile { padding: 16px; gap: 4px; border-radius: 28px; }
+    .ds-tile-logo { height: 34px; }
+    .ds-tile-line { display: none; }
+    .ds-tile-go { min-height: 44px; margin-block-start: 2px; }
+
+    /* 6a. "Where should we start?": equal slides, both arrows, nothing clipped */
+    .ds-sit { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .ds-sit-list { display: none; }
+    .ds-sit-cards { --msr-w: 86%; align-items: stretch; }
+    .ds-sit-card, .ds-sit-card:not([data-active]) { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 30px; animation: none; }
+    .ds-sit-card h3 { font-size: 18px; }
+    .ds-sit-n-card { display: grid; width: 32px; height: 32px; font-size: 14px; }
+    .ds-sit-card dl { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ds-sit-card dd { font-size: 14px; }
+    .ds-sit-card dl > div:nth-child(2) { display: none; }
+    .ds-sit-note { display: none; }
+    .ds-sit-link { margin-block-start: auto; align-self: stretch; justify-content: center; min-height: 48px; }
+
+    /* 7. "How a project runs": a vertical timeline with room to breathe */
+    #ds-process.sv-section { padding-block: 40px; }
+    #ds-process .sv-wrap { padding-inline: 20px; }
+    .ds-stepper { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+    .ds-st { gap: 4px; min-height: 44px; padding: 0 0 0 60px; }
+    .ds-st::before { inset-block-start: 46px; inset-block-end: -22px; inset-inline-start: 20px; inset-inline-end: auto; width: 4px; height: auto; }
+    .ds-st-n { width: 44px; height: 44px; }
+    .ds-st h3 { padding-block-start: 2px; font-size: 16px; line-height: 1.3; }
+    .ds-st p { display: block; font-size: 14px; line-height: 1.5; overflow: visible; }
+    .ds-board-note { margin-block-start: 28px; padding: 14px 18px; border-radius: 24px; background: rgba(255, 255, 255, 0.08); font-size: 14px; line-height: 1.5; }
+
+    /* other cards */
+    .dp-rcv p, .dp-ind p, .dp-feat-item p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .dp-feat { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dp-feat-item { padding: 12px 12px 14px; }
+    .dp-feat-item .dp-hold { display: none; }
+    .dp-ind-art { display: none; }
+    .dp-ind { padding: 16px 18px 18px; }
+    .dp-rel { padding: 14px 64px 14px 18px; }
+    .dp-rel-text { display: none; }
+
+    /* 8. closing: the next steps, two by two with equal heights */
+    .ds-next { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .ds-next li { padding: 8px 12px; }
+    .ds-next li span:last-child { display: none; }
+    .ds-close .ds-next-head { display: none; }
+  }
+  :root:has(.pg-technology) .dp.ds-category {
+    .pg-hero .pg-hero-sub { display: block; overflow: visible; }
+    .ds-tabpanel-body p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .ds-bento-tile p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ds-bento-tile { padding: 12px 16px; }
+    .ds-bento-tile h3 { font-size: 16px; }
+    .ds-bento-mapbox { min-height: 170px; }
+    .ds-bento-map { padding: 10px; }
+    .ds-bento { gap: 8px; }
+    .ds-board-card { padding: 12px 14px; }
+    .ds-board-card p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ds-tabpanel { padding: 14px; gap: 8px; }
+    .ds-close-banner { padding: 22px; }
+    .ds-next-head { display: none; }
+  }
+}
+
+:root:has(.pg-technology) .ds .ds-outcome, :root:has(.pg-technology) .ds-sit-card dt { font-size: 13px; }
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .dp.ds-service .dp-callout { font-size: 13px; }
+  :root:has(.pg-technology) .dp.ds-category .ds-map-node { font-size: 13px; }
+}
+
+@media (min-width: 769px) {
+  :root:has(.pg-technology) .dp.ds-service .ds-track, :root:has(.pg-technology) .dp.ds-service .ds-sit-cards, :root:has(.pg-technology) .dp.ds-service .ds-tiles { display: grid; }
+}
+
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .dp.ds-service {
+    .ds-close .ds-next { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-block-start: 14px; }
+    .ds-close .ds-next li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 24px; }
+    .ds-close .ds-next .ds-num { flex: none; margin: 0; width: 28px; height: 28px; font-size: 13px; }
+    .ds-close .ds-next strong { font-size: 13.5px; line-height: 1.25; }
+  }
+}
+
+/* ---- review pass: light-blue accents (no gradient), dark-blue (not black) dark bands ---- */
+:root:has(.pg-technology) .ds, :root:has(.pg-technology) .dp {
+  --ds-ink: #07173f;
+  --ds-light-blue: #5aa9ff;
+  .pg-hero .tx-highlight, .pg-hero .sv-title-accent, .ds-close .sv-title-accent, .hw-band .sv-title-accent { background: none; -webkit-text-fill-color: currentColor; color: var(--ds-light-blue); }
+  .ds-st-n, .ds-track-node, .dp-num { background: var(--ds-light-blue); color: #04101c; }
+  .ds-num, .ds-next .ds-num, .ds-board-n, .ds-cover-n, .ds-track-node, .ds-st-n, .ds-floatcard-dot { background: #8fc3ff; background-image: none; color: #04101c; }
+  .ds-close-tag, .dp-close-tag { color: #fff; }
+}
+:root:has(.pg-technology):has(.dp) .pg-hero.pg-hero { background: radial-gradient(ellipse 62% 74% at 82% 40%, color-mix(in srgb, var(--vendor-glow) var(--vendor-glow-strength, 30%), transparent) 0%, transparent 70%), linear-gradient(135deg, #0a1f55 0%, #0a1b4d 45%, #07173f 100%); }
+:root:has(.pg-technology) .dp.dp .pg-hero.pg-hero .pg-hero-title .tx-highlight,
+:root:has(.pg-technology) .dp.dp .ds-close .sv-title .sv-title-accent { background: none; background-image: none; -webkit-text-fill-color: var(--ds-light-blue); color: var(--ds-light-blue); }
+
+/* ---- phone: photo hero shows in full, full paragraph, buttons never overlap; closing buttons fit ---- */
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-media-box:has(.dp-hero-photo),
+  :root:has(.pg-technology) .dp .pg-hero .pg-hero-media-box:has(.dp-hero-photo) { height: auto; margin-block-start: 8px; }
+  :root:has(.pg-technology) .ds .pg-hero .dp-hero-photo { border-radius: 28px; }
+  :root:has(.pg-technology) .ds .pg-hero .dp-hero-photo img { aspect-ratio: 16 / 10; }
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-actions { margin-block-start: 16px; margin-block-end: 6px; }
+  :root:has(.pg-technology) .ds .pg-hero .pg-hero-actions > * { min-height: 48px; }
+  :root:has(.pg-technology) .ds .ds-floats { display: none; }
+}
+
+/* ---- phone fixes: photo hero shows in full, stack cards stay inside their panel, map nodes do not overlap, closing buttons fit ---- */
+@media (max-width: 768px) {
+  :root:has(.pg-technology) .ds {
+    .pg-hero .pg-hero-media-box:has(.dp-hero-photo) { height: auto; margin-block-start: 8px; }
+    .pg-hero .dp-hero-photo { border-radius: 28px; }
+    .pg-hero .dp-hero-photo img { aspect-ratio: 16 / 10; }
+    .pg-hero .pg-hero-sub { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .pg-hero .pg-hero-actions { margin-block: 16px 6px; }
+    .pg-hero .pg-hero-actions > * { min-height: 48px; }
+    .ds-floats { display: none; }
+
+
+    .ds-map, .ds-category .ds-map { aspect-ratio: 1 / 1; max-height: none; }
+    .ds-bento-mapbox { min-height: 340px; }
+    .ds-map-node { max-width: 32%; width: max-content; justify-content: center; text-align: center; white-space: normal; line-height: 1.15; padding: 6px 10px; font-size: 12px; }
+
+  }
+}

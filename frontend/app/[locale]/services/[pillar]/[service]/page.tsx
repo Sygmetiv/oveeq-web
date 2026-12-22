@@ -1,13 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageShell from "@/components/layout/PageShell";
-import ServiceTemplate from "@/components/services/template/ServiceTemplate";
-import { getVendorIndex } from "@/components/services/template/vendorIndex";
+import ServicePage from "@/components/services/ServicePage";
 import { servicesBreadcrumbJsonLd } from "@/components/services/jsonLd";
 import { content } from "@/lib/content";
 import { pillarPath, servicePath } from "@/lib/content/links";
 import { locales, type Locale } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/metadata";
+import "@/styles/pages/technology.css";
+import "@/styles/pages/technology-overrides.css";
+import "@/styles/pages/technology-shared.css";
+import "@/styles/pages/technology-intro.css";
+import "@/styles/pages/sv-common.css";
+import "@/styles/pages/sv-hw.css";
+import "@/styles/pages/sv-pro.css";
+import "@/styles/pages/sv-dg.css";
+import "@/styles/pages/sv-sections.css";
+import "@/styles/pages/sv-carousel.css";
+import "@/styles/pages/sv-pro-journey.css";
+import "@/styles/pages/sv-mobile.css";
+import "@/styles/pages/sv-deploy.css";
+import "@/styles/pages/sv-ds.css";
+import "@/styles/pages/sv-ds-service.css";
 
 type Props = { params: Promise<{ locale: string; pillar: string; service: string }> };
 
@@ -31,16 +45,14 @@ export default async function Page({ params }: Props) {
   const [pillar, service] = await Promise.all([content.getPillar(pillarSlug, locale), content.getService(pillarSlug, slug, locale)]);
   if (!pillar || !service) notFound();
   const siblings = await content.getServices(pillar.slug, locale);
-  const allServices = (await Promise.all((await content.getPillars(locale)).map((p) => content.getServices(p.slug, locale)))).flat();
-  const vendors = await getVendorIndex(locale);
   return (
     <PageShell
-      page="services"
+      page="technology"
       active="services"
       locale={locale}
       jsonLd={servicesBreadcrumbJsonLd(locale, [{ name: pillar.name, path: pillarPath(pillar.slug) }, { name: service.name, path: servicePath(service) }])}
     >
-      <ServiceTemplate locale={locale} pillar={pillar} service={service} siblings={siblings} allServices={allServices} vendors={vendors} />
+      <ServicePage locale={locale} pillar={pillar} service={service} siblings={siblings} />
     </PageShell>
   );
 }

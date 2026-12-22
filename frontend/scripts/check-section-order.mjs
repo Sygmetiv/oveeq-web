@@ -20,7 +20,7 @@ async function sections(path) {
   const html = await (await fetch(BASE + path)).text();
   const body = html.slice(html.indexOf("<main") >= 0 ? html.indexOf("<main") : 0);
   const ids = [];
-  const hero = /<section[^>]*class="[^"]*(?:pg-hero|ds-hero)[ "]/.test(body);
+  const hero = /<section[^>]*class="[^"]*pg-hero[ "]/.test(body);
   if (hero) ids.push("(hero)");
   for (const m of body.matchAll(/<section\b[^>]*>/g)) {
     const id = /\sid="([^"]+)"/.exec(m[0])?.[1];
