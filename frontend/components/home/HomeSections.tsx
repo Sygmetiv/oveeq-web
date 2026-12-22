@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import StepIllustration, { type StepIllustrationKey } from "@/components/technology/shared/StepIllustrations";
 import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { pillarPath, servicePath } from "@/lib/content/links";
@@ -212,26 +213,46 @@ export function HomeWhy({ vendorCount, pillarCount, serviceCount }: { vendorCoun
 }
 
 /* ── 4. How we work ── */
-export function HomeProcess({ steps }: { steps: { title: string; text: string }[] }) {
+/* Same artwork as the vendor pages, in the order of HOME_STEPS */
+const STEP_ART: StepIllustrationKey[] = ["assess", "specify", "deploy", "support"];
+
+/* `children` is the dark section above: on desktop it shares one background and one set of curves with the band */
+export function HomeProcess({ steps, children }: { steps: { title: string; text: string }[]; children: ReactNode }) {
   return (
-    <Shell tone="light" id="how-we-work" className="hm-process">
-      <div className="ds-container ds-fade">
-        <div dir="auto">
-          <SectionHeading center eyebrow="How we work" title="From first conversation" accent="to ongoing support." />
-        </div>
-        <ol className="hm-steps">
-          {steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="hm-steps__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-              <div dir="auto">
+    <>
+      <div className="hm-flow">
+        <Streaks />
+        {children}
+        {/* Dark band: the step cards cross its bottom edge */}
+        <section id="how-we-work" className="hm-process__band ds-section--dark" data-nav="dark">
+          <div className="ds-container ds-fade" dir="auto">
+            <SectionHeading center eyebrow="How we work" title="From first conversation" accent="to ongoing support." lede="Every project follows the same disciplined path, whichever brand fits best." />
+          </div>
+        </section>
+      </div>
+      <div className="hm-sec hm-process ds-section ds-section--light" data-nav="light">
+        <div className="ds-container hm-process__body">
+          <ol className="hm-steps">
+            {steps.map((s, i) => (
+              <li key={s.title} dir="auto">
+                <span className="hm-steps__num" aria-hidden="true">{i + 1}</span>
+                <StepIllustration className="hm-steps__art" name={STEP_ART[i]} />
                 <h3 className="ds-h3">{s.title}</h3>
                 <p>{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+          <p className="hm-process__note" dir="auto">
+            <span aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5.5 12.5l4.5 4.5 8.5-9.5" />
+              </svg>
+            </span>
+            Whatever is specified, it is documented, tested and handed over with the same process we apply to every platform.
+          </p>
+        </div>
       </div>
-    </Shell>
+    </>
   );
 }
 

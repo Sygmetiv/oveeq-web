@@ -46,8 +46,9 @@ export default async function HomePage({ params }: Props) {
       <HomeHero locale={locale} />
       <HomeBrands locale={locale} categories={categories} vendorsByCategory={vendorsByCategory} />
       <HomePillars locale={locale} pillars={pillars} pillarServices={pillarServices} />
-      <HomeWhy vendorCount={vendorCount} pillarCount={pillars.length} serviceCount={serviceCount} />
-      <HomeProcess steps={HOME_STEPS} />
+      <HomeProcess steps={HOME_STEPS}>
+        <HomeWhy vendorCount={vendorCount} pillarCount={pillars.length} serviceCount={serviceCount} />
+      </HomeProcess>
       <HomeFaq locale={locale} items={HOME_FAQ} />
       <HomeCta locale={locale} />
     </PageShell>

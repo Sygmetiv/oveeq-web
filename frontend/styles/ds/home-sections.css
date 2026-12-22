@@ -65,12 +65,27 @@
   .hm-reasons h3 { font-size: 18px; }
   .hm-reasons p { margin-top: var(--ds-space-2); font-size: 14px; color: var(--ds-on-dark-muted); }
 
-  /* How we work */
+  /* How we work: dark band, white step cards crossing its bottom edge, note pill below */
+  .hm-sec.hm-process { display: flow-root; overflow: visible; padding-top: 0; }
+  .hm-flow > .hm-streaks { display: none; }
+  .hm-process__band {
+    position: relative; font-family: var(--ds-font); line-height: var(--ds-lh-body); padding-block: var(--ds-section) 200px; border-top: 1px solid rgba(128, 179, 255, 0.25);
+    background:
+      radial-gradient(rgba(128, 179, 255, 0.14) 1px, transparent 1.5px) 0 0 / 32px 32px,
+      radial-gradient(ellipse 50% 70% at 90% 0%, rgba(0, 102, 255, 0.28), transparent 100%),
+      linear-gradient(135deg, var(--ds-navy-900) 0%, var(--ds-navy-800) 60%, var(--ds-navy-700) 100%);
+  }
+  .hm-process__band .ds-heading { margin-bottom: 0; }
+  .hm-process__band .ds-eyebrow { display: inline-flex; align-items: center; gap: var(--ds-space-3); }
+  .hm-process__band .ds-eyebrow::before, .hm-process__band .ds-eyebrow::after { content: ""; width: 32px; height: 2px; background: currentColor; }
+  .hm-process__body { position: relative; z-index: 1; margin-top: -128px; }
   .hm-process .hm-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-5); }
-  .hm-steps li { position: relative; padding-top: 72px; }
-  .hm-steps__num { position: absolute; top: 0; inset-inline-start: 0; z-index: 1; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--ds-blue-500); color: #fff; font-size: 15px; font-weight: 700; }
-  .hm-steps li:not(:last-child)::after { content: ""; position: absolute; top: 23px; inset-inline-start: 48px; inset-inline-end: -24px; height: 2px; background: var(--ds-pale-100); }
-  .hm-steps p { margin-top: var(--ds-space-2); font-size: 15px; color: var(--ds-muted); }
+  .hm-steps li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 56px var(--ds-space-5) var(--ds-space-6); background: #fff; border: 1px solid var(--ds-pale-100); border-radius: var(--ds-radius-lg); box-shadow: 0 20px 48px rgba(0, 24, 102, 0.1); text-align: center; }
+  .hm-steps__num { position: absolute; top: -32px; inset-inline-start: calc(50% - 32px); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 64px; height: 64px; border: 4px solid #fff; border-radius: 50%; background: linear-gradient(135deg, var(--ds-blue-400), var(--ds-blue-600)); box-shadow: var(--ds-shadow); color: #fff; font-size: 20px; font-weight: 900; }
+  .hm-steps__art { width: 140px; height: 114px; margin-bottom: var(--ds-space-5); }
+  .hm-steps p { margin-top: var(--ds-space-3); font-size: 15px; color: var(--ds-muted); }
+  .hm-sec .hm-process__note { display: flex; align-items: center; gap: var(--ds-space-4); max-width: 860px; margin: var(--ds-space-7) auto 0; padding: var(--ds-space-4) var(--ds-space-5); border: 1px solid var(--ds-pale-100); border-radius: var(--ds-radius-pill); background: var(--ds-pale-50); font-size: 15px; text-align: center; justify-content: center; }
+  .hm-process__note > span { display: flex; flex: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ds-blue-500); color: #fff; }
 
   /* Questions */
   .hm-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
@@ -92,6 +107,15 @@
   .hm-panel__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-3); margin-top: var(--ds-space-6); }
   .hm-panel .ds-btn { min-height: 52px; }
 
+  /* Desktop: "Why OVEEQ" and the "How we work" band are one surface, with the curves running through both */
+  @media (min-width: 1025px) {
+    .hm-flow { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--ds-navy-900) 0%, var(--ds-navy-800) 50%, var(--ds-navy-700) 100%); }
+    .hm-flow > .hm-streaks { display: block; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%); mask-image: linear-gradient(90deg, transparent, #000 28%); }
+    .hm-flow .hm-why { background: transparent; }
+    .hm-flow .hm-why > .hm-streaks { display: none; }
+    .hm-flow .hm-process__band { padding-top: var(--ds-space-6); border-top: 0; background: transparent; }
+  }
+
   @media (max-width: 1024px) {
     .hm-group { grid-template-columns: 1fr; gap: var(--ds-space-4); }
     .hm-tiles .hm-tile { flex-direction: column; gap: 6px; font-size: 13px; text-align: center; }
@@ -100,8 +124,7 @@
     .hm-card { display: grid; grid-template-columns: 2fr 3fr; }
     .hm-card__media { aspect-ratio: auto; }
     .hm-why__grid, .hm-faq__grid { grid-template-columns: 1fr; gap: 40px; }
-    .hm-process .hm-steps { grid-template-columns: 1fr 1fr; gap: var(--ds-space-6) var(--ds-space-5); }
-    .hm-steps li:not(:last-child)::after { display: none; }
+    .hm-process .hm-steps { grid-template-columns: 1fr 1fr; row-gap: var(--ds-space-7); }
   }
 
   @media (max-width: 640px) {
@@ -120,9 +143,8 @@
     .hm-numbers dd { font-size: 40px; }
     .hm-numbers dt { font-size: 13px; }
     .hm-streaks { width: 100%; opacity: 0.3; }
-    .hm-process .hm-steps { grid-template-columns: 1fr; gap: 28px; }
-    .hm-steps li { min-height: 48px; padding-top: 0; padding-inline-start: 68px; }
-    .hm-steps li:not(:last-child)::after { display: block; top: 48px; bottom: -28px; inset-inline-start: 23px; inset-inline-end: auto; width: 2px; height: auto; }
+    .hm-process .hm-steps { grid-template-columns: 1fr; }
+    .hm-sec .hm-process__note { flex-direction: column; border-radius: var(--ds-radius); }
     .hm-cta { padding-block: 56px; }
     .hm-panel { padding: 48px 20px; border-radius: var(--ds-radius); }
     .hm-panel__actions { flex-direction: column; }
