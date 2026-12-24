@@ -12,8 +12,12 @@ const HOW_TO_CHOOSE = [
   { need: "You need software, platforms or cloud", slug: "digital-solutions" },
 ];
 
-/* Photos from /public/assets/images. The three ovals in the hero use each pillar's own picture. */
+/* Photos from /public/assets/images. An oval in the hero without an entry here uses the pillar's own picture. */
 const IMG = "/assets/images/";
+const DOOR_PHOTOS: Record<string, string> = {
+  "hardware-infrastructure": "services-door-hardware.webp",
+  "digital-solutions": "services-door-digital.webp",
+};
 const SECTION_PHOTOS: Record<string, { src: string; art?: boolean }> = {
   "hardware-infrastructure": { src: "servers-storage-overview.webp", art: true },
   "professional-services": { src: "partners-our-commitment.jpg" },
@@ -46,7 +50,7 @@ export default function ServicesHub({ locale, pillars, perPillar }: { locale: Lo
             {pillars.map((p, i) => (
               <li key={p.slug}>
                 <a href={`#${p.hubId}`} dir="auto">
-                  <img src={p.image.src} alt="" decoding="async" />
+                  <img src={DOOR_PHOTOS[p.slug] ? IMG + DOOR_PHOTOS[p.slug] : p.image.src} alt="" decoding="async" />
                   <span className="sv-doors__text">
                     <strong>{p.name}</strong>
                     <span>{perPillar[i].length} services</span>
