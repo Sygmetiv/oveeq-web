@@ -24,12 +24,12 @@ const NEEDS = [
 
 /* Photos from /public/assets/images. To change one, put a new file there and change the name here. */
 const IMG = "/assets/images/";
-const CATEGORY_PHOTOS: Record<string, { src: string; art?: boolean }> = {
-  infrastructure: { src: "servers-storage-overview.webp", art: true },
-  cybersecurity: { src: "it-security.jpg" },
-  software: { src: "pillar-digital-solutions.jpg" },
+const CATEGORY_PHOTOS: Record<string, { src: string }> = {
+  infrastructure: { src: "tech-cat-infrastructure.webp" },
+  cybersecurity: { src: "tech-cat-cybersecurity.webp" },
+  software: { src: "tech-cat-software.webp" },
 };
-const HERO_PHOTOS = ["pillar-professional-services-v2.jpg", "hero-tech-visual.jpg", "pillar-hardware-infrastructure.jpg"];
+const HERO_PHOTOS = ["tech-hero-team.webp", "tech-hero-cloud.webp", "tech-hero-servers.webp"];
 
 /** Used by /technology and by /partners (the same overview, so there is one set of components to maintain). */
 export default function TechnologyHub({
@@ -96,7 +96,7 @@ export default function TechnologyHub({
           <div className="th-cats__list">
             {categories.map((c, i) => (
               <article className="th-cat th-pop" key={c.slug}>
-                <div className={CATEGORY_PHOTOS[c.slug]?.art ? "th-cat__photo th-cat__photo--art" : "th-cat__photo"}>
+                <div className="th-cat__photo">
                   {CATEGORY_PHOTOS[c.slug] && <img src={IMG + CATEGORY_PHOTOS[c.slug].src} alt="" loading="lazy" decoding="async" />}
                 </div>
                 <div className="th-cat__copy" dir="auto">
@@ -127,7 +127,7 @@ export default function TechnologyHub({
           </div>
           <div className="th-needs__wrap">
             <div className="th-needs__photo th-pop" aria-hidden="true">
-              <img src={IMG + "networking-overview.webp"} alt="" loading="lazy" decoding="async" />
+              <img src={IMG + "tech-needs-workspace.webp"} alt="" loading="lazy" decoding="async" />
             </div>
             <ul className="th-needs__list">
               {NEEDS.map((n) => (
