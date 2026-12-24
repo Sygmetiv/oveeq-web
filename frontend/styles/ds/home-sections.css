@@ -34,6 +34,9 @@
   .hm-bn__photo:nth-child(2), .hm-bn__photo:nth-child(3) { grid-column: span 5; }
   .hm-bn__photo > img { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s; }
   .hm-bn__photo:hover > img { transform: scale(1.05); }
+  .hm-bn__count, .hm-bn__ask { isolation: isolate; }
+  .hm-bn__bg { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hm-bn__count::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 24, 102, 0) 45%, rgba(0, 24, 102, 0.45) 75%); }
   .hm-bn__photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(4, 6, 15, 0.15) 0%, rgba(4, 6, 15, 0.75) 45%, rgba(4, 6, 15, 0.96) 80%); }
   .hm-bn__tile h3 { font-size: 28px; }
   .hm-bn__photo p { margin-top: var(--ds-space-2); color: #d5e6ff; }

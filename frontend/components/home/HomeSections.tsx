@@ -96,11 +96,12 @@ export function HomeBrands({ locale, categories, vendorsByCategory }: { locale: 
 }
 
 /* ── 2. Three service pillars (bento grid) ── */
-/* To change a photo, replace the image file in /public/assets/images (same name), or set `image` below. 1600 × 1000 px works best. */
-const PILLAR_EXTRA: Record<string, { line: string; image?: string }> = {
-  "hardware-infrastructure": { line: "The equipment your business runs on." },
-  "professional-services": { line: "Deployed, secured and supported properly." },
-  "digital-solutions": { line: "Software and cloud that move you faster." },
+/* To change a photo, replace the image file in /public/assets/images (same name), or change `image` below. 1600 × 1000 px works best.
+   `focus` is the part of the photo to keep in view when the tile crops it (CSS object-position). */
+const PILLAR_EXTRA: Record<string, { line: string; image?: string; focus?: string }> = {
+  "hardware-infrastructure": { line: "The equipment your business runs on.", image: "/assets/images/home-pillar-hardware-infrastructure.webp" },
+  "professional-services": { line: "Deployed, secured and supported properly.", image: "/assets/images/home-pillar-professional-services.webp", focus: "80% 50%" },
+  "digital-solutions": { line: "Software and cloud that move you faster.", image: "/assets/images/home-pillar-digital-solutions.webp", focus: "60% 50%" },
 };
 
 export function HomePillars({ locale, pillars, pillarServices }: { locale: Locale; pillars: ServicePillar[]; pillarServices: Service[][] }) {
@@ -114,7 +115,7 @@ export function HomePillars({ locale, pillars, pillarServices }: { locale: Local
         <div className="hm-bn">
           {pillars.map((p, i) => (
             <article className="hm-bn__tile hm-bn__photo" key={p.slug} dir="auto">
-              <img src={PILLAR_EXTRA[p.slug]?.image ?? p.image.src} alt="" width={1600} height={1000} loading="lazy" decoding="async" />
+              <img src={PILLAR_EXTRA[p.slug]?.image ?? p.image.src} alt="" width={1600} height={1000} style={{ objectPosition: PILLAR_EXTRA[p.slug]?.focus }} loading="lazy" decoding="async" />
               <Link className="hm-bn__go" href={href(locale, pillarPath(p.slug))} aria-label={`Explore ${p.name}`}>
                 <span aria-hidden="true">↗</span>
               </Link>
@@ -130,11 +131,13 @@ export function HomePillars({ locale, pillars, pillarServices }: { locale: Local
             </article>
           ))}
           <div className="hm-bn__tile hm-bn__count" dir="auto">
+            <img className="hm-bn__bg" src="/assets/images/home-tile-count-blue.webp" alt="" loading="lazy" decoding="async" />
             <strong>{serviceCount}</strong>
             <h3 className="ds-h3">services, one team</h3>
             <p>Supply, deployment and support with one accountable partner.</p>
           </div>
           <div className="hm-bn__tile hm-bn__ask" dir="auto">
+            <img className="hm-bn__bg" src="/assets/images/home-tile-contact.webp" alt="" loading="lazy" decoding="async" />
             <h3 className="ds-h3">Not sure what you need?</h3>
             <Button href={href(locale, "/contact")} variant="white">
               <span dir="auto">Talk to an expert <Arrow /></span>
