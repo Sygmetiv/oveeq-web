@@ -28,7 +28,7 @@
   .ct-main { display: flow-root; padding-block: 0 var(--ds-section); background: #fff; overflow: visible; }
   .ct-main__grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--ds-space-6); align-items: stretch; margin-top: -96px; }
   .ct-photo { overflow: hidden; min-height: 560px; border: 8px solid #fff; border-radius: 999px; background: var(--ds-navy-900); box-shadow: 0 32px 64px rgba(0, 24, 102, 0.3); position: relative; }
-  .ct-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ct-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
   .ct-form { box-sizing: border-box; padding: 48px; border-radius: 56px; background: #fff; box-shadow: 0 32px 72px rgba(0, 24, 102, 0.18); }
   .ct-form .ct-title { margin-bottom: var(--ds-space-5); font-size: 30px; }
   .ct-form .ds-field label { padding-inline-start: 16px; }

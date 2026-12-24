@@ -85,7 +85,7 @@ export default async function ContactPage({ params }: Props) {
       <section className="ct-main" data-nav="light">
         <div className="ds-container ct-main__grid">
           <div className="ct-photo ct-pop" aria-hidden="true">
-            <img src="/assets/images/riyadh-kafd-metro.jpg" alt="" decoding="async" />
+            <img src="/assets/images/contact-support-oval.webp" alt="" decoding="async" />
           </div>
           <div className="ct-form">
             <h2 className="ct-title" dir="auto">
