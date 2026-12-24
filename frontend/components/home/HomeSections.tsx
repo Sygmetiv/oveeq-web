@@ -252,22 +252,62 @@ export function HomeFaq({ locale, items }: { locale: Locale; items: { q: string;
 }
 
 /* ── 6. Final banner ── */
+const CTA_ICONS = {
+  server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
+  shield: "M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5",
+  cloud: "M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z",
+  network: "M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4",
+  support: "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z",
+  data: "M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3",
+  chat: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20 4 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z",
+  whatsapp: "M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c-.5 2.5 3.5 7 6.5 6.5l.5-1.5-2.2-1-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1-1-2.2z",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+} as const;
+
+function CtaIcon({ name }: { name: keyof typeof CTA_ICONS }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d={CTA_ICONS[name]} />
+    </svg>
+  );
+}
+
+const CTA_ORBIT = ["server", "shield", "cloud", "network", "support", "data"] as const;
+const CTA_POINTS = ["We listen first", "Vendor independent", "Based in Riyadh"];
+
 export function HomeCta({ locale }: { locale: Locale }) {
   return (
     <Shell tone="light" className="hm-cta">
       <div className="ds-container ds-fade">
         <div className="hm-panel" data-nav="dark">
           <Streaks />
-          <h2 className="ds-h2" dir="auto">
-            Ready to build something <span className="ds-accent">exceptional?</span>
-          </h2>
-          <p dir="auto">Tell us about your business, your challenges, and where you want to go.</p>
-          <div className="hm-panel__actions">
-            <Button href={href(locale, "/contact")} variant="primary">
-              <span dir="auto">Start the conversation <Arrow /></span>
-            </Button>
-            <Button href={CONTACT.phoneHref} variant="on-dark">{CONTACT.phoneLabel}</Button>
-            <Button href={CONTACT.whatsappHref} variant="on-dark" target="_blank" rel="noopener noreferrer">WhatsApp</Button>
+          <span className="hm-panel__ring" aria-hidden="true" />
+          <span className="hm-panel__ring hm-panel__ring--inner" aria-hidden="true" />
+          <ul className="hm-orbit" aria-hidden="true">
+            {CTA_ORBIT.map((name) => (
+              <li key={name}><CtaIcon name={name} /></li>
+            ))}
+          </ul>
+          <div className="hm-panel__body">
+            <span className="hm-panel__badge"><CtaIcon name="chat" /><span dir="auto">Let&apos;s talk</span></span>
+            <h2 className="ds-h2" dir="auto">
+              Ready to build something <span className="ds-accent">exceptional?</span>
+            </h2>
+            <p dir="auto">Tell us about your business, your challenges, and where you want to go.</p>
+            <div className="hm-panel__actions">
+              <Button href={href(locale, "/contact")} variant="primary">
+                <CtaIcon name="chat" />
+                <span dir="auto">Start the conversation <Arrow /></span>
+              </Button>
+              <Button href={CONTACT.phoneHref} variant="on-dark"><CtaIcon name="phone" />{CONTACT.phoneLabel}</Button>
+              <Button href={CONTACT.whatsappHref} variant="on-dark" target="_blank" rel="noopener noreferrer"><CtaIcon name="whatsapp" />WhatsApp</Button>
+            </div>
+            <ul className="hm-panel__points">
+              {CTA_POINTS.map((point) => (
+                <li key={point}><CtaIcon name="check" /><span dir="auto">{point}</span></li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
