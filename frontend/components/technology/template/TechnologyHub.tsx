@@ -25,9 +25,9 @@ const NEEDS = [
 /* Photos from /public/assets/images. To change one, put a new file there and change the name here. */
 const IMG = "/assets/images/";
 const CATEGORY_PHOTOS: Record<string, { src: string }> = {
-  infrastructure: { src: "tech-cat-infrastructure.webp" },
-  cybersecurity: { src: "tech-cat-cybersecurity.webp" },
-  software: { src: "tech-cat-software.webp" },
+  infrastructure: { src: "tech-cat-infrastructure-sq.webp" },
+  cybersecurity: { src: "tech-cat-cybersecurity-sq.webp" },
+  software: { src: "tech-cat-software-sq.webp" },
 };
 const HERO_PHOTOS = ["tech-hero-team.webp", "tech-hero-cloud.webp", "tech-hero-servers.webp"];
 
@@ -127,7 +127,7 @@ export default function TechnologyHub({
           </div>
           <div className="th-needs__wrap">
             <div className="th-needs__photo th-pop" aria-hidden="true">
-              <img src={IMG + "tech-needs-workspace.webp"} alt="" loading="lazy" decoding="async" />
+              <img src={IMG + "tech-needs-workspace-sq.webp"} alt="" loading="lazy" decoding="async" />
             </div>
             <ul className="th-needs__list">
               {NEEDS.map((n) => (
