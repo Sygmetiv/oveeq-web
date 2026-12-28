@@ -209,7 +209,7 @@ export function HomeProcess({ steps, children }: { steps: { title: string; text:
           </div>
         </section>
       </div>
-      <div className="hm-sec hm-process ds-section ds-section--light" data-nav="light">
+      <div className="hm-sec hm-process ds-section ds-section--pale" data-nav="light">
         <div className="ds-container hm-process__body">
           <ol className="hm-steps">
             {steps.map((s, i) => (
@@ -274,11 +274,10 @@ function CtaIcon({ name }: { name: keyof typeof CTA_ICONS }) {
 }
 
 const CTA_ORBIT = ["server", "shield", "cloud", "network", "support", "data"] as const;
-const CTA_POINTS = ["We listen first", "Vendor independent", "Based in Riyadh"];
 
 export function HomeCta({ locale }: { locale: Locale }) {
   return (
-    <Shell tone="light" className="hm-cta">
+    <Shell tone="pale" className="hm-cta">
       <div className="ds-container ds-fade">
         <div className="hm-panel" data-nav="dark">
           <Streaks />
@@ -303,11 +302,6 @@ export function HomeCta({ locale }: { locale: Locale }) {
               <Button href={CONTACT.phoneHref} variant="on-dark"><CtaIcon name="phone" />{CONTACT.phoneLabel}</Button>
               <Button href={CONTACT.whatsappHref} variant="on-dark" target="_blank" rel="noopener noreferrer"><CtaIcon name="whatsapp" />WhatsApp</Button>
             </div>
-            <ul className="hm-panel__points">
-              {CTA_POINTS.map((point) => (
-                <li key={point}><CtaIcon name="check" /><span dir="auto">{point}</span></li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>

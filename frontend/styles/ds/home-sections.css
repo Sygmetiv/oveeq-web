@@ -99,8 +99,8 @@
   .hm-process__body { position: relative; z-index: 1; margin-top: -128px; }
   .hm-process .hm-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ds-space-5); }
   .hm-steps li { position: relative; display: flex; flex-direction: column; align-items: center; padding: 56px var(--ds-space-5) var(--ds-space-6); background: #fff; border: 1px solid var(--ds-pale-100); border-radius: var(--ds-radius-lg); box-shadow: 0 20px 48px rgba(0, 24, 102, 0.1); text-align: center; }
-  .hm-steps__num { position: absolute; top: -32px; inset-inline-start: calc(50% - 32px); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 64px; height: 64px; border: 4px solid #fff; border-radius: 50%; background: linear-gradient(135deg, var(--ds-blue-400), var(--ds-blue-600)); box-shadow: var(--ds-shadow); color: #fff; font-size: 20px; font-weight: 900; }
-  .hm-steps__art { width: 140px; height: 114px; margin-bottom: var(--ds-space-5); }
+  .hm-steps__num { position: absolute; top: -32px; inset-inline-start: calc(50% - 32px); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 64px; height: 64px; border: 4px solid #fff; border-radius: 50%; background: #0055ee; box-shadow: var(--ds-shadow); color: #fff; font-size: 20px; font-weight: 900; }
+  .hm-steps__art { --art-main: #0055ee; --art-main-hi: #1a6bff; --art-deep: #0044bb; --art-accent: #0055ee; width: 140px; height: 114px; margin-bottom: var(--ds-space-5); }
   .hm-steps p { margin-top: var(--ds-space-3); font-size: 15px; color: var(--ds-muted); }
 
   /* Questions */
@@ -116,7 +116,7 @@
 
   /* Final banner */
   .hm-cta { padding-block: 80px; }
-  .hm-panel { position: relative; overflow: hidden; isolation: isolate; padding: 72px var(--ds-space-6); border-radius: 999px; text-align: center; color: #fff; background: radial-gradient(ellipse 70% 80% at 50% 0%, var(--ds-blue-800) 0%, rgba(0, 28, 102, 0) 100%), var(--ds-navy-900); box-shadow: 0 30px 70px rgba(0, 28, 102, 0.28); }
+  .hm-panel { position: relative; overflow: hidden; isolation: isolate; padding: 32px var(--ds-space-6); border-radius: 999px; text-align: center; color: #fff; background: radial-gradient(ellipse 70% 80% at 50% 0%, var(--ds-blue-800) 0%, rgba(0, 28, 102, 0) 100%), var(--ds-navy-900); box-shadow: 0 30px 70px rgba(0, 28, 102, 0.28); }
   .hm-panel__body { position: relative; z-index: 1; max-width: 700px; margin-inline: auto; }
   .hm-panel .ds-accent { color: var(--ds-blue-400); }
   .hm-panel p { margin-top: var(--ds-space-4); color: #c3d3f0; }
@@ -124,8 +124,11 @@
   .hm-panel__ring--inner { inset: 34px; border-style: dashed; border-color: rgba(128, 179, 255, 0.16); }
   .hm-panel__badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: var(--ds-space-4); padding: 6px 16px; border: 1px solid rgba(128, 179, 255, 0.35); border-radius: 999px; background: rgba(0, 102, 255, 0.16); color: #d5e6ff; font-size: 13px; font-weight: 700; }
   .hm-panel__badge svg { width: 16px; height: 16px; }
-  .hm-panel__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-3); margin-top: var(--ds-space-6); }
+  .hm-panel__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-3); margin-top: var(--ds-space-4); }
   .hm-panel .ds-btn { min-height: 52px; }
+  .hm-panel__actions .ds-btn { transition: background-color .2s, color .2s, border-color .2s; }
+  .hm-panel__actions .ds-btn:nth-child(2):hover, .hm-panel__actions .ds-btn:nth-child(2):focus-visible { background: #fff; border-color: #fff; color: var(--ds-blue-600); }
+  .hm-panel__actions .ds-btn:nth-child(3):hover, .hm-panel__actions .ds-btn:nth-child(3):focus-visible { background: #25d366; border-color: #25d366; color: #fff; }
   .hm-panel .ds-btn > svg { width: 20px; height: 20px; flex: none; }
   .hm-panel ul.hm-panel__points { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: var(--ds-space-5) 0 0; padding: 0; list-style: none; font-size: 13px; color: #b8c6e6; }
   .hm-panel__points li { display: inline-flex; align-items: center; gap: 6px; }
