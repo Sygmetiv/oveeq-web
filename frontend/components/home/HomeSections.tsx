@@ -56,40 +56,54 @@ const fileKey = (src: string) => src.split("/").pop()!.replace(/\.\w+$/, "").rep
 export function HomeBrands({ locale, categories, vendorsByCategory }: { locale: Locale; categories: Category[]; vendorsByCategory: VendorSummary[][] }) {
   return (
     <Shell tone="light" className="hm-brands" label="Technology brands">
+      <span className="hm-brands__bg" aria-hidden="true" />
+      <Streaks />
       <div className="ds-container ds-fade">
-        <div dir="auto">
+        <div className="hm-brands__head" dir="auto">
           <SectionHeading eyebrow="Technology we work with" title="Leading platforms," accent="chosen on merit." lede="We are vendor-independent. We recommend what fits your business." />
         </div>
-        {categories.map((c, i) => (
-          <div className="hm-group" key={c.slug}>
-            <div className="hm-group__head" dir="auto">
-              <h3 className="ds-h3">{c.name}</h3>
-              <p>{CATEGORY_LINES[c.slug]}</p>
-              <Link className="hm-group__all" href={href(locale, categoryPath(c.slug))} aria-label={`View all: ${c.name}`}>
-                View all <Arrow />
-              </Link>
-            </div>
-            <ul className="hm-tiles">
-              {vendorsByCategory[i].map((v) => {
-                const key = fileKey(v.logo.src);
-                const symbol = SYMBOL_ONLY[key];
-                return (
-                  <li key={v.slug}>
-                    <Link className="hm-tile" dir="ltr" href={href(locale, vendorPath({ category: v.category, slug: v.slug }))}>
-                      <img src={v.logo.src} alt={symbol ? "" : v.name} style={{ height: symbol ?? LOGO_HEIGHT[key] ?? 30 }} loading="lazy" decoding="async" />
-                      {symbol && <span>{v.name}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-              <li className="hm-tiles__more">
-                <Link className="hm-tile" href={href(locale, categoryPath(c.slug))} aria-label={`View all: ${c.name}`}>
-                  <span dir="auto">View all <Arrow /></span>
-                </Link>
-              </li>
-            </ul>
+
+        {/* Tabs made with radio buttons, so they work without JavaScript */}
+        <div className="hm-bx">
+          {categories.map((c, i) => (
+            <input key={c.slug} className="hm-bx__radio" type="radio" name="hm-brand" id={`hm-brand-${c.slug}`} defaultChecked={i === 0} />
+          ))}
+          <div className="hm-bx__tabs" data-nav="dark">
+            {categories.map((c, i) => (
+              <label key={c.slug} htmlFor={`hm-brand-${c.slug}`}>
+                <span dir="auto">{c.name}</span>
+                <span className="hm-bx__num">{vendorsByCategory[i].length}</span>
+              </label>
+            ))}
           </div>
-        ))}
+          <div className="hm-bx__panels">
+            {categories.map((c, i) => (
+              <div className="hm-bx__panel" key={c.slug}>
+                <div className="hm-bx__bar">
+                  <h3 className="hm-bx__title" dir="auto">{c.name}</h3>
+                  <p dir="auto">{CATEGORY_LINES[c.slug]}</p>
+                  <Link className="hm-bx__all" href={href(locale, categoryPath(c.slug))} aria-label={`View all: ${c.name}`}>
+                    <span dir="auto">View all <Arrow /></span>
+                  </Link>
+                </div>
+                <ul className="hm-bx__grid">
+                  {vendorsByCategory[i].map((v) => {
+                    const key = fileKey(v.logo.src);
+                    const symbol = SYMBOL_ONLY[key];
+                    return (
+                      <li key={v.slug}>
+                        <Link className="hm-bx__cell" dir="ltr" href={href(locale, vendorPath({ category: v.category, slug: v.slug }))}>
+                          <img src={v.logo.src} alt={symbol ? "" : v.name} style={{ height: symbol ?? LOGO_HEIGHT[key] ?? 30 }} loading="lazy" decoding="async" />
+                          {symbol && <span>{v.name}</span>}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </Shell>
   );
