@@ -24,14 +24,14 @@ export const panduit: Vendor = {
   },
   theme: {
     accent: "#6386c2",
-    accentLight: "#8aabe5",
+    accentLight: "#6386c2",
     deep: "#0d1c36",
     glow: "#7599d6",
     tint: "#f2f7ff",
-    ink: "#4c6ea8",
-    inkOnDark: "#6689c5",
+    ink: "#6386c2",
+    inkOnDark: "#6386c2",
     btnFrom: "#6386c2",
-    btnTo: "#7fa2dd",
+    btnTo: "#6386c2",
     onAccent: "#04060f",
   },
   hero: {

@@ -4,17 +4,20 @@
  * The "tx-cy" class is set on the theme wrapper; vendor pages keep their own --vendor-* colours.
  * Selectors are prefixed with :root:has(.pg-technology) by a build step (see technology-shared.css).
  */
-:root:has(.pg-technology) .tx-theme.tx-cy{--cy-ice:#7fe3ff}
-/* category page (no vendor theme): cool ice accent instead of the default OVEEQ blue */
+:root:has(.pg-technology) .tx-theme.tx-cy{--cy-ice:#0055ee}
+/* category page (no vendor theme): OVEEQ brand blue instead of the ice cyan */
 :root:has(.pg-technology) .tx-theme.tx-cy:not(.tx-vendor-themed){
-  --vendor-accent:#2bb8e6;
-  --vendor-accent-light:#7fe3ff;
-  --vendor-glow:#3fc8f0;
+  --vendor-accent:#0055ee;
+  --vendor-accent-light:#0055ee;
+  --vendor-glow:#0055ee;
+  --vendor-btn-from:#0055ee;
+  --vendor-btn-to:#0055ee;
+  --vendor-on-accent:#fff;
   --vendor-deep:#06142e;
-  --vendor-tint:#f0f9fd;
-  --vendor-ink:#0a6694;
-  --vendor-ink-dark:#7fe3ff;
-  --tx-hl-end:#e3f7ff;
+  --vendor-tint:#eef4ff;
+  --vendor-ink:#0055ee;
+  --vendor-ink-dark:#0055ee;
+  --tx-hl-end:#0055ee;
 }
 
 /* ================= shield scene ================= */

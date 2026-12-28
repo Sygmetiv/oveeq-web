@@ -6,14 +6,17 @@ export default function PillCta({
   tag,
   title,
   button = "Talk to us",
+  nav = "dark",
 }: {
   href: string;
   tag: string;
   title: string;
   button?: string;
+  /** Header colour to use over this strip: "light" when it sits on a light background */
+  nav?: "dark" | "light";
 }) {
   return (
-    <div className="tx-cta-wrap" data-nav="dark">
+    <div className="tx-cta-wrap" data-nav={nav}>
       <div className="tx-cta">
         <div>
           <div className="tx-cta-tag">{tag}</div>

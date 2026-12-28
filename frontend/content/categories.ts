@@ -7,8 +7,8 @@ export const CATEGORY_LIST: Category[] = [
     name: "Infrastructure & Hardware",
     variant: "light",
     image: {
-      src: "/assets/images/pillar-hardware-infrastructure.jpg",
-      alt: "Illustration of a nationwide 5G network of towers and infrastructure connecting a smart city, representing OVEEQ's hardware and infrastructure services",
+      src: "/assets/images/home-pillar-hardware-infrastructure.webp",
+      alt: "A data centre aisle lined with server racks and blue lighting, representing OVEEQ's hardware and infrastructure services",
     },
     hero: {
       title: "Infrastructure & hardware,",

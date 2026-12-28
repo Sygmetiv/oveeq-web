@@ -24,14 +24,14 @@ export const schneiderElectric: Vendor = {
   },
   theme: {
     accent: "#3dcd58",
-    accentLight: "#78f387",
+    accentLight: "#3dcd58",
     deep: "#002505",
     glow: "#3dcd58",
     tint: "#edfced",
-    ink: "#0a812b",
+    ink: "#3dcd58",
     inkOnDark: "#3dcd58",
     btnFrom: "#3dcd58",
-    btnTo: "#69ea7a",
+    btnTo: "#3dcd58",
     onAccent: "#04060f",
   },
   hero: {

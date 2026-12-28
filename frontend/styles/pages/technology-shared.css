@@ -51,7 +51,7 @@
 :root:has(.pg-technology) .tx-hero{position:relative;overflow:hidden;color:#fff;min-height:min(100vh,880px);min-height:min(100svh,880px);display:flex;align-items:center;padding:132px 72px 100px;
   background:
     radial-gradient(ellipse 62% 74% at 88% 26%,color-mix(in srgb,var(--vendor-accent) 34%,transparent) 0%,transparent 70%),
-    linear-gradient(135deg,#04060f 0%,#050a22 40%,var(--vendor-deep) 100%)}
+    linear-gradient(135deg,#000612 0%,color-mix(in oklch,#000612 78%,var(--vendor-deep)) 30%,color-mix(in oklch,#000612 45%,var(--vendor-deep)) 62%,var(--vendor-deep) 100%)}
 :root:has(.pg-technology) .tx-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--vendor-glow) 18%,transparent) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
 :root:has(.pg-technology) .tx-orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
 :root:has(.pg-technology) .tx-orb-a{width:700px;height:700px;top:-200px;right:-100px;background:radial-gradient(circle,color-mix(in srgb,color-mix(in srgb,var(--vendor-accent) 45%,var(--oveeq-blue)) 40%,transparent) 0%,transparent 65%);animation:tx-ob1 14s ease-in-out infinite}
@@ -134,11 +134,11 @@
 /* ---- one accent everywhere: no blends with the OVEEQ blue (header/logo keep OVEEQ identity) ---- */
 :root:has(.pg-technology) .tx-vendor-themed .tx-hero{background:
     radial-gradient(ellipse 46% 64% at 80% 50%,color-mix(in oklch,var(--vendor-glow) var(--vendor-glow-strength,20%),transparent) 0%,transparent 72%),
-    linear-gradient(135deg,#04060f 0%,#04060f 22%,var(--vendor-deep) 100%)}
+    linear-gradient(135deg,#000612 0%,color-mix(in oklch,#000612 78%,var(--vendor-deep)) 30%,color-mix(in oklch,#000612 45%,var(--vendor-deep)) 62%,var(--vendor-deep) 100%)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-hero::before{background-image:radial-gradient(circle,color-mix(in oklch,var(--vendor-glow) 22%,transparent) 1px,transparent 1px)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-orb{display:none}
-:root:has(.pg-technology) .tx-vendor-themed .tx-highlight{background:linear-gradient(100deg,var(--vendor-ink-dark) 0%,var(--vendor-accent-light) 100%);-webkit-background-clip:text;background-clip:text}
-:root:has(.pg-technology) .tx-vendor-themed .tx-offer-icon,:root:has(.pg-technology) .tx-vendor-themed .tx-step-icon{background:linear-gradient(135deg,var(--vendor-ink),color-mix(in oklch,var(--vendor-ink) 72%,black))}
+:root:has(.pg-technology) .tx-vendor-themed .tx-highlight{background:none;color:var(--vendor-ink-dark);-webkit-text-fill-color:var(--vendor-ink-dark)}
+:root:has(.pg-technology) .tx-vendor-themed .tx-offer-icon,:root:has(.pg-technology) .tx-vendor-themed .tx-step-icon{background:#0055ee}
 :root:has(.pg-technology) .tx-vendor-themed .tx-step:not(:last-child)::after{background:linear-gradient(90deg,var(--vendor-accent),var(--vendor-accent-light))}
 :root:has(.pg-technology) .tx-vendor-themed .tx-why{background:linear-gradient(135deg,#04060f 0%,#04060f 30%,var(--vendor-deep) 100%)}
 :root:has(.pg-technology) .tx-vendor-themed .tx-cta{background:linear-gradient(115deg,var(--vendor-deep) 0%,color-mix(in oklch,var(--vendor-deep) 62%,var(--vendor-accent)) 100%);box-shadow:0 26px 64px color-mix(in oklch,var(--vendor-accent) 22%,transparent),0 0 0 1px color-mix(in oklch,var(--vendor-accent) 40%,transparent)}
@@ -188,7 +188,7 @@
 :root:has(.pg-technology) .tx-logo-card:focus-visible img{transform:scale(1.05)}
 :root:has(.pg-technology) .tx-logo-card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 8px;min-height:32px}
 :root:has(.pg-technology) .tx-logo-card-name{font-size:13px;font-weight:700;letter-spacing:0.02em;color:rgba(4,6,15,0.7)}
-:root:has(.pg-technology) .tx-logo-card-go{display:inline-flex;align-items:center;color:var(--vendor-ink);transition:transform var(--dur-hover) var(--ease-out)}
+:root:has(.pg-technology) .tx-logo-card-go{display:inline-flex;align-items:center;color:#0055ee;transition:transform var(--dur-hover) var(--ease-out)}
 
 /* ================= vendor sections ================= */
 :root:has(.pg-technology) .tx-pills{position:relative;z-index:1;max-width:1280px;margin:0 auto;list-style:none;display:flex;flex-wrap:wrap;gap:12px}
@@ -196,7 +196,7 @@
 :root:has(.pg-technology) .tx-offer-grid{position:relative;z-index:1;max-width:1280px;margin:0 auto;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 :root:has(.pg-technology) .tx-offer-card{display:flex;align-items:flex-start;gap:22px;padding:36px 38px;border-radius:var(--shape-card-lg);background:#fff;border:1px solid rgba(4,6,15,0.1);transition:transform .45s var(--tx-ease),box-shadow .45s ease,border-color .3s ease}
 @media(hover:hover){:root:has(.pg-technology) .tx-offer-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px color-mix(in srgb,var(--vendor-accent) 20%,transparent)}}
-:root:has(.pg-technology) .tx-offer-icon{width:56px;height:56px;border-radius:var(--shape-icon);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--vendor-ink),color-mix(in srgb,var(--vendor-ink) 55%,var(--vendor-deep)));color:#fff}
+:root:has(.pg-technology) .tx-offer-icon{width:56px;height:56px;border-radius:var(--shape-icon);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#0055ee;color:#fff}
 :root:has(.pg-technology) .tx-offer-icon svg{width:26px;height:26px;display:block}
 :root:has(.pg-technology) .tx-offer-name{font-size:19px;font-weight:900;letter-spacing:-0.01em;margin-bottom:8px;color:#04060f}
 :root:has(.pg-technology) .tx-offer-desc{font-size:15px;line-height:1.7;font-weight:300;color:rgba(4,6,15,0.68)}
@@ -217,7 +217,7 @@
 :root:has(.pg-technology) .tx-step:not(:last-child)::after{content:'';position:absolute;top:62px;right:-33px;width:34px;height:2px;background:linear-gradient(90deg,var(--vendor-accent),var(--vendor-accent-light))}
 :root:has(.pg-technology) .tx-step:not(:last-child)::before{content:'';position:absolute;top:58px;right:-35px;width:10px;height:10px;border-radius:50%;background:var(--vendor-accent);box-shadow:0 0 10px color-mix(in srgb,var(--vendor-accent) 60%,transparent)}
 :root:has(.pg-technology) .tx-step-num{position:absolute;top:26px;right:28px;font-size:13px;font-weight:700;letter-spacing:0.14em;color:var(--vendor-ink)}
-:root:has(.pg-technology) .tx-step-icon{width:52px;height:52px;border-radius:var(--shape-icon);display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:linear-gradient(135deg,var(--vendor-ink),color-mix(in srgb,var(--vendor-ink) 55%,var(--vendor-deep)));color:#fff}
+:root:has(.pg-technology) .tx-step-icon{width:52px;height:52px;border-radius:var(--shape-icon);display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:#0055ee;color:#fff}
 :root:has(.pg-technology) .tx-step-icon svg{width:24px;height:24px;display:block}
 :root:has(.pg-technology) .tx-step-name{font-size:20px;font-weight:900;letter-spacing:-0.01em;margin-bottom:8px;color:#04060f}
 :root:has(.pg-technology) .tx-step-desc{font-size:14.5px;line-height:1.7;font-weight:300;color:rgba(4,6,15,0.68)}
@@ -314,6 +314,10 @@
     radial-gradient(ellipse 62% 74% at 82% 40%,color-mix(in srgb,var(--vendor-glow) var(--vendor-glow-strength,30%),transparent) 0%,transparent 70%),
     linear-gradient(135deg,#04060f 0%,#050a22 40%,var(--vendor-deep) 100%)}
 :root:has(.pg-technology) .pg-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--vendor-glow) 18%,transparent) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+/* Infrastructure pages only: the left side starts at #000612 */
+:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .pg-hero{background:
+    radial-gradient(ellipse 62% 74% at 82% 40%,color-mix(in srgb,var(--vendor-glow) var(--vendor-glow-strength,30%),transparent) 0%,transparent 70%),
+    linear-gradient(135deg,#000612 0%,color-mix(in oklch,#000612 78%,var(--vendor-deep)) 30%,color-mix(in oklch,#000612 45%,var(--vendor-deep)) 62%,var(--vendor-deep) 100%)}
 :root:has(.pg-technology) .pg-hero-calm .tx-orb{animation:none}
 /* same box as the header (.nav): width, max-width and the 24px inner padding that sits left of the logo */
 :root:has(.pg-technology) .pg-hero-container{position:relative;z-index:2;width:calc(100% - 80px);max-width:1280px;margin:0 auto;padding-inline:24px;display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
@@ -436,3 +440,50 @@
 
 /* Illustration palette on dark bands: lighter main/deep/accent so the art does not go muddy on navy */
 :root:has(.pg-technology) [data-tone="dark"]{--art-main:var(--art-main-dark,var(--art-main));--art-deep:var(--art-deep-dark,var(--art-deep));--art-accent:var(--art-accent-dark,var(--art-accent))}
+
+/* Every illustration and icon uses the OVEEQ blue, whatever the vendor's own colour */
+:root:root:has(.pg-technology) .tx-theme.tx-cy .tx-how-art{--art-main:#0055ee;--art-main-hi:#3385ff;--art-deep:#0044bb;--art-soft:#d6e4ff;--art-tint:#e6efff;--art-accent:#0055ee;--art-main-dark:#3385ff;--art-deep-dark:#80b3ff;--art-accent-dark:#3385ff}
+
+/* "How we deliver", the FAQ and the closing call-to-action share one designed light-blue background */
+:root:has(.pg-technology) .tx-end{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 50% 22% at 6% 6%,rgba(0,85,238,0.3),transparent 72%),radial-gradient(ellipse 50% 22% at 96% 55%,rgba(0,85,238,0.26),transparent 72%),radial-gradient(ellipse 50% 22% at 4% 96%,rgba(0,85,238,0.3),transparent 72%),linear-gradient(180deg,#f2f7ff 0%,#dbe7ff 50%,#c9dcff 100%)}
+/* Concentric arcs sweeping in from the right and the bottom-left, a dot field and a soft diagonal light beam (no grid) */
+:root:has(.pg-technology) .tx-end::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-radial-gradient(circle at 108% 30%,transparent 0 84px,rgba(0,85,238,0.2) 84px 86px);-webkit-mask-image:radial-gradient(ellipse 60% 70% at 100% 30%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 100% 30%,#000 10%,transparent 75%)}
+:root:has(.pg-technology) .tx-end::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(rgba(0,85,238,0.24) 1.6px,transparent 2px) 0 0/34px 34px,linear-gradient(115deg,transparent 30%,rgba(255,255,255,0.55) 46%,rgba(0,85,238,0.1) 52%,transparent 66%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);opacity:0.75}
+:root:root:has(.pg-technology) .tx-end .tx-deliver,:root:root:has(.pg-technology) .tx-end .tx-faq-sec,:root:root:has(.pg-technology) .tx-end .tx-cta-wrap{background:none}
+:root:root:has(.pg-technology) .tx-end .tx-cta-wrap{padding-top:24px}
+
+/* Infrastructure pages keep their original icon colours */
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-step-icon{background:var(--vendor-ink)}
+:root:root:has(.pg-technology) .tx-theme.tx-vendor-themed:not(.tx-cy):not(.tx-sw) .tx-step-icon{background:var(--vendor-ink)}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-offer-icon{background:var(--vendor-ink)}
+:root:root:has(.pg-technology) .tx-theme.tx-vendor-themed:not(.tx-cy):not(.tx-sw) .tx-offer-icon{background:var(--vendor-ink)}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-benefit-badge{background:color-mix(in oklch,var(--vendor-accent) 16%,#fff);color:var(--vendor-ink);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--vendor-accent) 30%,transparent)}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-benefit-lead .tx-benefit-badge{background:var(--vendor-btn-from);color:var(--vendor-on-accent);box-shadow:0 0 0 8px color-mix(in oklch,var(--vendor-accent) 18%,transparent),0 0 36px color-mix(in oklch,var(--vendor-accent) 45%,transparent)}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-how-badge,:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-how-note-icon{background:var(--vendor-btn-from);color:var(--vendor-on-accent)}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-intro-benefit-icon{background:color-mix(in oklch,var(--vendor-accent) 16%,#fff);color:var(--vendor-ink)}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-logo-card-go{color:var(--vendor-ink)}
+
+/* Infrastructure vendor pages: the area around the call-to-action and the previous / next row uses the FAQ tint (the strip itself keeps its own colours) */
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) > .tx-cta-wrap{background:var(--vendor-tint);padding:24px 72px 64px}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) > .tx-pager{background:var(--vendor-tint);max-width:none;padding:0 max(72px,calc((100% - 1280px)/2)) 80px}
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) .tx-pager-link{border-color:transparent;box-shadow:0 10px 28px -20px color-mix(in oklch,var(--vendor-accent) 45%,rgba(4,6,15,0.5))}
+@media(max-width:1100px){:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) > .tx-cta-wrap{padding:16px 40px 48px}:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) > .tx-pager{padding:0 40px 64px}}
+@media(max-width:640px){:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) > .tx-cta-wrap{padding:12px 14px 36px}:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw) > .tx-pager{padding:0 16px 48px}}
+
+/* F5 hero: red on the left (white text), white on the right where the red logo sits */
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero{background:linear-gradient(100deg,#e4002b 0%,#e4002b 34%,color-mix(in srgb,#e4002b 97.2%,#fff) 36.6%,color-mix(in srgb,#e4002b 89.6%,#fff) 39.2%,color-mix(in srgb,#e4002b 78.4%,#fff) 41.8%,color-mix(in srgb,#e4002b 64.8%,#fff) 44.4%,color-mix(in srgb,#e4002b 50.0%,#fff) 47%,color-mix(in srgb,#e4002b 35.2%,#fff) 49.6%,color-mix(in srgb,#e4002b 21.6%,#fff) 52.2%,color-mix(in srgb,#e4002b 10.4%,#fff) 54.8%,color-mix(in srgb,#e4002b 2.8%,#fff) 57.4%,#fff 60%,#fff 100%)}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero::before{background-image:radial-gradient(circle,rgba(255,255,255,0.22) 1px,transparent 1px)}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-eyebrow,:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-eyebrow *{color:#fff}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-eyebrow::before,:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-eyebrow-line{background:#fff}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-highlight{background:none;color:#fff;-webkit-text-fill-color:#fff}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-btn-primary{background:#fff;color:#e4002b;box-shadow:0 8px 24px rgba(80,0,10,0.28)}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,0.85);box-shadow:none}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero .tx-btn-ghost:hover{background:rgba(255,255,255,0.14);color:#fff}
+:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero p{color:rgba(255,255,255,0.92)}
+@media(max-width:1100px){:root:root:has(.pg-technology) .tx-theme.tx-hero-brand .pg-hero{background:linear-gradient(180deg,#e4002b 0%,#e4002b 46%,color-mix(in srgb,#e4002b 97.2%,#fff) 49%,color-mix(in srgb,#e4002b 89.6%,#fff) 52%,color-mix(in srgb,#e4002b 78.4%,#fff) 55%,color-mix(in srgb,#e4002b 64.8%,#fff) 58%,color-mix(in srgb,#e4002b 50.0%,#fff) 61%,color-mix(in srgb,#e4002b 35.2%,#fff) 64%,color-mix(in srgb,#e4002b 21.6%,#fff) 67%,color-mix(in srgb,#e4002b 10.4%,#fff) 70%,color-mix(in srgb,#e4002b 2.8%,#fff) 73%,#fff 76%,#fff 100%)}}
+
+/* Infrastructure category page hero (no vendor theme): brand-blue highlight instead of the light-blue gradient */
+:root:root:has(.pg-technology) .tx-theme:not(.tx-cy):not(.tx-sw):not(.tx-vendor-themed) .tx-highlight{background:none;color:#0055ee;-webkit-text-fill-color:#0055ee}
+
+/* Cybersecurity category page: flat brand-blue highlight (no gradient) */
+:root:root:has(.pg-technology) .tx-theme.tx-cy:not(.tx-vendor-themed) .tx-highlight{background:none;color:#0055ee;-webkit-text-fill-color:#0055ee}

@@ -83,6 +83,7 @@ export default function VendorPageTemplate({
         note={vendor.approach}
       />
       <PillCta
+        nav="light"
         href={`/${locale}/contact`}
         tag={format(dict.cta.defaultTag, { vendor: vendor.name })}
         title={dict.cta.defaultTitle}

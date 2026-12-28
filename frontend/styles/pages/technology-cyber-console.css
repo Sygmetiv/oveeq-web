@@ -456,10 +456,25 @@
 
   /* ---------- pager: pill link blocks (shared .tx-pager-link shape) on a dark band ---------- */
   .tx-theme.tx-cy .tx-pager {
+    background: transparent;
+  }
+  /* CTA and pager share one band with the same hex-grid design as the sections above */
+  .cv-end {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
     background: var(--cv-bg);
-    /* the pager box stops at 1424px: extend its dark background to both screen edges (no layout change, no scroll width) */
-    box-shadow: 0 0 0 100vmax var(--cv-bg);
-    clip-path: inset(0 -100vmax 1px);
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--cv-hexbg) 0 0 / 56px 100px;
+    }
+  }
+  .cv-end .cv-alert {
+    background: transparent;
   }
   .tx-theme.tx-cy .tx-pager-link {
     min-height: 72px;
@@ -488,23 +503,23 @@
     list-style: none;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 196px), 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
     > li {
       display: flex;
       min-width: 0;
     }
   }
   .cv-vcard {
-    --cv-sig: var(--vendor-glow);
-    --cv-ink: var(--vendor-ink-dark);
+    --cv-sig: #0055ee;
+    --cv-ink: #0055ee;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 16px;
     width: 100%;
-    min-height: 190px;
-    padding: 28px 22px 20px;
+    min-height: 230px;
+    padding: 22px 18px 20px;
     color: #fff;
     text-decoration: none;
     transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
@@ -513,7 +528,7 @@
   .cv-vcard-logo {
     position: relative;
     flex: 1 1 auto;
-    min-height: 84px;
+    min-height: 124px;
     display: block;
     border-radius: var(--shape-pill);
     background: #eef4ff;
@@ -524,6 +539,11 @@
   }
   .cv-vcard:focus-visible {
     box-shadow: inset 0 0 0 1px var(--cv-edge), 0 0 0 2px #fff, 0 0 0 5px color-mix(in srgb, var(--vendor-glow) 60%, transparent);
+  }
+  @media (max-width: 1100px) {
+    .cv-vgrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   @media (max-width: 560px) {
     .cv-vgrid {
@@ -563,7 +583,8 @@
   }
   .cv-vcard-go {
     font: 700 13px/1.2 var(--cv-mono);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
     text-transform: uppercase;
     color: var(--cv-ink);
   }
@@ -830,7 +851,7 @@
     gap: 16px;
     min-height: 64px;
     padding-block: 14px;
-    padding-inline: 24px 16px;
+    padding-inline: 44px 16px;
     border-radius: var(--shape-card);
     cursor: pointer;
     list-style: none;
@@ -889,7 +910,7 @@
   .cv-faq-a {
     margin: 0;
     padding: 0 24px 26px;
-    padding-inline-start: 69px;
+    padding-inline-start: 79px;
     max-width: 70ch;
     font-size: 16px;
     line-height: 1.7;
@@ -911,13 +932,17 @@
   @media (max-width: 639px) {
     .cv-faq-sum {
       gap: 12px;
-      padding-inline: 18px 12px;
+      padding-inline: 30px 12px;
     }
     .cv-faq-qt {
       font-size: 16px;
     }
     .cv-faq-a {
       padding: 0 18px 22px;
+      padding-inline-start: 62px;
     }
   }
+
+  /* Icons follow the vendor's logo colour (on the category page that is the OVEEQ blue) */
+  .cv-hex.cv-hex, .cv-node-icon.cv-node-icon, .cv-node-supported .cv-node-icon.cv-node-icon { color: var(--vendor-glow); }
 }

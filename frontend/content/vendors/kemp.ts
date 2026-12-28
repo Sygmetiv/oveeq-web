@@ -23,14 +23,14 @@ export const kemp: Vendor = {
   },
   theme: {
     accent: "#5ce500",
-    accentLight: "#8ffe67",
+    accentLight: "#5ce500",
     deep: "#072400",
     glow: "#5ce500",
     tint: "#edfce9",
-    ink: "#317f06",
+    ink: "#5ce500",
     inkOnDark: "#5ce500",
     btnFrom: "#5ce500",
-    btnTo: "#91ff6a",
+    btnTo: "#5ce500",
     onAccent: "#04060f",
   },
   hero: {

@@ -111,14 +111,16 @@ export default function CyberVendorPage({
         <CyberRail items={parts.map(({ id, label }) => ({ id, label }))} aria={rail.aria} />
         <div className="cv-main">{parts.map((p, i) => p.render(i + 1))}</div>
       </div>
-      <CyberCta
-        href={`/${locale}/contact`}
-        tag={vendor.cta?.tag ?? format(dict.cta.defaultTag, { vendor: vendor.name })}
-        title={vendor.cta?.title ?? dict.cta.defaultTitle}
-        button={dict.cta.button}
-        dict={dict}
-      />
-      <VendorPager locale={locale} category={category} prev={prev} next={next} dict={dict} />
+      <div className="cv-end">
+        <CyberCta
+          href={`/${locale}/contact`}
+          tag={vendor.cta?.tag ?? format(dict.cta.defaultTag, { vendor: vendor.name })}
+          title={vendor.cta?.title ?? dict.cta.defaultTitle}
+          button={dict.cta.button}
+          dict={dict}
+        />
+        <VendorPager locale={locale} category={category} prev={prev} next={next} dict={dict} />
+      </div>
     </VendorThemeProvider>
   );
 }

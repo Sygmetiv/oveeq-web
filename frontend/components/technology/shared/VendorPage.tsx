@@ -93,6 +93,7 @@ export default function VendorPage({
       {vendor.featuredPlatforms && <VendorProducts platforms={vendor.featuredPlatforms} locale={locale} dict={dict} />}
       {vendor.faq && <VendorFaq faq={{ eyebrow: vendor.faq.eyebrow, title: vendor.faq.headline, accent: vendor.faq.highlight, lead: vendor.faq.paragraph, items: vendor.faq.items, verified: vendor.faq.verified }} aria={dict.faq.aria} />}
       <PillCta
+        nav="light"
         href={`/${locale}/contact`}
         tag={vendor.cta?.tag ?? format(dict.cta.defaultTag, { vendor: vendor.name })}
         title={vendor.cta?.title ?? dict.cta.defaultTitle}

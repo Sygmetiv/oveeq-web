@@ -24,14 +24,14 @@ export const radware: Vendor = {
   },
   theme: {
     accent: "#f9af3f",
-    accentLight: "#fed7a5",
+    accentLight: "#f9af3f",
     deep: "#2b1800",
     glow: "#f9af3f",
     tint: "#fef5ea",
-    ink: "#966309",
+    ink: "#f9af3f",
     inkOnDark: "#f9af3f",
     btnFrom: "#f9af3f",
-    btnTo: "#ffd59f",
+    btnTo: "#f9af3f",
     onAccent: "#04060f",
   },
   hero: {

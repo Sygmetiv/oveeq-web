@@ -24,6 +24,17 @@ const NEEDS = [
 
 /* Photos from /public/assets/images. To change one, put a new file there and change the name here. */
 const IMG = "/assets/images/";
+
+/* Same line icons as the home page call-to-action */
+const PHONE_PATH = "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1.5 1.5 0 0 1-1.5 1.5C10.5 20 4 13.5 3.5 5.5A1.5 1.5 0 0 1 5 4z";
+const WHATSAPP_PATH = "M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5zM9 8.5c-.5 2.5 3.5 7 6.5 6.5l.5-1.5-2.2-1-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1-1-2.2z";
+function CtaIcon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      <path d={d} />
+    </svg>
+  );
+}
 const CATEGORY_PHOTOS: Record<string, { src: string }> = {
   infrastructure: { src: "tech-cat-infrastructure-sq.webp" },
   cybersecurity: { src: "tech-cat-cybersecurity-sq.webp" },
@@ -120,6 +131,7 @@ export default function TechnologyHub({
         </div>
       </section>
 
+      <div className="th-end">
       <section className="th-needs" id="find-by-need" data-nav="light">
         <div className="ds-container">
           <div dir="auto">
@@ -146,19 +158,30 @@ export default function TechnologyHub({
       <section className="th-cta" data-nav="light">
         <div className="ds-container">
           <div className="th-cta__card th-pop ds-section--dark" dir="auto">
-            <img className="th-cta__bg" src={IMG + "partners-our-commitment.jpg"} alt="" loading="lazy" decoding="async" />
+            <span className="th-cta__grid" aria-hidden="true" />
+            <span className="th-cta__ring" aria-hidden="true" />
+            <span className="th-cta__ring th-cta__ring--inner" aria-hidden="true" />
+            <svg className="th-cta__streaks" viewBox="0 0 600 500" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#3385ff">
+                <path d="M120 520C260 330 420 170 660 60" strokeWidth="28" opacity="0.12" />
+                <path d="M140 520C280 340 430 190 660 85" strokeWidth="3" opacity="0.7" />
+                <path d="M200 520C330 380 470 260 660 180" strokeWidth="1" opacity="0.5" />
+                <path d="M0 500C220 440 420 420 660 340" strokeWidth="1" opacity="0.35" />
+              </g>
+            </svg>
             <h2 className="th-cta__title">
               Not sure which brand <span>fits?</span>
             </h2>
             <p>Tell us what you need and we will recommend the option that fits, whichever brand it is.</p>
             <div className="th-cta__actions">
               <Button href={l("/contact")} variant="white">Talk to our team</Button>
-              <Button href={CONTACT.phoneHref} variant="on-dark"><bdi dir="ltr">{CONTACT.phoneLabel}</bdi></Button>
-              <Button href={CONTACT.whatsappHref} variant="on-dark" target="_blank" rel="noopener noreferrer">WhatsApp</Button>
+              <Button href={CONTACT.phoneHref} variant="on-dark"><CtaIcon d={PHONE_PATH} /><bdi dir="ltr">{CONTACT.phoneLabel}</bdi></Button>
+              <Button href={CONTACT.whatsappHref} variant="on-dark" target="_blank" rel="noopener noreferrer"><CtaIcon d={WHATSAPP_PATH} />WhatsApp</Button>
             </div>
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 }

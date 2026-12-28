@@ -250,13 +250,14 @@
       min-width: 0;
       margin: 0;
       padding: 14px 18px 12px;
+      padding-inline-start: 32px;
       border: 1px solid var(--sw-line);
       border-radius: var(--shape-card);
       background: rgba(255, 255, 255, 0.82);
       box-shadow: 0 10px 24px -16px rgba(11, 21, 48, 0.3);
     }
     .tx-stat:last-child {
-      padding-right: 18px;
+      padding-inline-end: 18px;
     }
     .tx-stat-num {
       font-variant-numeric: tabular-nums;
@@ -296,6 +297,7 @@
   @media (max-width: 560px) {
     .sw-page .pg-hero-light .tx-stat {
       padding: 12px 10px 10px;
+      padding-inline-start: 16px;
       border-radius: 16px;
     }
     /* whole words only: the shared hero rule breaks long words anywhere ("independen / t") */
@@ -979,7 +981,8 @@
     justify-content: space-between;
     gap: 16px;
     min-height: 62px;
-    padding: 14px 22px;
+    padding-block: 14px;
+    padding-inline: 44px 22px;
     border-radius: var(--shape-card);
     font-size: 17px;
     font-weight: 800;
@@ -1023,7 +1026,8 @@
   }
   .sw-q-a {
     margin: 0;
-    padding: 0 22px 22px;
+    padding: 0 0 22px;
+    padding-inline: 44px 22px;
     max-width: 66ch;
     font-size: 16px;
     line-height: 1.7;
@@ -1257,6 +1261,7 @@
   .sw-vtile-name {
     font-size: 16px;
     font-weight: 800;
+    color: #8a8f9c;
   }
   @media (hover: hover) {
     .sw-vtile:hover {

@@ -62,6 +62,7 @@ export default async function CategoryTemplate({ locale }: { locale: Locale }) {
       />
       <VendorGrid locale={locale} category={category} vendors={vendors} />
       <PillarBlock locale={locale} variant={category.variant} image={category.image} {...category.pillar} />
+      <div className="tx-end">
       <HowWeDeliver
         eyebrow="How we deliver"
         title="From specification"
@@ -71,10 +72,12 @@ export default async function CategoryTemplate({ locale }: { locale: Locale }) {
       />
       <VendorFaq faq={getDictionary(locale).categoryFaq.infrastructure} aria={getDictionary(locale).faq.aria} />
       <PillCta
+        nav="light"
         href={`/${locale}/contact`}
         tag="Ready to get started?"
         title="The right technology exists. Let us find it for you."
       />
+      </div>
     </VendorThemeProvider>
   );
 }

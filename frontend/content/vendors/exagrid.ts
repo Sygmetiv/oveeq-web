@@ -24,14 +24,14 @@ export const exagrid: Vendor = {
   },
   theme: {
     accent: "#3aaf4a",
-    accentLight: "#6ed477",
+    accentLight: "#3aaf4a",
     deep: "#002504",
     glow: "#3fb34e",
     tint: "#eefbee",
-    ink: "#058125",
+    ink: "#3aaf4a",
     inkOnDark: "#3aaf4a",
     btnFrom: "#3aaf4a",
-    btnTo: "#61cb6b",
+    btnTo: "#3aaf4a",
     onAccent: "#04060f",
   },
   hero: {

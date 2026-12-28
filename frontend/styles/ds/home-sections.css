@@ -13,13 +13,15 @@
 
   /* Brands */
   /* Designed background: soft blue light, blueprint grid and rings */
-  .hm-sec.hm-brands { isolation: isolate; background: radial-gradient(ellipse 50% 45% at 8% 12%, rgba(0, 102, 255, 0.2), transparent 70%), radial-gradient(ellipse 50% 45% at 94% 88%, rgba(0, 85, 238, 0.22), transparent 70%), linear-gradient(180deg, #f7faff 0%, #e6efff 55%, #dbe8ff 100%); }
+  .hm-sec.hm-brands { isolation: isolate; background: radial-gradient(ellipse 50% 45% at 8% 12%, rgba(0, 85, 238, 0.42), transparent 72%), radial-gradient(ellipse 50% 45% at 94% 88%, rgba(0, 85, 238, 0.5), transparent 72%), linear-gradient(180deg, #eef4ff 0%, #d3e2ff 55%, #bfd5ff 100%); }
   .hm-brands > .ds-container { position: relative; z-index: 1; }
-  .hm-brands__bg { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 102, 255, 0.11) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, rgba(0, 102, 255, 0.11) 1px, transparent 1px) 0 0 / 56px 56px; -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 85%); mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 85%); }
-  .hm-brands::before, .hm-brands::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(0, 102, 255, 0.22); box-shadow: 0 0 0 48px rgba(0, 102, 255, 0.05), 0 0 0 110px rgba(0, 102, 255, 0.035); pointer-events: none; }
+  .hm-brands__bg { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(rgba(0, 85, 238, 0.2) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, rgba(0, 85, 238, 0.2) 1px, transparent 1px) 0 0 / 56px 56px; -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 85%); mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 20%, transparent 85%); }
+  .hm-brands::before, .hm-brands::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; border: 2px solid rgba(0, 85, 238, 0.45); box-shadow: 0 0 0 48px rgba(0, 85, 238, 0.1), 0 0 0 110px rgba(0, 85, 238, 0.06); pointer-events: none; }
   .hm-brands::before { top: -210px; left: -160px; }
   .hm-brands::after { bottom: -250px; right: -150px; }
-  .hm-brands > .hm-streaks { opacity: 0.45; height: 62%; }
+  .hm-brands > .hm-streaks { opacity: 0.85; height: 62%; }
+  .hm-brands > .hm-streaks g, .hm-why .hm-streaks g, .hm-flow > .hm-streaks g { stroke: #0055ee; }
+  .hm-why .hm-streaks, .hm-flow > .hm-streaks { opacity: 1; }
   .hm-brands__head { text-align: center; }
   .hm-brands__head * { margin-inline: auto; text-align: center; }
 
@@ -31,16 +33,16 @@
   .hm-bx__tabs label:hover { border-color: var(--ds-blue-400); color: #fff; }
   .hm-bx__num { display: grid; place-items: center; flex: none; min-width: 28px; height: 28px; border-radius: 999px; background: rgba(128, 179, 255, 0.18); font-size: 13px; }
   .hm-bx__panel { display: none; }
-  .hm-bx__radio:nth-of-type(1):checked ~ .hm-bx__tabs label:nth-child(1) { background: var(--ds-blue-500); border-color: var(--ds-blue-500); color: #fff; box-shadow: 0 8px 26px rgba(0, 102, 255, 0.5); }
+  .hm-bx__radio:nth-of-type(1):checked ~ .hm-bx__tabs label:nth-child(1) { background: #0055ee; border-color: #0055ee; color: #fff; box-shadow: 0 8px 26px rgba(0, 85, 238, 0.5); }
   .hm-bx__radio:nth-of-type(1):checked ~ .hm-bx__panels .hm-bx__panel:nth-child(1) { display: block; }
   .hm-bx__radio:nth-of-type(1):focus-visible ~ .hm-bx__tabs label:nth-child(1) { outline: 3px solid #fff; outline-offset: 2px; }
-  .hm-bx__radio:nth-of-type(2):checked ~ .hm-bx__tabs label:nth-child(2) { background: var(--ds-blue-500); border-color: var(--ds-blue-500); color: #fff; box-shadow: 0 8px 26px rgba(0, 102, 255, 0.5); }
+  .hm-bx__radio:nth-of-type(2):checked ~ .hm-bx__tabs label:nth-child(2) { background: #0055ee; border-color: #0055ee; color: #fff; box-shadow: 0 8px 26px rgba(0, 85, 238, 0.5); }
   .hm-bx__radio:nth-of-type(2):checked ~ .hm-bx__panels .hm-bx__panel:nth-child(2) { display: block; }
   .hm-bx__radio:nth-of-type(2):focus-visible ~ .hm-bx__tabs label:nth-child(2) { outline: 3px solid #fff; outline-offset: 2px; }
-  .hm-bx__radio:nth-of-type(3):checked ~ .hm-bx__tabs label:nth-child(3) { background: var(--ds-blue-500); border-color: var(--ds-blue-500); color: #fff; box-shadow: 0 8px 26px rgba(0, 102, 255, 0.5); }
+  .hm-bx__radio:nth-of-type(3):checked ~ .hm-bx__tabs label:nth-child(3) { background: #0055ee; border-color: #0055ee; color: #fff; box-shadow: 0 8px 26px rgba(0, 85, 238, 0.5); }
   .hm-bx__radio:nth-of-type(3):checked ~ .hm-bx__panels .hm-bx__panel:nth-child(3) { display: block; }
   .hm-bx__radio:nth-of-type(3):focus-visible ~ .hm-bx__tabs label:nth-child(3) { outline: 3px solid #fff; outline-offset: 2px; }
-  .hm-bx__radio:nth-of-type(4):checked ~ .hm-bx__tabs label:nth-child(4) { background: var(--ds-blue-500); border-color: var(--ds-blue-500); color: #fff; box-shadow: 0 8px 26px rgba(0, 102, 255, 0.5); }
+  .hm-bx__radio:nth-of-type(4):checked ~ .hm-bx__tabs label:nth-child(4) { background: #0055ee; border-color: #0055ee; color: #fff; box-shadow: 0 8px 26px rgba(0, 85, 238, 0.5); }
   .hm-bx__radio:nth-of-type(4):checked ~ .hm-bx__panels .hm-bx__panel:nth-child(4) { display: block; }
   .hm-bx__radio:nth-of-type(4):focus-visible ~ .hm-bx__tabs label:nth-child(4) { outline: 3px solid #fff; outline-offset: 2px; }
   .hm-bx__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-4); padding: var(--ds-space-3) var(--ds-space-5); border-bottom: 1px solid var(--ds-pale-100); background: var(--ds-pale-50); }
@@ -50,8 +52,8 @@
   .hm-brands ul.hm-bx__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: hidden; }
   .hm-bx__grid li { display: flex; border-right: 1px solid #d5e6ff; border-bottom: 1px solid #d5e6ff; }
   .hm-bx__cell { position: relative; display: flex; flex: 1; align-items: center; justify-content: center; gap: 10px; box-sizing: border-box; min-width: 0; height: 132px; padding: var(--ds-space-4); background: #fff; color: var(--ds-navy-900); font-size: 15px; font-weight: 700; line-height: 1.25; transition: background 0.25s, box-shadow 0.25s; }
-  .hm-bx__cell::after { content: "↗"; position: absolute; top: 10px; inset-inline-end: 12px; color: var(--ds-blue-500); font-size: 15px; opacity: 0; transition: opacity 0.25s; }
-  .hm-bx__cell:hover, .hm-bx__cell:focus-visible { background: linear-gradient(160deg, #fff 0%, var(--ds-pale-100) 100%); box-shadow: inset 0 0 0 2px var(--ds-blue-500); }
+  .hm-bx__cell::after { content: "↗"; position: absolute; top: 10px; inset-inline-end: 12px; color: #0055ee; font-size: 15px; opacity: 0; transition: opacity 0.25s; }
+  .hm-bx__cell:hover, .hm-bx__cell:focus-visible { background: linear-gradient(160deg, #fff 0%, var(--ds-pale-100) 100%); box-shadow: inset 0 0 0 2px #0055ee; }
   .hm-bx__cell:hover::after, .hm-bx__cell:focus-visible::after { opacity: 1; }
   .hm-bx__cell img { display: block; width: auto; min-width: 0; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.25s; }
   .hm-bx__cell:hover img { transform: scale(1.1); }
@@ -112,7 +114,7 @@
   }
 
   /* Why */
-  .hm-why { background: linear-gradient(135deg, var(--ds-navy-900) 0%, var(--ds-navy-800) 55%, var(--ds-navy-700) 100%); }
+  .hm-why { background: radial-gradient(ellipse 55% 60% at 100% 0%, rgba(0, 85, 238, 0.5), transparent 72%), radial-gradient(ellipse 50% 55% at 0% 100%, rgba(0, 85, 238, 0.35), transparent 72%), linear-gradient(135deg, var(--ds-navy-900) 0%, var(--ds-navy-800) 55%, var(--ds-navy-700) 100%); }
   .hm-why__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
   .hm-why .ds-heading { margin-bottom: 40px; }
   .hm-numbers { display: flex; gap: 40px; margin: 0; }
@@ -131,7 +133,7 @@
     position: relative; font-family: var(--ds-font); line-height: var(--ds-lh-body); padding-block: var(--ds-section) 200px; border-top: 1px solid rgba(128, 179, 255, 0.25);
     background:
       radial-gradient(rgba(128, 179, 255, 0.14) 1px, transparent 1.5px) 0 0 / 32px 32px,
-      radial-gradient(ellipse 50% 70% at 90% 0%, rgba(0, 102, 255, 0.28), transparent 100%),
+      radial-gradient(ellipse 50% 70% at 90% 0%, rgba(0, 85, 238, 0.5), transparent 100%),
       linear-gradient(135deg, var(--ds-navy-900) 0%, var(--ds-navy-800) 60%, var(--ds-navy-700) 100%);
   }
   .hm-process__band .ds-heading { margin-bottom: 0; }
@@ -198,7 +200,7 @@
 
   /* Desktop: "Why OVEEQ" and the "How we work" band are one surface, with the curves running through both */
   @media (min-width: 1025px) {
-    .hm-flow { position: relative; overflow: hidden; background: linear-gradient(160deg, var(--ds-navy-900) 0%, var(--ds-navy-800) 50%, var(--ds-navy-700) 100%); }
+    .hm-flow { position: relative; overflow: hidden; background: radial-gradient(ellipse 55% 60% at 100% 0%, rgba(0, 85, 238, 0.5), transparent 72%), radial-gradient(ellipse 50% 55% at 0% 100%, rgba(0, 85, 238, 0.35), transparent 72%), linear-gradient(160deg, var(--ds-navy-900) 0%, var(--ds-navy-800) 50%, var(--ds-navy-700) 100%); }
     .hm-flow > .hm-streaks { display: block; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%); mask-image: linear-gradient(90deg, transparent, #000 28%); }
     .hm-flow .hm-why { background: transparent; }
     .hm-flow .hm-why > .hm-streaks { display: none; }

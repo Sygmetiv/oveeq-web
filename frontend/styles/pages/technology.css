@@ -82,7 +82,7 @@
 :root:has(.pg-technology) .approach-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0066ff,#3385ff);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
 @media(hover:hover){:root:has(.pg-technology) .approach-card:hover{box-shadow:0 18px 46px rgba(0,102,255,0.16);border-color:rgba(0,102,255,0.2);transform:translateY(-3px)}}
 @media(hover:hover){:root:has(.pg-technology) .approach-card:hover::after{transform:scaleX(1)}}
-:root:has(.pg-technology) .approach-icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0066ff,#3385ff);display:flex;align-items:center;justify-content:center;margin-bottom:24px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 10px 26px rgba(0,102,255,0.32);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+:root:has(.pg-technology) .approach-icon{width:56px;height:56px;border-radius:50%;background:#0055ee;display:flex;align-items:center;justify-content:center;margin-bottom:24px;flex-shrink:0;position:relative;z-index:1;box-shadow:0 10px 26px rgba(0,85,238,0.32);transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1)}
 @media(hover:hover){:root:has(.pg-technology) .approach-card:hover .approach-icon{transform:scale(1.08) rotate(-4deg)}}
 :root:has(.pg-technology) .approach-icon svg{width:26px;height:26px;color:#fff;fill:currentColor}
 :root:has(.pg-technology) .approach-label{font-size:12.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:12px;position:relative;z-index:1}
@@ -235,18 +235,18 @@
 :root:has(.pg-technology) .pillar:nth-child(odd){background:#fff}
 :root:has(.pg-technology) .pillar:nth-child(even){background:var(--off)}
 :root:has(.pg-technology) .pillar-inner{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:stretch}
-:root:has(.pg-technology) .pillar-left{position:sticky;top:calc(var(--nav-h) + 12px);height:640px;border-radius:40px;overflow:hidden;align-self:start}
+:root:has(.pg-technology) .pillar-left{position:relative;height:auto;min-height:440px;border-radius:40px;overflow:hidden;align-self:stretch}
 :root:has(.pg-technology) .pillar-left-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.02);transition:transform 0.6s ease}
 @media(hover:hover){:root:has(.pg-technology) .pillar-left:hover .pillar-left-img{transform:scale(1.05)}}
-:root:has(.pg-technology) .pillar-left-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,6,15,0.94) 0%,rgba(4,6,15,0.62) 36%,rgba(4,6,15,0.18) 62%,rgba(4,6,15,0.1) 100%)}
+:root:has(.pg-technology) .pillar-left-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,5,16,0.97) 0%,rgba(2,5,16,0.92) 34%,rgba(2,5,16,0.6) 58%,rgba(2,5,16,0.18) 82%,rgba(2,5,16,0.1) 100%)}
 :root:has(.pg-technology) .pillar-left-content{position:relative;z-index:2;height:100%;padding:48px;display:flex;flex-direction:column;justify-content:flex-end}
-:root:has(.pg-technology) .pillar-title{font-size:clamp(24px,2.4vw,34px);font-weight:900;line-height:1.14;color:#fff;margin-bottom:16px;letter-spacing:-0.02em}
-:root:has(.pg-technology) .pillar-title .accent{color:var(--purple)}
-:root:has(.pg-technology) .pillar-desc{font-size:14px;line-height:1.8;color:rgba(255,255,255,0.78);margin-bottom:26px;font-weight:300}
-:root:has(.pg-technology) .pillar-cta{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);text-decoration:none;font-weight:700;transition:gap 0.3s ease}
+:root:has(.pg-technology) .pillar-title{font-size:clamp(24px,2.4vw,34px);font-weight:900;line-height:1.14;color:#fff;margin-bottom:16px;letter-spacing:-0.02em;text-shadow:0 2px 14px rgba(0,0,0,0.7)}
+:root:has(.pg-technology) .pillar-title .accent{color:#6ea8ff}
+:root:has(.pg-technology) .pillar-desc{font-size:14px;line-height:1.8;color:rgba(255,255,255,0.94);margin-bottom:26px;font-weight:400;text-shadow:0 1px 10px rgba(0,0,0,0.75)}
+:root:has(.pg-technology) .pillar-cta{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#fff;text-decoration:none;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,0.7);transition:gap 0.3s ease}
 @media(hover:hover){:root:has(.pg-technology) .pillar-cta:hover{gap:18px}}
-:root:has(.pg-technology) .pillar-cta-arrow{width:28px;height:2px;background:var(--purple);position:relative;transition:width 0.3s;border-radius:1px}
-:root:has(.pg-technology) .pillar-cta-arrow::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-right:2px solid var(--purple);border-top:2px solid var(--purple);transform:rotate(45deg)}
+:root:has(.pg-technology) .pillar-cta-arrow{width:28px;height:2px;background:#6ea8ff;position:relative;transition:width 0.3s;border-radius:1px}
+:root:has(.pg-technology) .pillar-cta-arrow::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-right:2px solid #6ea8ff;border-top:2px solid #6ea8ff;transform:rotate(45deg)}
 @media(hover:hover){:root:has(.pg-technology) .pillar-cta:hover .pillar-cta-arrow{width:44px}}
 :root:has(.pg-technology) .service-list{display:flex;flex-direction:column}
 :root:has(.pg-technology) .service-item{padding:28px 20px;margin:0 -20px;border-top:1px solid var(--bdr);border-radius:14px;display:grid;grid-template-columns:44px 1fr;gap:20px;align-items:start;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1),background 0.35s ease,box-shadow 0.35s ease,border-radius 0.45s ease;cursor:default;position:relative;scroll-margin-top:120px}
@@ -308,7 +308,7 @@
   :root:has(.pg-technology) .pillar-nav{-webkit-mask-image:linear-gradient(90deg,black 0%,black 90%,transparent 100%);mask-image:linear-gradient(90deg,black 0%,black 90%,transparent 100%)}
   :root:has(.pg-technology) .pillar-nav-wrap{padding:76px 24px 32px}
   :root:has(.pg-technology) .pillar-inner{grid-template-columns:1fr;gap:48px}
-  :root:has(.pg-technology) .pillar-left{position:static;height:440px}
+  :root:has(.pg-technology) .pillar-left{position:static;height:440px;min-height:0}
   :root:has(.pg-technology) .process-top{grid-template-columns:1fr;gap:32px}
   :root:has(.pg-technology) .process-steps{grid-template-columns:1fr 1fr}
   :root:has(.pg-technology) .step{border-bottom:1px solid rgba(255,255,255,0.07)}
@@ -322,7 +322,7 @@
   :root:has(.pg-technology) .pillar,
   :root:has(.pg-technology) .process{padding:56px 20px}
   :root:has(.pg-technology) .pillar-inner{gap:32px}
-  :root:has(.pg-technology) .pillar-left{height:320px;border-radius:22px}
+  :root:has(.pg-technology) .pillar-left{height:320px;min-height:0;border-radius:22px}
   :root:has(.pg-technology) .pillar-left-content{padding:26px}
   :root:has(.pg-technology) .pillar-title{margin-bottom:12px}
   :root:has(.pg-technology) .pillar-desc{font-size:13.5px;margin-bottom:20px}
@@ -350,3 +350,7 @@
   :root:has(.pg-technology) .pnav-label{font-size:13px}
 }
 /* header text links: tap area at least 44px high without changing the look */
+
+/* Technology pages: brand blue for pillar icons and the pillar title accent */
+:root:root:has(.pg-technology) .si-icon svg,:root:root:has(.pg-technology) .si-icon svg path[opacity]{color:#0055ee}
+:root:root:has(.pg-technology) .pillar-title .accent{color:#0055ee;text-shadow:none}

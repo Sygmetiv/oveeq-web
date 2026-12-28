@@ -102,8 +102,8 @@ export const PILLARS: ServicePillar[] = [
     template: "professional",
     hubId: "professional",
     // "Journey": OVEEQ blue on deep navy, pale-blue surfaces and a cyan second colour (white on the button blue reaches 4.5:1). One place to recolour the whole category.
-    theme: { accent: "#0066ff", accentLight: "#3d8bff", deep: "#050a22", glow: "#22b8e6", tint: "#eef4ff", ink: "#0050d8", inkOnDark: "#8fbcff", btnFrom: "#0066ff", btnTo: "#0050d8", artAccent: "#22b8e6" },
-    colors: { surface: "#f3f7ff", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#22b8e6", decorText: "#0050d8" },
+    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#050a22", glow: "#3385ff", tint: "#eef4ff", ink: "#0050d8", inkOnDark: "#8fbcff", btnFrom: "#0055ee", btnTo: "#0046c4", artAccent: "#0055ee" },
+    colors: { surface: "#f3f7ff", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#3385ff", decorText: "#0050d8" },
     icon: "managed-it",
     art: "compass-roadmap",
     image: {
@@ -179,8 +179,8 @@ export const PILLARS: ServicePillar[] = [
     template: "digital",
     hubId: "digital",
     // "Platform workspace": deep ink navy, electric blue primary and a teal secondary (the glow). Not shared with the other two categories.
-    theme: { accent: "#0a66ff", accentLight: "#4a9cff", deep: "#030a1a", glow: "#6fb2ff", tint: "#f0f6fb", ink: "#0053d6", inkOnDark: "#a9d0ff", btnFrom: "#0a66ff", btnTo: "#0050d6", artAccent: "#6fb2ff", glowStrength: 36 },
-    colors: { surface: "#f0f6fb", surfaceAlt: "#ffffff", line: "#cfdbe8", decor: "#6fb2ff", decorText: "#0053d6" },
+    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#030a1a", glow: "#3385ff", tint: "#f0f6fb", ink: "#0050d8", inkOnDark: "#a9d0ff", btnFrom: "#0055ee", btnTo: "#0046c4", artAccent: "#0055ee", glowStrength: 36 },
+    colors: { surface: "#f0f6fb", surfaceAlt: "#ffffff", line: "#cfdbe8", decor: "#3385ff", decorText: "#0053d6" },
     icon: "cloud-services",
     art: "node-network",
     image: {
