@@ -57,7 +57,6 @@ export function HomeBrands({ locale, categories, vendorsByCategory }: { locale: 
   return (
     <Shell tone="light" className="hm-brands" label="Technology brands">
       <span className="hm-brands__bg" aria-hidden="true" />
-      <Streaks />
       <div className="ds-container ds-fade">
         <div className="hm-brands__head" dir="auto">
           <SectionHeading eyebrow="Technology we work with" title="Leading platforms," accent="chosen on merit." lede="We are vendor-independent. We recommend what fits your business." />
@@ -287,21 +286,11 @@ function CtaIcon({ name }: { name: keyof typeof CTA_ICONS }) {
   );
 }
 
-const CTA_ORBIT = ["server", "shield", "cloud", "network", "support", "data"] as const;
-
 export function HomeCta({ locale }: { locale: Locale }) {
   return (
     <Shell tone="pale" className="hm-cta">
       <div className="ds-container ds-fade">
         <div className="hm-panel" data-nav="dark">
-          <Streaks />
-          <span className="hm-panel__ring" aria-hidden="true" />
-          <span className="hm-panel__ring hm-panel__ring--inner" aria-hidden="true" />
-          <ul className="hm-orbit" aria-hidden="true">
-            {CTA_ORBIT.map((name) => (
-              <li key={name}><CtaIcon name={name} /></li>
-            ))}
-          </ul>
           <div className="hm-panel__body">
             <span className="hm-panel__badge"><CtaIcon name="chat" /><span dir="auto">Let&apos;s talk</span></span>
             <h2 className="ds-h2" dir="auto">

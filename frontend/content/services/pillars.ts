@@ -23,7 +23,7 @@ export const PILLARS: ServicePillar[] = [
     template: "hardware",
     hubId: "hardware",
     // "Showroom": soft blue-tinted surfaces, brand blue with a cyan secondary
-    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#0b1f4a", glow: "#22b8e6", tint: "#eef5ff", ink: "#0050d8", inkOnDark: "#80b3ff", btnFrom: "#0055ee", btnTo: "#0046c4" },
+    theme: { accent: "#0055ee", accentLight: "#0055ee", deep: "#0b1f4a", glow: "#0055ee", tint: "#eef5ff", ink: "#0055ee", inkOnDark: "#80b3ff", btnFrom: "#0055ee", btnTo: "#0046c4" },
     colors: { surface: "#f4f8ff", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#22b8e6", decorText: "#0050d8" },
     icon: "servers-storage",
     art: "rack-elevation",
@@ -102,7 +102,7 @@ export const PILLARS: ServicePillar[] = [
     template: "professional",
     hubId: "professional",
     // "Journey": OVEEQ blue on deep navy, pale-blue surfaces and a cyan second colour (white on the button blue reaches 4.5:1). One place to recolour the whole category.
-    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#050a22", glow: "#3385ff", tint: "#eef4ff", ink: "#0050d8", inkOnDark: "#8fbcff", btnFrom: "#0055ee", btnTo: "#0046c4", artAccent: "#0055ee" },
+    theme: { accent: "#0055ee", accentLight: "#0055ee", deep: "#050a22", glow: "#0055ee", tint: "#eef4ff", ink: "#0055ee", inkOnDark: "#8fbcff", btnFrom: "#0055ee", btnTo: "#0046c4", artAccent: "#0055ee" },
     colors: { surface: "#f3f7ff", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#3385ff", decorText: "#0050d8" },
     icon: "managed-it",
     art: "compass-roadmap",
@@ -179,7 +179,7 @@ export const PILLARS: ServicePillar[] = [
     template: "digital",
     hubId: "digital",
     // "Platform workspace": deep ink navy, electric blue primary and a teal secondary (the glow). Not shared with the other two categories.
-    theme: { accent: "#0055ee", accentLight: "#3385ff", deep: "#030a1a", glow: "#3385ff", tint: "#f0f6fb", ink: "#0050d8", inkOnDark: "#a9d0ff", btnFrom: "#0055ee", btnTo: "#0046c4", artAccent: "#0055ee", glowStrength: 36 },
+    theme: { accent: "#0055ee", accentLight: "#0055ee", deep: "#030a1a", glow: "#0055ee", tint: "#f0f6fb", ink: "#0055ee", inkOnDark: "#a9d0ff", btnFrom: "#0055ee", btnTo: "#0046c4", artAccent: "#0055ee", glowStrength: 36 },
     colors: { surface: "#f0f6fb", surfaceAlt: "#ffffff", line: "#cfdbe8", decor: "#3385ff", decorText: "#0053d6" },
     icon: "cloud-services",
     art: "node-network",

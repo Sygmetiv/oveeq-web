@@ -135,9 +135,18 @@ export default function ServicesHub({ locale, pillars, perPillar }: { locale: Lo
             </h2>
             <p>Tell us about your business and we will point you to the right starting point. {total} services, one team.</p>
             <div className="sv-actions sv-actions--center">
-              <Button href={l("/contact")} variant="white">Talk to our team</Button>
-              <Button href={CONTACT.phoneHref} variant="on-dark"><bdi dir="ltr">{CONTACT.phoneLabel}</bdi></Button>
-              <Button href={CONTACT.whatsappHref} variant="on-dark" target="_blank" rel="noopener noreferrer">WhatsApp</Button>
+              <Button href={l("/contact")} variant="white">
+                <svg className="sv-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg>
+                Talk to our team
+              </Button>
+              <Button href={CONTACT.phoneHref} variant="on-dark" className="sv-btn-call">
+                <svg className="sv-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+                <bdi dir="ltr">{CONTACT.phoneLabel}</bdi>
+              </Button>
+              <Button href={CONTACT.whatsappHref} variant="on-dark" className="sv-btn-wa" target="_blank" rel="noopener noreferrer">
+                <svg className="sv-btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z" /><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z" /></svg>
+                WhatsApp
+              </Button>
             </div>
           </div>
         </div>
