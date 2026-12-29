@@ -262,22 +262,39 @@
   }
   .tx-theme.tx-cy .pg-hero .tx-eyebrow {
     font-family: var(--cv-mono);
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-weight: 600;
+    letter-spacing: 0.34em;
     line-height: 1;
-    color: var(--cv-ink);
+    gap: 14px;
+    color: #eaf2ff;
+    /* diamond + a hairline that fades out away from the text, on both sides */
+    &::before,
+    &::after {
+      content: "\25C6";
+      flex: none;
+      width: 96px;
+      height: auto;
+      background-color: transparent;
+      border-radius: 0;
+      box-shadow: none;
+      font-size: 10px;
+      letter-spacing: 0;
+      line-height: 1;
+      color: var(--cv-sig);
+      text-shadow: 0 0 8px var(--cv-sig);
+      background-repeat: no-repeat;
+      background-position: 0 50%;
+      background-size: calc(100% - 22px) 1px;
+    }
     &::before {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cv-sig);
-      box-shadow: 0 0 8px var(--cv-sig);
+      text-align: right;
+      background-image: linear-gradient(90deg, transparent, var(--cv-sig));
     }
     &::after {
-      content: "";
-      flex: 0 0 40px;
-      height: 1px;
-      background: var(--cv-edge-hi);
+      display: block;
+      text-align: left;
+      background-image: linear-gradient(270deg, transparent, var(--cv-sig));
+      background-position: 100% 50%;
     }
   }
   /* the long "Talk to us about <vendor>" label wraps the two hero buttons onto two rows beside long vendor names, which makes the
@@ -288,31 +305,88 @@
   .cv-page .pg-hero-actions .tx-btn .tx-label-short {
     display: inline;
   }
-  /* stats as readouts: mono numerals with an LED (labels keep their size and case so the hero height matches Infrastructure) */
+  /* stats: one glass pill split in three, a round accent icon + big numeral + quiet label in each cell */
   .tx-theme.tx-cy .pg-hero .tx-stats {
-    border-top-color: var(--cv-edge);
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 0;
+    max-width: 100%;
+    padding: 14px 8px;
+    border: 1px solid var(--cv-edge);
+    border-radius: 100px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cv-sig) 9%, transparent), rgba(255, 255, 255, 0.02));
+    box-shadow: 0 0 40px color-mix(in srgb, var(--cv-sig) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
-  .tx-theme.tx-cy .pg-hero .tx-stat {
-    border-right-color: var(--cv-edge);
-  }
-  .tx-theme.tx-cy .pg-hero .tx-stat-num {
-    display: flex;
+  .tx-theme.tx-cy .pg-hero .tx-stat,
+  .tx-theme.tx-cy .pg-hero .tx-stat:last-child {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
     align-items: center;
-    gap: 8px;
-    font-family: var(--cv-mono);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    letter-spacing: 0;
-    color: var(--cv-ink);
+    margin: 0;
+    padding: 2px 28px;
+    min-width: 0;
+    border: 0;
+    border-right: 1px solid var(--cv-edge);
     &::before {
       content: "";
-      width: 6px;
-      height: 6px;
-      flex: none;
+      grid-row: 1 / span 2;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--cv-sig);
-      box-shadow: 0 0 8px var(--cv-sig);
+      background-color: var(--cv-sig);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 22px;
+      box-shadow: 0 0 18px color-mix(in srgb, var(--cv-sig) 55%, transparent);
     }
+  }
+  .tx-theme.tx-cy .pg-hero .tx-stat:last-child { border-right: 0; }
+  .tx-theme.tx-cy .pg-hero .tx-stat:nth-child(1)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='5' rx='1'/%3E%3Crect x='2.5' y='16' width='6' height='5' rx='1'/%3E%3Crect x='15.5' y='16' width='6' height='5' rx='1'/%3E%3Cpath d='M12 8v4M5.5 16v-4h13v4'/%3E%3C/svg%3E"); }
+  .tx-theme.tx-cy .pg-hero .tx-stat:nth-child(2)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z'/%3E%3C/svg%3E"); }
+  .tx-theme.tx-cy .pg-hero .tx-stat:nth-child(3)::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .tx-theme.tx-cy .pg-hero .tx-stat-num {
+    align-self: end;
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin: 0;
+    color: #fff;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  .tx-theme.tx-cy .pg-hero .tx-stat-label {
+    align-self: start;
+    font-size: 13px;
+    line-height: 1.3;
+    color: rgba(226, 236, 252, 0.72);
+  }
+  @media (max-width: 900px) {
+    .tx-theme.tx-cy .pg-hero .tx-stats { max-width: 100%; }
+    .tx-theme.tx-cy .pg-hero .tx-stat,
+    .tx-theme.tx-cy .pg-hero .tx-stat:last-child { padding: 2px 18px; column-gap: 12px; }
+  }
+  @media (max-width: 640px) {
+    /* phones: the pill becomes a rounded card with the three cells stacked, dividers turn horizontal */
+    .tx-theme.tx-cy .pg-hero .tx-stats {
+      grid-template-columns: 1fr;
+      justify-content: stretch;
+      padding: 6px 18px;
+      border-radius: 24px;
+    }
+    .tx-theme.tx-cy .pg-hero .tx-stat,
+    .tx-theme.tx-cy .pg-hero .tx-stat:last-child {
+      padding: 14px 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--cv-edge);
+    }
+    .tx-theme.tx-cy .pg-hero .tx-stat:last-child { border-bottom: 0; }
+    .tx-theme.tx-cy .pg-hero .tx-stat::before { width: 40px; height: 40px; background-size: 20px; }
+    .tx-theme.tx-cy .pg-hero .tx-stat { grid-template-columns: 40px minmax(0, 1fr); }
   }
   /* the band under the hero (category page): a console status bar */
   .tx-theme.tx-cy .pg-strip {
