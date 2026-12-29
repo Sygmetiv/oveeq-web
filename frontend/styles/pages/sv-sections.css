@@ -45,7 +45,7 @@
   /* ---------- approach: three pill steps ---------- */
   .sx-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; counter-reset: none; }
   .sx-step { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 28px 10px 10px; border-radius: var(--shape-pill); background: linear-gradient(160deg, #fff 0%, var(--vendor-tint) 100%); box-shadow: var(--sv-shadow); font-size: 17px; font-weight: 900; letter-spacing: -0.01em; color: var(--sv-head); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
-  .sx-step-no, .sx-cap-no { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--vendor-ink), color-mix(in srgb, var(--vendor-ink) 55%, var(--vendor-deep))); color: #fff; font-size: 17px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .sx-step-no, .sx-cap-no { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #0055ee; color: #fff; font-size: 17px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
   @media (hover: hover) { .sx-step:hover { transform: translateY(-4px); box-shadow: var(--sv-shadow-hover); } }
 
   /* ---------- capabilities ---------- */

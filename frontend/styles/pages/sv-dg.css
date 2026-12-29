@@ -30,14 +30,14 @@
   .dg-map-lines line { stroke: color-mix(in srgb, var(--vendor-ink-dark) 70%, transparent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 10; animation: dg-flow 1.8s linear infinite; }
   .dg-map-hub { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; display: grid; place-items: center; width: 160px; height: 160px; padding: 18px; border-radius: 50%; text-align: center; font-size: 17px; font-weight: 900; line-height: 1.2; color: #fff; background: linear-gradient(135deg, var(--vendor-accent-light), var(--vendor-accent) 55%, var(--vendor-btn-to)); box-shadow: 0 0 0 14px color-mix(in srgb, var(--vendor-accent) 22%, transparent), 0 0 70px color-mix(in srgb, var(--vendor-glow) 55%, transparent); }
   .dg-map-node { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); translate: -50% -50%; display: flex; align-items: center; gap: 12px; width: max-content; max-width: 240px; min-height: 56px; padding: 8px 24px 8px 10px; border-radius: var(--shape-pill); background: #fff; color: var(--sv-head); font-size: 15px; font-weight: 700; line-height: 1.25; text-decoration: none; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
-  .dg-map-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--vendor-ink), color-mix(in srgb, var(--vendor-ink) 55%, var(--vendor-deep))); color: #fff; }
+  .dg-map-ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 8px; border-radius: 50%; background: #0055ee; color: #fff; }
   .dg-map-ico svg { width: 100%; height: 100%; display: block; }
   @media (hover: hover) { .dg-map-node:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -12px color-mix(in srgb, var(--vendor-glow) 70%, transparent); } }
 
   /* ---------- value cards, capability cards ---------- */
   .dg-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .dg-value { display: grid; align-content: start; gap: 14px; padding: 40px 34px 36px; border-radius: var(--shape-card); }
-  .dg-value-ico { display: grid; place-items: center; width: 64px; height: 64px; padding: 16px; border-radius: 50%; margin-bottom: 6px; background: linear-gradient(135deg, var(--vendor-ink), color-mix(in srgb, var(--vendor-ink) 55%, var(--vendor-deep))); color: #fff; }
+  .dg-value-ico { display: grid; place-items: center; width: 64px; height: 64px; padding: 16px; border-radius: 50%; margin-bottom: 6px; background: #0055ee; color: #fff; }
   .dg-value-ico svg { width: 100%; height: 100%; display: block; }
   .dg-value-title { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: -0.01em; color: var(--sv-head); }
   .dg-value-text { margin: 0; font-size: 15.5px; line-height: 1.75; font-weight: 300; color: var(--sv-text); }

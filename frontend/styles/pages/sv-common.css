@@ -93,7 +93,7 @@
   .sv-lead { margin: 0; max-width: 62ch; font-size: 16.5px; line-height: 1.8; font-weight: 300; color: var(--sv-text); text-wrap: pretty; }
   .sv-head-dark .sv-label { color: var(--vendor-ink-dark); }
   .sv-head-dark .sv-title { color: #fff; }
-  .sv-head-dark .sv-title-accent { color: var(--vendor-ink-dark); }
+  .sv-head-dark .sv-title-accent { color: #0055ee; }
   .sv-head-dark .sv-lead { color: rgba(255, 255, 255, 0.72); }
 
   /* ================= section grounds ================= */
@@ -120,7 +120,7 @@
   /* numbered circle used by steps, phases and lists */
   .hw-step-no, .hw-panel-no, .hw-feat-no, .hw-check-no, .pro-stop-no, .pro-phase-no, .pro-model-no, .pro-pcard-no, .dg-feat-no, .dg-cap-no, .dg-step-no {
     display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--shape-icon);
-    background: linear-gradient(135deg, var(--vendor-ink), color-mix(in srgb, var(--vendor-ink) 55%, var(--vendor-deep)));
+    background: #0055ee;
     color: #fff; font-size: 17px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums;
   }
 
