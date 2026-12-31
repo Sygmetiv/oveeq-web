@@ -9,7 +9,7 @@ export const CONTACT = {
   emailHref: "mailto:hello@oveeq.com",
   emailLabel: "hello@oveeq.com",
   /** Google Maps: directions to the office, and the map search page */
-  directionsHref: "https://www.google.com/maps/dir/?api=1&destination=Adam+Ibn+Rabiah+Street%2C+Al+Malaz%2C+Riyadh%2C+Saudi+Arabia",
+  directionsHref: "https://www.google.com/maps/dir/?api=1&destination=24.673979452692212%2C46.72709637609826",
   /** International format, for structured data */
   phoneE164: "+966533316156",
   /** Address parts (the footer, structured data and the map links read these) */

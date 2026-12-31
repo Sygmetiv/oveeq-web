@@ -40,9 +40,9 @@ function Icon({ d }: { d: string }) {
   );
 }
 
-/* Live Google map. For an exact pin, replace with the src from Google Maps > Share > Embed a map. */
+/* Live Google map, the "Embed a map" link for the OVEEQ Technologies place (pin on the office). */
 const MAP_SRC =
-  "https://www.google.com/maps?q=Building+7450+Adam+Ibn+Rabiah+Street,+Al+Malaz,+Riyadh,+Saudi+Arabia&z=17&output=embed";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.539352525914!2d46.72709637609826!3d24.673979452692212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f057945c4ef77%3A0xa47e3c907fd787da!2sOVEEQ%20Technologies!5e0!3m2!1sen!2sin!4v1798715410434!5m2!1sen!2sin";
 
 const STEP_ICONS = [ICONS.read, ICONS.listen, ICONS.honest];
 
