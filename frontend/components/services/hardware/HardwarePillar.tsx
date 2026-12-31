@@ -78,7 +78,7 @@ export default async function HardwarePillar({ locale, pillar, services }: { loc
           <VendorTiles prefix="hw" vendors={vendors} locale={locale} />
         </div>
       </section>
-      <SvCta template="hardware" locale={locale} cta={pillar.cta} topic={pillar.name} />
+      <SvCta template="hardware" locale={locale} cta={pillar.cta} topic={pillar.name} merged />
     </>
   );
 }

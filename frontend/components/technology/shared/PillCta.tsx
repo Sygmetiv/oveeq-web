@@ -7,6 +7,7 @@ export default function PillCta({
   title,
   button = "Talk to us",
   nav = "dark",
+  merged = false,
 }: {
   href: string;
   tag: string;
@@ -14,9 +15,11 @@ export default function PillCta({
   button?: string;
   /** Header colour to use over this strip: "light" when it sits on a light background */
   nav?: "dark" | "light";
+  /** Sits in the same light section as the content above it, with no dark band behind it */
+  merged?: boolean;
 }) {
   return (
-    <div className="tx-cta-wrap" data-nav={nav}>
+    <div className={merged ? "tx-cta-wrap tx-cta-wrap--merged" : "tx-cta-wrap"} data-nav={merged ? "light" : nav}>
       <div className="tx-cta">
         <div>
           <div className="tx-cta-tag">{tag}</div>

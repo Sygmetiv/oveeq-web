@@ -23,7 +23,7 @@ export const PILLARS: ServicePillar[] = [
     template: "hardware",
     hubId: "hardware",
     // "Showroom": soft blue-tinted surfaces, brand blue with a cyan secondary
-    theme: { accent: "#0055ee", accentLight: "#0055ee", deep: "#0b1f4a", glow: "#0055ee", tint: "#eef5ff", ink: "#0055ee", inkOnDark: "#80b3ff", btnFrom: "#0055ee", btnTo: "#0046c4" },
+    theme: { accent: "#0055ee", accentLight: "#0055ee", deep: "#0b1f4a", glow: "#0055ee", tint: "#eef5ff", ink: "#0055ee", inkOnDark: "#80b3ff", btnFrom: "#0055ee", btnTo: "#0046c4", artAccent: "#0055ee" },
     colors: { surface: "#f4f8ff", surfaceAlt: "#ffffff", line: "#c9d6e6", decor: "#22b8e6", decorText: "#0050d8" },
     icon: "servers-storage",
     art: "rack-elevation",

@@ -19,8 +19,8 @@
   @media (hover: hover) { .sv-tile:hover { transform: translateY(-3px); box-shadow: var(--sv-shadow-hover); } }
   @media (max-width: 340px) { .sv-tiles { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 420px) { .sv-tile { font-size: 13.5px; gap: 8px; padding-inline-end: 10px; } .sv-tile-ico { width: 42px; height: 42px; } }
-  @media (min-width: 680px) { .sv-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 720px; } .sv-tile { padding-inline-end: 12px; font-size: 14px; } }
-  @media (min-width: 680px) and (max-width: 1099px) { .sv-tiles { grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); } }
+  /* two roomy columns so labels like "Data centre essentials" stay on one line instead of wrapping to three */
+  @media (min-width: 680px) { .sv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 540px; } .sv-tile { padding-inline-end: 20px; font-size: 14.5px; } }
 
   /* ---------- overview: the vendor-intro pattern (tx-intro-*, shared in technology-intro.css) + callout + slim banner ---------- */
   .sx-ovw .tx-intro-grid { max-width: none; margin: 0; }
@@ -111,7 +111,7 @@
   .sx-cont-title { grid-area: title; margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); align-self: end; }
   .sx-cont-facts { grid-area: facts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px clamp(16px, 2.4vw, 32px); margin: 0; align-self: start; }
   .sx-cont-facts dt { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--vendor-ink); }
-  .sx-cont-facts dd { margin: 0; font-size: 15.5px; line-height: 1.65; font-weight: 300; color: var(--sv-text); }
+  .sx-cont-facts dd { margin: 0; font-size: 15.5px; line-height: 1.65; font-weight: 300; color: var(--sv-text); text-align: justify; text-justify: inter-word; hyphens: auto; }
   @media (hover: hover) { .sx-cont-card:hover { transform: translateY(-4px); box-shadow: var(--sv-shadow-hover); } .sx-cont-card:hover .sx-cont-ico { transform: scale(1.06); } }
 
   /* ---------- supply panels (dark band) ---------- */
@@ -172,7 +172,7 @@
   .sx-proc::before { content: ''; position: absolute; inset-inline: 12%; inset-block-start: 30px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--vendor-glow) 70%, transparent) 15%, color-mix(in srgb, var(--vendor-glow) 70%, transparent) 85%, transparent); }
   .sx-proc .hw-step { justify-items: center; text-align: center; gap: 10px; padding: 0 6px; background: none; box-shadow: none; }
   .sx-proc .hw-step:not(:last-child)::after { display: none; }
-  .sx-proc .hw-step-no { order: -2; position: relative; z-index: 1; width: 60px; height: 60px; margin: 0 0 8px; background: linear-gradient(135deg, var(--vendor-ink-dark), var(--vendor-accent)); color: var(--vendor-deep); box-shadow: 0 0 0 8px color-mix(in srgb, var(--vendor-glow) 22%, transparent); }
+  .sx-proc .hw-step-no { order: -2; position: relative; z-index: 1; width: 60px; height: 60px; margin: 0 0 8px; background: #0055ee; color: #fff; box-shadow: 0 0 0 8px color-mix(in srgb, var(--vendor-glow) 22%, transparent); }
   .sx-proc-ico { order: -1; width: 100%; max-width: 170px; height: auto; filter: drop-shadow(0 0 26px color-mix(in srgb, var(--vendor-glow) 55%, transparent)) drop-shadow(0 12px 14px rgba(4, 6, 15, 0.35)); transition: transform .5s var(--ease-out); }
   .sx-proc .hw-step-title { color: #fff; }
   .sx-proc .hw-step-text { color: rgba(255, 255, 255, 0.78); max-width: 30ch; }

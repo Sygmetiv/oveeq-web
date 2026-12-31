@@ -104,7 +104,7 @@ export default async function DgService({ locale, pillar, service, siblings }: {
           </div>
         </section>
       )}
-      <SvCta template="digital" locale={locale} cta={service.cta} topic={service.name} />
+      <SvCta template="digital" locale={locale} cta={service.cta} topic={service.name} merged={!!service.faq} />
       <ServicePager template="digital" locale={locale} pillarName={pillar.name} pillarHref={pillarPath(pillar.slug)} list={siblings} current={service.slug} />
     </>
   );

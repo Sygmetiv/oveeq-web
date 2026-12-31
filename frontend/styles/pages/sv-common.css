@@ -231,3 +231,33 @@
 
 /* RTL: arrows mirror (the pages use logical properties everywhere else) */
 :root[dir='rtl']:has(.pg-technology) .sv :is(.sv-btn-arrow, .hw-card-go svg, .pro-stop-go svg, .pro-rel-go svg, .dg-feat-go svg) { transform: scaleX(-1); }
+
+/* CTA that continues the brands section above it: same light background, no dark band */
+:root:root:has(.pg-technology) .tx-cta-wrap.tx-cta-wrap--merged { background: var(--vendor-tint); padding: 24px 72px 72px; }
+@media (max-width: 1100px) { :root:root:has(.pg-technology) .tx-cta-wrap.tx-cta-wrap--merged { padding: 16px 40px 56px; } }
+@media (max-width: 640px) { :root:root:has(.pg-technology) .tx-cta-wrap.tx-cta-wrap--merged { padding: 12px 16px 40px; } }
+/* Brands section: flat tint (no fade to white) so the CTA below continues it seamlessly */
+:root:root:has(.pg-technology) .sv #technology.hw-sec-tint,
+:root:root:has(.pg-technology) .sv #platforms.dg-sec-tint { background: var(--vendor-tint); }
+/* Any tinted section directly followed by a merged CTA: flat tint, no fade to white */
+:root:root:has(.pg-technology) .sv .sv-section:has(+ .tx-cta-wrap--merged) { background: var(--vendor-tint); }
+/* Previous / next row after a merged CTA: same tint, tighter gap above it */
+:root:root:has(.pg-technology) .tx-cta-wrap--merged:has(+ .sv-pager) { padding-bottom: 24px; }
+:root:root:has(.pg-technology) .tx-cta-wrap--merged + .sv-pager { background: var(--vendor-tint); padding-top: 24px; }
+/* Merged CTA card: no drop shadow or ring on the light background */
+:root:root:root:has(.pg-technology) .tx-cta-wrap--merged .tx-cta { box-shadow: none; }
+/* Previous / next row after a dark closing section: continues that section's dark background */
+:root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager { background: var(--ds-ink); padding-top: 0; padding-bottom: clamp(48px, 6vw, 80px); }
+:root:root:has(.pg-technology) :is(.ds-close:has(+ .sv-pager), div:has(+ .sv-pager) > .ds-close:last-child) { padding-bottom: 32px; }
+:root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-card { background: rgba(255, 255, 255, 0.08); box-shadow: none; color: #fff; }
+:root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-name { color: #fff; }
+:root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-dir { color: #fff; opacity: 0.75; }
+
+:root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-card { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(128, 179, 255, 0.22); transition: transform .3s var(--ease-out), background .3s, box-shadow .3s; }
+:root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-all { background: #0055ee; border-color: #0055ee; color: #fff; box-shadow: 0 10px 30px -10px rgba(0, 85, 238, 0.8); transition: transform .3s var(--ease-out), background .3s, box-shadow .3s, border-color .3s; }
+@media (hover: hover) {
+  :root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-card:hover { background: #0055ee; box-shadow: 0 18px 40px -14px rgba(0, 85, 238, 0.9); transform: translateY(-4px); }
+  :root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-card:hover .sv-pager-dir { color: #fff; opacity: 1; }
+  :root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager .sv-pager-all:hover { background: #1a6bff; border-color: #1a6bff; transform: translateY(-2px); box-shadow: 0 14px 34px -8px rgba(26, 107, 255, 0.95); }
+}
+:root:root:has(.pg-technology) :is(.ds-close, div:has(> .ds-close:last-child)) + .sv-pager :is(.sv-pager-card, .sv-pager-all):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

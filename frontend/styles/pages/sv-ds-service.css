@@ -8,7 +8,7 @@
   .pg-hero-media-box { position: relative; }
   .ds-floats { list-style: none; margin: 0; padding: 0; }
   .ds-floatcard { position: absolute; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px 8px 12px; border-radius: var(--shape-pill); background: rgba(255, 255, 255, 0.92); color: #0b1f3a; font-weight: 800; font-size: 13.5px; box-shadow: 0 14px 34px rgba(2, 10, 30, 0.35), 0 0 26px color-mix(in srgb, var(--vendor-glow) 30%, transparent); animation: ds-float 6s ease-in-out infinite; white-space: nowrap; }
-  .ds-floatcard-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #8fc3ff; }
+  .ds-floatcard-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #0055ee; }
   .ds-floatcard:nth-child(1) { inset-block-start: 4%; inset-inline-start: -6%; }
   .ds-floatcard:nth-child(2) { inset-block-start: 44%; inset-inline-end: -5%; animation-delay: -2s; }
   .ds-floatcard:nth-child(3) { inset-block-end: 2%; inset-inline-start: 4%; animation-delay: -4s; }
@@ -38,9 +38,9 @@
   /* ---- 5. choose your path: a metro track with five stations ---- */
   .ds-track { list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
   .ds-track-stop { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; align-content: stretch; padding-block-start: 0; }
-  .ds-track-stop::before { content: ""; position: absolute; inset-block-start: 21px; inset-inline: calc(50% + 0px) calc(-8px); inset-inline-start: 22px; inset-inline-end: -16px; height: 6px; border-radius: 6px; background: #8fc3ff; opacity: 0.85; }
+  .ds-track-stop::before { content: ""; position: absolute; inset-block-start: 21px; inset-inline: calc(50% + 0px) calc(-8px); inset-inline-start: 22px; inset-inline-end: -16px; height: 6px; border-radius: 6px; background: #0055ee; opacity: 0.85; }
   .ds-track-stop:last-child::before { display: none; }
-  .ds-track-node { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #8fc3ff; color: #04101c; font-weight: 900; font-size: 18px; box-shadow: 0 0 0 6px #fff, 0 10px 24px color-mix(in srgb, var(--vendor-accent) 32%, transparent); }
+  .ds-track-node { position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #0055ee; color: #fff; font-weight: 900; font-size: 18px; box-shadow: 0 0 0 6px #fff, 0 10px 24px color-mix(in srgb, var(--vendor-accent) 32%, transparent); }
   .ds-track-card { display: grid; gap: 8px; align-content: start; height: 100%; padding: 22px 20px 24px; border-radius: 32px; background: #fff; box-shadow: var(--sv-shadow); transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out); }
   .ds-track-card h3 { margin: 0; font-size: 20px; font-weight: 900; color: var(--sv-head); }
   .ds-track-card p { margin: 0; font-size: 14.5px; line-height: 1.55; }
@@ -72,9 +72,9 @@
   /* ---- 7. how a project runs: connected stepper ---- */
   .ds-stepper { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
   .ds-st { position: relative; display: grid; gap: 8px; align-content: start; padding-block-start: 62px; }
-  .ds-st::before { content: ""; position: absolute; inset-block-start: 22px; inset-inline-start: 52px; inset-inline-end: -16px; height: 4px; border-radius: 4px; background: #8fc3ff; opacity: 0.7; }
+  .ds-st::before { content: ""; position: absolute; inset-block-start: 22px; inset-inline-start: 52px; inset-inline-end: -16px; height: 4px; border-radius: 4px; background: #0055ee; opacity: 0.7; }
   .ds-st:last-child::before { display: none; }
-  .ds-st-n { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #8fc3ff; color: #04101c; font-weight: 900; box-shadow: 0 0 22px color-mix(in srgb, var(--vendor-glow) 40%, transparent); }
+  .ds-st-n { position: absolute; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #0055ee; color: #fff; font-weight: 900; box-shadow: 0 0 22px color-mix(in srgb, var(--vendor-glow) 40%, transparent); }
   .ds-st h3 { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
   .ds-st p { margin: 0; font-size: 14.5px; line-height: 1.55; color: rgba(255, 255, 255, 0.86); }
 
@@ -248,10 +248,10 @@
 /* ---- review pass: light-blue accents (no gradient), dark-blue (not black) dark bands ---- */
 :root:has(.pg-technology) .ds, :root:has(.pg-technology) .dp {
   --ds-ink: #07173f;
-  --ds-light-blue: #5aa9ff;
+  --ds-light-blue: #0055ee;
   .pg-hero .tx-highlight, .pg-hero .sv-title-accent, .ds-close .sv-title-accent, .hw-band .sv-title-accent { background: none; -webkit-text-fill-color: currentColor; color: var(--ds-light-blue); }
-  .ds-st-n, .ds-track-node, .dp-num { background: var(--ds-light-blue); color: #04101c; }
-  .ds-num, .ds-next .ds-num, .ds-board-n, .ds-cover-n, .ds-track-node, .ds-st-n, .ds-floatcard-dot { background: #8fc3ff; background-image: none; color: #04101c; }
+  .ds-st-n, .ds-track-node, .dp-num { background: var(--ds-light-blue); color: #fff; }
+  .ds-num, .ds-next .ds-num, .ds-board-n, .ds-cover-n, .ds-track-node, .ds-st-n, .ds-floatcard-dot { background: #0055ee; background-image: none; color: #fff; }
   .ds-close-tag, .dp-close-tag { color: #fff; }
 }
 :root:has(.pg-technology):has(.dp) .pg-hero.pg-hero { background: radial-gradient(ellipse 62% 74% at 82% 40%, color-mix(in srgb, var(--vendor-glow) var(--vendor-glow-strength, 30%), transparent) 0%, transparent 70%), linear-gradient(135deg, #0a1f55 0%, #0a1b4d 45%, #07173f 100%); }

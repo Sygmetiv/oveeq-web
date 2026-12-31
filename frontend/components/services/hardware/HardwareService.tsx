@@ -98,7 +98,7 @@ export default async function HardwareService({ locale, pillar, service, sibling
           </div>
         </section>
       )}
-      <SvCta template="hardware" locale={locale} cta={service.cta} topic={service.name} />
+      <SvCta template="hardware" locale={locale} cta={service.cta} topic={service.name} merged={!!service.faq} />
       <ServicePager template="hardware" locale={locale} pillarName={pillar.name} pillarHref={pillarPath(pillar.slug)} list={siblings} current={service.slug} />
     </>
   );

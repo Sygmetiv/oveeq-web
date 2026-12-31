@@ -24,7 +24,6 @@
   /* ---------- three large panels ---------- */
   .hw-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .hw-panel { position: relative; overflow: hidden; display: grid; align-content: start; gap: 14px; padding: 44px 38px 40px; border-radius: var(--shape-card-lg); background: linear-gradient(160deg, #fff 0%, var(--vendor-tint) 100%); }
-  .hw-panel::after { content: ''; position: absolute; inset-block-start: -60px; inset-inline-end: -60px; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--vendor-accent) 16%, transparent) 0%, transparent 70%); pointer-events: none; }
   .hw-panel-no { width: 52px; height: 52px; font-size: 20px; margin-bottom: 8px; }
   .hw-panel-title { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; color: var(--sv-head); }
   .hw-panel-text { margin: 0; font-size: 15.5px; line-height: 1.75; font-weight: 300; color: var(--sv-text); }

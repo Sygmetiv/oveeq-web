@@ -94,8 +94,8 @@ export function SvButton({
 }
 
 /** Closing call to action: the shared Technology pill strip (PillCta), so every template ends the same way. */
-export function SvCta({ cta, locale, topic }: { template?: ServiceTemplate; locale: Locale; cta: ServiceCta; topic: string }) {
-  return <PillCta href={quoteHref(locale, topic)} tag={cta.tag} title={cta.title} button={cta.button} />;
+export function SvCta({ cta, locale, topic, merged }: { template?: ServiceTemplate; locale: Locale; cta: ServiceCta; topic: string; merged?: boolean }) {
+  return <PillCta href={quoteHref(locale, topic)} tag={cta.tag} title={cta.title} button={cta.button} merged={merged} />;
 }
 
 /** Previous / next service of the same pillar (wraps around), as two rounded cards. */

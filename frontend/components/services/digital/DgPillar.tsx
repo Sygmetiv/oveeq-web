@@ -96,7 +96,7 @@ export default async function DgPillar({ locale, pillar, services }: { locale: L
           <VendorTiles prefix="dg" vendors={vendors} locale={locale} />
         </div>
       </section>
-      <SvCta template="digital" locale={locale} cta={pillar.cta} topic={pillar.name} />
+      <SvCta template="digital" locale={locale} cta={pillar.cta} topic={pillar.name} merged />
     </>
   );
 }
