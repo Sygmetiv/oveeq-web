@@ -7,6 +7,7 @@ const isProd = process.env.NODE_ENV === "production";
 const csp = [
   "default-src 'self'",
   "img-src 'self' data:",
+  "frame-src https://www.google.com https://maps.google.com",
   "style-src 'self' 'unsafe-inline'",
   `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
   `connect-src 'self' https://formsubmit.co${isProd ? "" : " ws:"}`,

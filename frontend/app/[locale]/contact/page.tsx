@@ -40,12 +40,46 @@ function Icon({ d }: { d: string }) {
   );
 }
 
+/* Live Google map. For an exact pin, replace with the src from Google Maps > Share > Embed a map. */
+const MAP_SRC =
+  "https://www.google.com/maps?q=Building+7450+Adam+Ibn+Rabiah+Street,+Al+Malaz,+Riyadh,+Saudi+Arabia&z=17&output=embed";
+
 const STEP_ICONS = [ICONS.read, ICONS.listen, ICONS.honest];
 
 function Svg({ d }: { d: string }) {
   return (
     <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={d} />
+    </svg>
+  );
+}
+
+/** Decorative glass chat bubbles, drawn for this page */
+function ChatArt() {
+  return (
+    <svg className="ct-art" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ct-solid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#5ca0ff" />
+          <stop offset="0.55" stopColor="#0055ee" />
+          <stop offset="1" stopColor="#001c66" />
+        </linearGradient>
+        <linearGradient id="ct-glass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="0.5" stopColor="#9cc4ff" stopOpacity="0.16" />
+          <stop offset="1" stopColor="#ffffff" stopOpacity="0.28" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="160" cy="240" rx="100" ry="10" fill="#0066ff" opacity="0.25" />
+      <g className="ct-art__back">
+        <path d="M122 28h122a40 40 0 0 1 40 40v54a40 40 0 0 1-40 40h-6l6 34-44-34h-78a40 40 0 0 1-40-40V68a40 40 0 0 1 40-40z" fill="url(#ct-solid)" />
+      </g>
+      <g className="ct-art__front">
+        <path d="M70 80h116a38 38 0 0 1 38 38v44a38 38 0 0 1-38 38h-70l-46 34 8-35a38 38 0 0 1-46-37v-44a38 38 0 0 1 38-38z" fill="url(#ct-glass)" stroke="#cfe0ff" strokeOpacity="0.75" strokeWidth="1.5" />
+        <circle cx="90" cy="140" r="10" fill="#fff" />
+        <circle cx="128" cy="140" r="10" fill="#fff" opacity="0.75" />
+        <circle cx="166" cy="140" r="10" fill="#fff" opacity="0.5" />
+      </g>
     </svg>
   );
 }
@@ -64,6 +98,11 @@ export default async function ContactPage({ params }: Props) {
             </h1>
             <p className="ct-hero__lede">Tell us about your project. A real person from our team will follow up.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="ct-main" data-nav="light">
+        <div className="ds-container">
           <ul className="ct-ways">
             <li>
               <a href={CONTACT.phoneHref}>
@@ -93,19 +132,23 @@ export default async function ContactPage({ params }: Props) {
               </a>
             </li>
           </ul>
+
         </div>
       </section>
 
-      <section className="ct-main" data-nav="light">
-        <div className="ds-container ct-main__grid">
-          <div className="ct-photo ct-pop" aria-hidden="true">
-            <img src="/assets/images/contact-support-oval.webp" alt="" decoding="async" />
-          </div>
-          <div className="ct-form">
-            <h2 className="ct-title" dir="auto">
-              Send us <span>a message.</span>
-            </h2>
-            <ContactForm />
+      <section className="ct-request" id="message" data-nav="dark">
+        <div className="ds-container">
+          <div className="ct-card">
+            <div className="ct-card__side" dir="auto">
+              <h2>
+                Send us <span>a message.</span>
+              </h2>
+              <p>Tell us what you need. A real person will follow up.</p>
+              <ChatArt />
+            </div>
+            <div className="ct-form">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>
@@ -120,15 +163,13 @@ export default async function ContactPage({ params }: Props) {
           </div>
           <ol className="ct-steps">
             {NEXT_STEPS.map((s, i) => (
-              <li key={s.title} className="ct-pop" dir="auto">
+              <li key={s.title} dir="auto">
                 <span className="ct-steps__icon">
                   <Svg d={STEP_ICONS[i % STEP_ICONS.length]} />
                   <span className="ct-steps__num" aria-hidden="true">{i + 1}</span>
                 </span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
               </li>
             ))}
           </ol>
@@ -137,49 +178,35 @@ export default async function ContactPage({ params }: Props) {
 
       <section className="ct-location" id="location" data-nav="light">
         <div className="ds-container">
+          <div className="ct-head" dir="auto">
+            <p className="ct-eyebrow">Find us</p>
+            <h2 className="ct-title">
+              {a.district.replace(" District", "")}, <span>{a.city}.</span>
+            </h2>
+          </div>
           <div className="ct-find">
+            <iframe
+              className="ct-find__map"
+              src={MAP_SRC}
+              title="Google map of the OVEEQ Technologies office in Al Malaz, Riyadh"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
             <div className="ct-find__info" dir="auto">
-              <p className="ct-eyebrow">Find us</p>
-              <h2 className="ct-title">
-                {a.district.replace(" District", "")}, <span>{a.city}.</span>
-              </h2>
-              <ul className="ct-find__list">
-                <li>
-                  <span className="ct-find__icon"><Svg d={ICONS.pin} /></span>
-                  <address>
-                    {a.building}, {a.street},<br />
-                    {a.district}, {a.city},<br />
-                    {a.country}
-                  </address>
-                </li>
-                <li>
-                  <span className="ct-find__icon"><Svg d={ICONS.call} /></span>
-                  <a href={CONTACT.phoneHref}><bdi dir="ltr">{CONTACT.phoneLabel}</bdi></a>
-                </li>
-                <li>
-                  <span className="ct-find__icon"><Svg d={ICONS.mail} /></span>
-                  <a href={CONTACT.emailHref}>{CONTACT.emailLabel}</a>
-                </li>
-              </ul>
+              <h3>OVEEQ Technologies</h3>
+              <div className="ct-find__row">
+                <span className="ct-find__icon"><Svg d={ICONS.pin} /></span>
+                <address>
+                  {a.building}, {a.street}, {a.district}, {a.city}, {a.country}
+                </address>
+              </div>
               <div className="ct-find__actions">
                 <Button href={CONTACT.directionsHref} variant="primary" target="_blank" rel="noopener noreferrer">
                   Get directions
                 </Button>
-                <Button href={CONTACT.whatsappHref} variant="on-dark" target="_blank" rel="noopener noreferrer">
-                  WhatsApp
-                </Button>
               </div>
             </div>
-            <figure className="ct-map">
-              <img
-                src="/assets/images/map-riyadh-almalaz.webp"
-                width={1800}
-                height={809}
-                alt="Map of Al Malaz district, Riyadh, showing the streets and landmarks around the OVEEQ Technologies office, with a pin marking Adam Ibn Rabiah Street"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
           </div>
         </div>
       </section>
