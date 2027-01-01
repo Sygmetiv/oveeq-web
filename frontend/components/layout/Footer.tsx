@@ -89,9 +89,6 @@ export default function Footer({ locale }: { locale: Locale }) {
       </div>
       <div className="footer-bottom">
         <div className="f-copy">© 2026 OVEEQ Technologies. All rights reserved.</div>
-        <div className="f-bottom-tag">
-          <span className="f-bottom-dot" /> Vendor-independent · Saudi-founded
-        </div>
       </div>
     </footer>
   );

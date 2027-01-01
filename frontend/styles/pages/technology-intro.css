@@ -7,7 +7,7 @@
 :root:has(.pg-technology) .tx-intro-para{margin-top:clamp(16px,2vw,24px);font-size:var(--tx-body);line-height:1.7;color:var(--tx-ink);max-width:58ch;text-wrap:pretty}
 :root:has(.pg-technology) .tx-intro-benefits{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px) clamp(20px,3vw,40px)}
 :root:has(.pg-technology) .tx-intro-benefit{display:flex;align-items:flex-start;gap:14px}
-:root:has(.pg-technology) .tx-intro-benefit-icon{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:color-mix(in oklch,var(--vendor-accent) 16%,#fff);color:var(--vendor-ink)}
+:root:has(.pg-technology) .tx-intro-benefit-icon{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--vendor-accent);color:var(--vendor-on-accent,#fff);box-shadow:0 0 0 4px color-mix(in oklch,var(--vendor-accent) 22%,transparent)}
 :root:has(.pg-technology) .tx-intro-benefit-icon svg{width:22px;height:22px}
 :root:has(.pg-technology) .tx-intro-benefit-title{font-size:17px;font-weight:700;line-height:1.3;color:#04060f;margin:0}
 :root:has(.pg-technology) .tx-intro-benefit-text{font-size:16px;line-height:1.55;color:var(--tx-ink);margin:4px 0 0}

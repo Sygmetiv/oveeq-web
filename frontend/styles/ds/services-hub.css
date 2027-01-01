@@ -8,7 +8,7 @@
   /* ── Hero: centred headline, three oval doors ── */
   .sv-hero { padding-block: calc(var(--nav-h, 88px) + var(--ds-space-6)) var(--ds-section); color: #fff; text-align: center;
     position: relative; isolation: isolate; background: radial-gradient(ellipse 55% 55% at 50% 0%, #0a2a7a 0%, rgba(10, 42, 122, 0) 100%), var(--ds-navy-900); }
-  .sv-hero .ds-eyebrow { color: var(--ds-link-on-dark); margin-bottom: var(--ds-space-3); }
+  .sv-hero .ds-eyebrow { color: #06f; margin-bottom: var(--ds-space-3); }
   .sv-hero__title { margin: 0; font-size: clamp(34px, 5.4vw, 72px); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
   .sv-hero__title span { color: var(--ds-blue-400); }
   .sv-hero .sv-hero__lede { max-width: 60ch; margin: var(--ds-space-5) auto 0; font-size: 18px; color: var(--ds-on-dark-muted); }

@@ -82,7 +82,9 @@ export const synology: Vendor = {
       },
     ],
     image: {
-      src: "/vendors/synology/intro.webp",
+      src: "/vendors/synology/intro-v2.webp",
+      width: 1376,
+      height: 1143,
       alt: "Illustration of a Synology-style NAS with backup and surveillance symbols",
     },
     pills: [],

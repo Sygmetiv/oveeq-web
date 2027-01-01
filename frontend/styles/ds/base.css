@@ -89,9 +89,9 @@ html { scroll-behavior: smooth; }
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--ds-link);
+    color: #06f;
   }
-  .ds-section--dark .ds-eyebrow, .ds-hero--dark .ds-eyebrow { color: var(--ds-link-on-dark); }
+  .ds-section--dark .ds-eyebrow, .ds-hero--dark .ds-eyebrow { color: #06f; }
   .ds-h1, .ds-h2, .ds-h3 {
     margin: 0;
     font-family: var(--ds-font);
@@ -104,8 +104,8 @@ html { scroll-behavior: smooth; }
   .ds-h1 { font-size: var(--ds-h1); }
   .ds-h2 { font-size: var(--ds-h2); }
   .ds-h3 { font-size: var(--ds-h3); font-weight: 700; line-height: 1.25; letter-spacing: 0; }
-  .ds-accent { color: var(--ds-blue-500); }
-  .ds-section--dark .ds-accent, .ds-hero--dark .ds-accent { color: var(--ds-blue-400); }
+  .ds-accent { color: #06f; }
+  .ds-section--dark .ds-accent, .ds-hero--dark .ds-accent { color: #06f; }
   .ds-lede {
     margin: var(--ds-space-4) 0 0;
     max-width: 62ch;
